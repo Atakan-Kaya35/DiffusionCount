@@ -1,0 +1,135 @@
+"""Diversity recovery for the spec main setup: several references per count, nearest one wins.
+
+spec_main.py pulls every seed 85% of the way to ONE reference noise r_n, so all seeds at target n
+look alike (diversity ~0.39 of baseline). Here each n gets up to K references: the pool noises
+whose images both counters read closest to n (score |owl-n|+|col-n| <= MAXSCORE). A seed ε is
+pulled toward the reference whose LOW-FREQUENCY layout (8x8 average-pooled latent) is most similar
+to its own. Different seeds land on different references, so layouts differ, while each target is
+still a noise demonstrably rendered as n. The low-frequency rule also makes the assignment smooth
+enough for Δφ to learn.
+
+Arms (same held-out bank and prompts as spec_main.py, true number in the prompt):
+  sel<b>    no network: slerp(ε, nearest ref, b) directly - the ceiling Δφ distills
+  multi<b>  Δφ distilled to that target
+
+Reuses runs/specmain/<cell>/pool.json; writes eval_multi.json and thumbs_multi.npz there.
+"""
+import argparse, json, os, sys, time
+import numpy as np, torch
+import torch.nn.functional as F
+
+WT = r"C:/Users/atakan/Documents/School/CS485/DiffusionCount/.claude/worktrees/cs485-gpu-setup-5bb57e"
+sys.path.insert(0, WT); os.chdir(WT)
+from countsampler.data.prompts import PromptSampler
+from countsampler.evaluation import build_hard_counter
+from countsampler.evaluation.hard_counters import count_images
+from countsampler.generator import FrozenTurboGenerator
+from countsampler.novel.shared import build_sampler
+from countsampler.utils.config import load_config
+from countsampler.utils.misc import resolve_device, seed_everything, to_uint8_images
+
+OUT = r"C:/Users/atakan/Documents/School/CS485/DiffusionCount/runs/specmain"
+T = list(range(1, 11)); SEEDS = 8; EVAL_SEED = 24680; POOL_SEED = 13579; STEPS = 4000
+CELLS = [("red", "cross"), ("blue", "cross"), ("green", "cross"), ("yellow", "cross"),
+         ("red", "star"), ("blue", "star"), ("green", "star"),
+         ("red", "diamond"), ("blue", "diamond"), ("red", "triangle")]
+ap = argparse.ArgumentParser()
+ap.add_argument("--cells", default="all"); ap.add_argument("--k", type=int, default=4)
+ap.add_argument("--maxscore", type=float, default=2.0); ap.add_argument("--blend", type=float, default=0.85)
+ap.add_argument("--pool", type=int, default=48); ap.add_argument("--tag", default="")
+args = ap.parse_args()
+cells = CELLS if args.cells == "all" else [tuple(x.split("/")) for x in args.cells.split(",")]
+BL = args.blend; TAG = args.tag or f"k{args.k}"
+
+
+def slerp_b(a, b, t):
+    af, bf = a.flatten(1).float(), b.flatten(1).float()
+    an, bn = af / af.norm(dim=1, keepdim=True), bf / bf.norm(dim=1, keepdim=True)
+    om = torch.acos((an * bn).sum(1, keepdim=True).clamp(-1 + 1e-7, 1 - 1e-7)); s = torch.sin(om)
+    return ((torch.sin((1 - t) * om) / s) * af + (torch.sin(t * om) / s) * bf).view_as(a)
+
+
+def lowfreq(x):  # (B,c,64,64) -> unit vectors of the 8x8 pooled layout
+    v = F.avg_pool2d(x.float(), 8).flatten(1); return v / v.norm(dim=1, keepdim=True)
+
+
+FLAT = 'data.templates=["a flat lay photo of {count} {color} {shape} on a white background"]'
+cfg = load_config([f"{WT}/configs/base.yaml", f"{WT}/configs/gpu_8gb.yaml"],
+                  [FLAT, "data.include_count=true", "data.n_max=10", "generator.batch_chunk=1"])
+seed_everything(int(cfg.experiment.seed)); dev = resolve_device(cfg.experiment.get("device", "auto"))
+gen = FrozenTurboGenerator.from_config(cfg.generator, dev)
+owl = build_hard_counter("owlv2", device=gen.device, threshold=0.1, query_color=False)
+col = build_hard_counter("color"); ps = PromptSampler(cfg.data); c, h, w = gen.latent_shape
+pool = torch.randn(args.pool, c, h, w, generator=torch.Generator().manual_seed(POOL_SEED))
+eps_ev = torch.randn(SEEDS, c, h, w, generator=torch.Generator().manual_seed(EVAL_SEED))
+scfg = dict(cfg.sampler); scfg["norm_preserve"] = True
+
+for color, shape in cells:
+    t0 = time.perf_counter(); d = f"{OUT}/{color}_{shape}"
+    P = {n: ps.prompt(n, color, shape)[0] for n in T}
+    pj = json.load(open(f"{d}/pool.json")); assert pj["n_pool"] == args.pool
+    prow = pj["rows"]
+    # refs[n] = list of pool indices (best first), padded table for batched lookup
+    refs = {}
+    for n in T:
+        cand = sorted([r for r in prow if r["n"] == n], key=lambda r: (abs(r["owl"] - n) + abs(r["col"] - n), r["i"]))
+        good = [r["i"] for r in cand if abs(r["owl"] - n) + abs(r["col"] - n) <= args.maxscore][:args.k]
+        refs[n] = good or [cand[0]["i"]]
+    print(f"  {color}/{shape} refs per n: " + " ".join(str(len(refs[n])) for n in T), flush=True)
+    K = max(len(v) for v in refs.values())
+    Rtab = torch.stack([torch.stack([pool[refs[n][min(j, len(refs[n]) - 1)]] for j in range(K)]) for n in T]).to(dev)  # (10,K,c,h,w)
+    Rlf = lowfreq(Rtab.flatten(0, 1)).view(len(T), K, -1)
+    valid = torch.tensor([[j < len(refs[n]) for j in range(K)] for n in T], device=dev)
+    NN = torch.tensor(T, device=dev)
+    cb_all = torch.stack([gen.encode_prompts([P[n]]).pooled[0].float() for n in T])
+
+    def target(e, j):  # e (B,...) on dev, j index into T
+        sim = (Rlf[j] * lowfreq(e)[:, None, :]).sum(-1).masked_fill(~valid[j], -9)
+        pick = sim.argmax(1)
+        return slerp_b(e, Rtab[j, pick], BL), pick
+
+    f = f"{d}/sampler_{TAG}_bl{int(BL * 100)}.pt"; net = build_sampler(scfg, c, cb_all.shape[1]).to(dev)
+    if os.path.exists(f):
+        net.load_state_dict(torch.load(f))
+    else:
+        opt = torch.optim.AdamW(net.parameters(), lr=2e-4)
+        sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, STEPS); g = torch.Generator().manual_seed(7)
+        for step in range(STEPS):
+            j = torch.randint(0, len(T), (16,), generator=g).to(dev); e = torch.randn(16, c, h, w, generator=g).to(dev)
+            with torch.no_grad():
+                tg, _ = target(e, j)
+            loss = F.mse_loss(net(e, NN[j], cb_all[j]), tg)
+            opt.zero_grad(set_to_none=True); loss.backward()
+            torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sch.step()
+        torch.save(net.state_dict(), f)
+    net.eval()
+
+    rows, thumbs = [], {}
+    pairs = [(s, n) for s in range(SEEDS) for n in T]
+    for tag in (f"sel{int(BL * 100)}", f"multi{int(BL * 100)}"):
+        imgs, picks = {}, {}
+        for b in range(0, len(pairs), 8):
+            pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
+            j = torch.tensor([n - 1 for _, n in pb], device=dev)
+            with torch.no_grad():
+                tg, pk = target(e, j)
+                z = tg if tag.startswith("sel") else net(e, NN[j], cb_all[j])
+                u8 = to_uint8_images(gen.decode(gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb]))))
+            oc = [float(r.count) for r in count_images(owl, list(u8), color, shape)]
+            for k, (s, n) in enumerate(pb):
+                imgs[(s, n)] = u8[k]
+                rows.append(dict(color=color, shape=shape, arm=tag, seed=s, target=n, owl=oc[k],
+                                 col=float(col.count(u8[k], color, shape).count), ref=int(pk[k])))
+        div = float(np.mean([np.stack([imgs[(s, n)].astype(np.float32) for s in range(SEEDS)]).std(axis=0).mean() for n in T]))
+        for r in rows:
+            if r["arm"] == tag: r["div"] = div
+        for s in range(3):
+            thumbs[f"{tag}_s{s}"] = np.stack([imgs[(s, n)][::2, ::2] for n in T])
+        sel = [r for r in rows if r["arm"] == tag]
+        nref = np.mean([len({r["ref"] for r in sel if r["target"] == n}) for n in T])
+        print(f"  {color}/{shape} {tag:>8}: MAE owl {np.mean([abs(r['owl'] - r['target']) for r in sel]):.2f}"
+              f"  col {np.mean([abs(r['col'] - r['target']) for r in sel]):.2f}"
+              f"  exact {np.mean([r['owl'] == r['target'] for r in sel]):.2f}  div {div:.1f}  refs used/n {nref:.1f}", flush=True)
+    json.dump(rows, open(f"{d}/eval_multi_{TAG}.json", "w"), indent=1)
+    np.savez_compressed(f"{d}/thumbs_multi_{TAG}.npz", **thumbs)
+    print(f"  {color}/{shape} done ({(time.perf_counter() - t0) / 60:.1f} min)\n", flush=True)
