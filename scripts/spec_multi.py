@@ -37,9 +37,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--cells", default="all"); ap.add_argument("--k", type=int, default=4)
 ap.add_argument("--maxscore", type=float, default=2.0); ap.add_argument("--blend", type=float, default=0.85)
 ap.add_argument("--pool", type=int, default=48); ap.add_argument("--tag", default="")
+ap.add_argument("--routed", action="store_true", help="feed the nearest-reference index to Δφ as a learned embedding")
 args = ap.parse_args()
 cells = CELLS if args.cells == "all" else [tuple(x.split("/")) for x in args.cells.split(",")]
-BL = args.blend; TAG = args.tag or f"k{args.k}"
+BL = args.blend; TAG = args.tag or (f"k{args.k}" + ("r" if args.routed else ""))
 
 
 def slerp_b(a, b, t):
@@ -89,6 +90,16 @@ for color, shape in cells:
         return slerp_b(e, Rtab[j, pick], BL), pick
 
     f = f"{d}/sampler_{TAG}_bl{int(BL * 100)}.pt"; net = build_sampler(scfg, c, cb_all.shape[1]).to(dev)
+    if args.routed:
+        # k = nearest reference by low-frequency layout: a fixed, parameter-free function of ε.
+        # Δφ gets it as an embedding added to its condition, so it need not learn the hard switch.
+        net.route = torch.nn.Embedding(K, int(scfg.get("cond_dim", 256))).to(dev)
+        _cond = net.condition
+        net.condition = lambda n, cb, _c=_cond: _c(n, cb) + net.route(net._k)
+    def run(e, j):
+        if args.routed:
+            net._k = target(e, j)[1]
+        return net(e, NN[j], cb_all[j])
     if os.path.exists(f):
         net.load_state_dict(torch.load(f))
     else:
@@ -98,7 +109,7 @@ for color, shape in cells:
             j = torch.randint(0, len(T), (16,), generator=g).to(dev); e = torch.randn(16, c, h, w, generator=g).to(dev)
             with torch.no_grad():
                 tg, _ = target(e, j)
-            loss = F.mse_loss(net(e, NN[j], cb_all[j]), tg)
+            loss = F.mse_loss(run(e, j), tg)
             opt.zero_grad(set_to_none=True); loss.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sch.step()
         torch.save(net.state_dict(), f)
@@ -106,14 +117,14 @@ for color, shape in cells:
 
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
-    for tag in (f"sel{int(BL * 100)}", f"multi{int(BL * 100)}"):
+    for tag in (f"sel{int(BL * 100)}", f"{TAG}_{int(BL * 100)}"):
         imgs, picks = {}, {}
         for b in range(0, len(pairs), 8):
             pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
             j = torch.tensor([n - 1 for _, n in pb], device=dev)
             with torch.no_grad():
                 tg, pk = target(e, j)
-                z = tg if tag.startswith("sel") else net(e, NN[j], cb_all[j])
+                z = tg if tag.startswith("sel") else run(e, j)
                 u8 = to_uint8_images(gen.decode(gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb]))))
             oc = [float(r.count) for r in count_images(owl, list(u8), color, shape)]
             for k, (s, n) in enumerate(pb):

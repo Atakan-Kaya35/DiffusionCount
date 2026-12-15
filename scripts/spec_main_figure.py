@@ -9,7 +9,9 @@ import matplotlib.pyplot as plt
 
 OUT = r"C:/Users/atakan/Documents/School/CS485/DiffusionCount/runs/specmain"
 ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--out", default=f"{OUT}/specmain_grid.png"); args = ap.parse_args()
+ap.add_argument("--out", default=f"{OUT}/specmain_grid.png")
+ap.add_argument("--fig-cells", default="", help="comma list like red_cross,blue_star; default all")
+ap.add_argument("--arms", default="", help="comma list of arms to draw; default all"); args = ap.parse_args()
 T = list(range(1, 11))
 
 cells = sorted(d for d in glob.glob(f"{OUT}/*/") if os.path.exists(f"{d}/eval.json"))
@@ -39,14 +41,16 @@ for a in arms:
     print(f"{'POOLED':>15} {a:>8} {m:7.2f} {mc:7.2f} {ex:6.2f} {w1:7.2f} {b:+6.2f} {dv:6.1f}")
 print("  constant-predictor bar over 1..10: MAE 2.50")
 
-nrow = len(cells) * len(arms)
+fc = [d for d in cells if not args.fig_cells or os.path.basename(d.rstrip("/\\")) in args.fig_cells.split(",")]
+fa = args.arms.split(",") if args.arms else arms
+nrow = len(fc) * len(fa)
 fig, ax = plt.subplots(nrow, 10, figsize=(16, 1.75 * nrow))
 ax = np.atleast_2d(ax)
-for ci, d in enumerate(cells):
+for ci, d in enumerate(fc):
     name = os.path.basename(d.rstrip("/\\")).replace("_", "/")
     th = np.load(f"{d}/thumbs.npz"); rr = json.load(open(f"{d}/eval.json"))
-    for ai, a in enumerate(arms):
-        i = ci * len(arms) + ai
+    for ai, a in enumerate(fa):
+        i = ci * len(fa) + ai
         sel = [r for r in rr if r["arm"] == a]
         mae = np.mean([abs(r["owl"] - r["target"]) for r in sel])
         cnt = {r["target"]: r["owl"] for r in sel if r["seed"] == args.seed}
