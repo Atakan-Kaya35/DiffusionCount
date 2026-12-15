@@ -29,7 +29,7 @@ from countsampler.utils.config import load_config
 from countsampler.utils.misc import resolve_device, seed_everything, to_uint8_images
 
 OUT = r"C:/Users/atakan/Documents/School/CS485/DiffusionCount/runs/specmain"
-T = list(range(1, 11)); SEEDS = 8; EVAL_SEED = 24680; POOL_SEED = 13579; STEPS = 4000
+T = list(range(1, 11)); SEEDS = 8; EVAL_SEED = 24680; POOL_SEED = 13579
 CELLS = [("red", "cross"), ("blue", "cross"), ("green", "cross"), ("yellow", "cross"),
          ("red", "star"), ("blue", "star"), ("green", "star"),
          ("red", "diamond"), ("blue", "diamond"), ("red", "triangle")]
@@ -37,8 +37,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--cells", default="all"); ap.add_argument("--k", type=int, default=4)
 ap.add_argument("--maxscore", type=float, default=2.0); ap.add_argument("--blend", type=float, default=0.85)
 ap.add_argument("--pool", type=int, default=48); ap.add_argument("--tag", default="")
+ap.add_argument("--steps", type=int, default=4000)
+ap.add_argument("--pairemb", action="store_true", help="route embedding per (count, reference) pair instead of per reference slot")
 ap.add_argument("--routed", action="store_true", help="feed the nearest-reference index to Δφ as a learned embedding")
-args = ap.parse_args()
+args = ap.parse_args(); STEPS = args.steps
 cells = CELLS if args.cells == "all" else [tuple(x.split("/")) for x in args.cells.split(",")]
 BL = args.blend; TAG = args.tag or (f"k{args.k}" + ("r" if args.routed else ""))
 
@@ -104,12 +106,12 @@ for color, shape in cells:
     if args.routed:
         # k = nearest reference by low-frequency layout: a fixed, parameter-free function of ε.
         # Δφ gets it as an embedding added to its condition, so it need not learn the hard switch.
-        net.route = torch.nn.Embedding(K, int(scfg.get("cond_dim", 256))).to(dev)
+        net.route = torch.nn.Embedding(K * (len(T) if args.pairemb else 1), int(scfg.get("cond_dim", 256))).to(dev)
         _cond = net.condition
         net.condition = lambda n, cb, _c=_cond: _c(n, cb) + net.route(net._k)
     def run(e, j):
         if args.routed:
-            net._k = target(e, j)[1]
+            net._k = target(e, j)[1] + (j * K if args.pairemb else 0)
         return net(e, NN[j], cb_all[j])
     if os.path.exists(f):
         net.load_state_dict(torch.load(f))
