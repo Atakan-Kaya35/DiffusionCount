@@ -3727,3 +3727,32 @@ own image-quality controller. The honest conclusion is that REINFORCE on a detec
 the route here, and the reason is geometric rather than a matter of tuning.
 
 `runs/baselines/arms.png` shows all four arms on one seed.
+
+---
+
+## 2026-12-14 – 12-16 · The spec's main setup: true count in the prompt, counts 1-10
+
+Everything before this entry was the spec's §7 ablation (count removed from the prompt). The spec's
+main setting puts the TRUE count in the prompt ("n red crosses", n = 1..10) and Δφ edits the noise
+on top. `scripts/spec_main.py`: per cell, a 48-noise pool rendered under every p_n and counted
+twice, the best reference per n, Δφ distilled to slerp(ε, r_n, blend), scored on bank 24680.
+
+Ten cells, 800 images per arm: prompt-only MAE 3.86 / 20% exact; Δφ@0.75 1.97; Δφ@0.85 1.38 / 43%
+exact, at diversity 0.39 of prompt-only.
+
+Diversity (`scripts/spec_multi.py`): K references per count, seed routed to the reference with the
+most similar 8x8 low-frequency layout. Unrouted distillation blurred the references (red/cross
+MAE 2.21). Routing passed in as an embedding: k=4 / pool 48 gives 1.34 at 0.69; k=6 / pool 128
+gives 1.48 at 0.82 with 4k steps, then **1.25 at 0.80** with a per-(n, k) embedding and 12k steps.
+The no-network ceiling is 1.21 at 0.79. vs prompt-only: +2.61 [+2.37, +2.85], n = 800.
+
+Shared Δφ (`scripts/spec_shared.py`): trained on 7 cells, train-cell MAE 1.17 (better than
+per-cell), held-out +0.29 [-0.11, +0.68]. Grown to 24 cells (6 colours x 4 shapes), trained on 20,
+4 held-out combinations: train 1.79 vs 4.11, held-out +0.07 [-0.36, +0.49]. No transfer, even
+with every colour and shape seen.
+
+Operational: another process held ~3 GB VRAM; VAE decode at chunk 4 spilled into shared memory
+(9 s per batch of 8 vs 1 s at chunk 1). `scripts/speed_probe.py` measures it;
+`scripts/iassistant.ps1 off|on` frees and restores the memory.
+
+Write-up: docs/RESULTS.md Part A.

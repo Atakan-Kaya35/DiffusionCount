@@ -7,6 +7,129 @@ Everything below is measured, not estimated. Every image is counted twice (OWLv2
 independent colour counter), every comparison uses held-out seeds, and every baseline is read
 from a stored result set rather than regenerated per run.
 
+The document has two parts. **Part A** (this section) is the spec's *main* configuration — the
+true count is in the prompt and Δφ edits the noise on top of it, counts 1–10. **Part B**
+(sections 1–11) is the spec's §7 *ablation* — the number removed from the prompt, so the noise
+alone must carry the count.
+
+---
+
+## A. The spec's main setup: true count in the prompt, counts 1–10
+
+Spec §1 defines the prompt as p_n = "n red circles" with n ∈ {1, …, 10}, and Δφ edits the
+starting noise under that prompt. The prompt always carries the **number actually wanted**. It is
+never a different number chosen to steer the output, so this is not the "ask for another number"
+tactic rejected in Part B. Same frozen SD-Turbo, same two counters, same held-out seed bank
+(24680, 8 seeds), ten colour/shape cells, 800 images per arm. Over counts 1–10, always guessing
+the same number scores **MAE 2.50**; that is the zero line here.
+
+### A.1 Headline
+
+| arm | MAE | exact | within ±1 | diversity vs prompt-only |
+|---|---|---|---|---|
+| number in the prompt, untouched noise | 3.86 | 20% | 35% | 1.00 |
+| Δφ, one reference per count, blend 0.75 | 1.97 | 33% | 59% | 0.55 |
+| Δφ, one reference per count, blend 0.85 | 1.38 | 43% | 68% | 0.39 |
+| Δφ, routed, ≤4 references (pool 48) | 1.34 | 41% | 68% | 0.69 |
+| **Δφ, routed, ≤6 references (pool 128), 12k steps** | **1.25** | **42%** | **71%** | **0.80** |
+| *ceiling: direct pull to nearest reference, no network* | *1.21* | *44%* | *71%* | *0.79* |
+
+- Best arm vs number-in-prompt, paired over (cell, seed, count), n = 800:
+  **+2.61 objects, 95% CI [+2.37, +2.85]**.
+- Best arm vs one-reference Δφ: **+0.13 [+0.00, +0.26]**. It is at least as accurate while
+  keeping twice the diversity.
+- **Every cell beats both the prompt baseline and the 2.50 constant bar.** The weakest cell is
+  yellow/cross; its colour counter also disagrees most with OWLv2.
+- Prompting alone overdraws: mean(counted − requested) = **+3.50**. One-reference Δφ at 0.85
+  cuts that to +1.04.
+
+Data: [`results/data/specmain/summary_all.txt`](results/data/specmain/summary_all.txt), raw
+rows in [`results/data/specmain/eval_rows.json`](results/data/specmain/eval_rows.json).
+
+![Spec main setup, four cells, prompt vs Δφ](figures/specmain_ten_grid.png)
+
+### A.2 The diversity fix
+
+With one reference noise per count, every seed is pulled 85% of the way to the same noise, so
+the pictures for one request look alike (diversity 0.39). The fix:
+
+1. Keep up to K references per count: the pool noises both counters read closest to n.
+2. Send each seed to the reference whose **low-frequency layout** (8×8 pooled latent) is most
+   like its own.
+3. Pass that choice to Δφ as a learned embedding. The routing is a fixed, parameter-free
+   function of ε, so the sampler is still Δφ(ε, n, c̄) as in spec Eq. 2.
+
+Without step 3 the network had to learn the hard switch itself and blurred the references
+(MAE 2.21 on red/cross). With it, and with one embedding per (count, reference) pair plus 12k
+training steps, the learned sampler lands within 0.04 MAE of the no-network ceiling.
+
+![Diversity at a fixed request, blue/star](figures/specmain_diversity_blue_star.png)
+
+![Diversity at a fixed request, red/cross](figures/specmain_diversity_red_cross.png)
+
+![Prompt vs one-reference vs routed Δφ](figures/specmain_best_grid.png)
+
+### A.3 One shared Δφ, and held-out cells (spec §7)
+
+The pool step is per cell. A shared Δφ conditioned on c̄ = pooled(p_n) sees both the number and
+the colour/shape, so it was tested for transfer to cells it never trained on. No routing was used
+here: a reference index means nothing on a cell whose pool was never built.
+
+| training cells | on training cells (MAE, shared vs prompt) | on held-out cells (MAE, shared vs prompt) |
+|---|---|---|
+| 7 (3 held out: unseen shape, unseen colour, unseen combination) | **1.17 vs 3.67**, +2.50 [+2.24, +2.79] | 4.01 vs 4.30, +0.29 [−0.11, +0.68] |
+| 20 of 24 (6 colours × 4 shapes; 4 held-out *combinations*, every colour and shape seen) | **1.79 vs 4.11**, +2.31 [+2.13, +2.51] | 4.56 vs 4.62, +0.07 [−0.36, +0.49] |
+
+- **One model can serve many cells.** On its 7 training cells the shared sampler is *more*
+  accurate than the per-cell ones (1.17 vs 1.38). At 20 cells it still gains +2.3 objects.
+- **It does not transfer to an unseen cell**, even when every colour and every shape has been
+  seen. Per held-out cell: green/triangle 3.73 → 2.23 and yellow/star 5.15 → 4.30 improve;
+  orange/cross 4.16 → 5.22 and purple/diamond 5.46 → 6.49 get worse. Pooled, the change is
+  indistinguishable from zero.
+- This repeats the Part B finding in the main setup. The noise→count mapping is specific to each
+  colour/shape combination, and it does not factor into a colour part and a shape part.
+
+![Held-out combinations, 24-cell shared model](figures/specmain_heldout24_grid.png)
+
+![Held-out cells, 7-cell shared model](figures/specmain_heldout_grid.png)
+
+### A.4 Limitations of Part A
+
+- **Fitted cells only.** A new colour/shape needs its own pool: 128 noises × 10 prompts ≈ 8 min
+  of GPU. See A.3.
+- **Diversity is 0.80, not 1.00.** Up to six references per count still narrow the layouts.
+- **Some shapes break** at blend 0.85. Crosses fragment into "F" shapes, triangles merge, and
+  objects get cut off at the border. No image-quality metric is reported yet.
+- **The orange colour counter is unreliable** (correlation 0.70 with OWLv2, mean +2.8). OWLv2
+  is the primary count throughout.
+- **OWLv2 sometimes reads a dense image as 1** (one whole-image box). This hits every arm equally,
+  and the colour counter column is the check.
+
+### A.5 Reproducing Part A
+
+```powershell
+python scripts/spec_main.py --blends 0.75,0.85
+```
+
+```powershell
+python scripts/spec_multi.py --routed --pairemb --steps 12000 --pool 128 --k 6 --tag k6rp_s12k
+```
+
+```powershell
+python scripts/spec_summary.py k4r k6r_p128 k6rp_s12k
+```
+
+```powershell
+$env:ALLCELLS=1; python scripts/spec_shared.py --heldout yellow/star,purple/diamond,orange/cross,green/triangle --tag h4_24
+```
+
+On a GPU shared with other work, keep `generator.batch_chunk=1` (the scripts set it). At chunk 4,
+VAE decode spills into shared memory and runs about 10× slower.
+
+---
+
+# Part B — the count-free ablation (spec §7)
+
 ---
 
 ## 1. The setup in one paragraph
