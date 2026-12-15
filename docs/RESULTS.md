@@ -97,6 +97,24 @@ here: a reference index means nothing on a cell whose pool was never built.
 - This repeats the Part B finding in the main setup. The noise→count mapping is specific to each
   colour/shape combination, and it does not factor into a colour part and a shape part.
 
+**Adding a new cell cheaply** (`scripts/spec_fewshot.py`). Zero-shot transfer fails, so the
+question becomes how small a pool a new cell needs. Each of the four held-out combinations got a
+tiny pool, the first m of its noises (m × 10 renders), and Δφ was fitted to it with 1,500 steps:
+
+| on the 4 held-out cells, n = 320 | MAE |
+|---|---|
+| number in the prompt | 4.62 |
+| shared 20-cell Δφ, zero-shot | 4.38 |
+| pool of 16 (160 renders, ~1 min) | 2.50–2.53 |
+| **pool of 32 (320 renders, ~2 min)** | **1.94–2.02** |
+
+- Pool of 32 vs the prompt: **+2.68 [+2.34, +3.04]**.
+- Fine-tuning from the shared model vs training from scratch: +0.07 [−0.06, +0.21] at m = 32 and
+  −0.03 [−0.15, +0.09] at m = 16. **The shared initialisation does not help.** Everything comes
+  from the cell's own tiny pool.
+- So a new colour/shape costs about two minutes of rendering for MAE ≈ 2.0. The full 128-noise
+  pool reaches 1.25–1.4.
+
 ![Held-out combinations, 24-cell shared model](figures/specmain_heldout24_grid.png)
 
 ![Held-out cells, 7-cell shared model](figures/specmain_heldout_grid.png)
