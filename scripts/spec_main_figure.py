@@ -11,7 +11,9 @@ OUT = r"C:/Users/atakan/Documents/School/CS485/DiffusionCount/runs/specmain"
 ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", default=f"{OUT}/specmain_grid.png")
 ap.add_argument("--fig-cells", default="", help="comma list like red_cross,blue_star; default all")
-ap.add_argument("--arms", default="", help="comma list of arms to draw; default all"); args = ap.parse_args()
+ap.add_argument("--arms", default="", help="comma list of arms to draw; default all")
+ap.add_argument("--multi", default="", help="comma list of spec_multi tags to load too"); args = ap.parse_args()
+MT = [t for t in args.multi.split(",") if t]
 T = list(range(1, 11))
 
 cells = sorted(d for d in glob.glob(f"{OUT}/*/") if os.path.exists(f"{d}/eval.json"))
@@ -48,7 +50,9 @@ fig, ax = plt.subplots(nrow, 10, figsize=(16, 1.75 * nrow))
 ax = np.atleast_2d(ax)
 for ci, d in enumerate(fc):
     name = os.path.basename(d.rstrip("/\\")).replace("_", "/")
-    th = np.load(f"{d}/thumbs.npz"); rr = json.load(open(f"{d}/eval.json"))
+    th = dict(np.load(f"{d}/thumbs.npz")); rr = json.load(open(f"{d}/eval.json"))
+    for t in MT:
+        th.update(np.load(f"{d}/thumbs_multi_{t}.npz")); rr += json.load(open(f"{d}/eval_multi_{t}.json"))
     for ai, a in enumerate(fa):
         i = ci * len(fa) + ai
         sel = [r for r in rr if r["arm"] == a]
