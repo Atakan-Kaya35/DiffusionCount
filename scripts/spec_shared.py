@@ -37,7 +37,13 @@ ap.add_argument("--heldout", default="red/triangle,yellow/cross,blue/diamond")
 ap.add_argument("--blend", type=float, default=0.85); ap.add_argument("--steps", type=int, default=12000)
 ap.add_argument("--pool", type=int, default=128); ap.add_argument("--tag", default="h3")
 args = ap.parse_args(); BL = args.blend
+if os.environ.get("ALLCELLS"):  # every cell with a full pool and a prompt baseline on disk
+    import glob
+    CELLS = sorted(tuple(os.path.basename(d.rstrip("/\\")).split("_")) for d in glob.glob(f"{OUT}/*_*/")
+                   if os.path.exists(f"{d}/eval.json") and os.path.exists(f"{d}/pool.json")
+                   and json.load(open(f"{d}/pool.json"))["n_pool"] >= args.pool)
 HELD = [tuple(x.split("/")) for x in args.heldout.split(",") if x]
+assert all(hc in CELLS for hc in HELD), f"held-out cell missing: {HELD}"
 TRAIN = [c for c in CELLS if c not in HELD]
 
 
