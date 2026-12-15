@@ -3748,8 +3748,9 @@ The no-network ceiling is 1.21 at 0.79. vs prompt-only: +2.61 [+2.37, +2.85], n 
 
 Shared Δφ (`scripts/spec_shared.py`): trained on 7 cells, train-cell MAE 1.17 (better than
 per-cell), held-out +0.29 [-0.11, +0.68]. Grown to 24 cells (6 colours x 4 shapes), trained on 20,
-4 held-out combinations: train 1.79 vs 4.11, held-out +0.07 [-0.36, +0.49]. No transfer, even
-with every colour and shape seen.
+4 held-out combinations: train 1.84 vs 4.18 (12k steps) / 1.42 (36k), held-out +0.07 [-0.36, +0.49]
+/ +0.25 [-0.16, +0.65]. No significant transfer, even with every colour and shape seen. (First
+report said 1.79 vs 4.11: computed on 19 of 20 training cells before the run finished. Corrected.)
 
 Operational: another process held ~3 GB VRAM; VAE decode at chunk 4 spilled into shared memory
 (9 s per batch of 8 vs 1 s at chunk 1). `scripts/speed_probe.py` measures it;

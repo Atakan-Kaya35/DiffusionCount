@@ -77,15 +77,23 @@ here: a reference index means nothing on a cell whose pool was never built.
 
 | training cells | on training cells (MAE, shared vs prompt) | on held-out cells (MAE, shared vs prompt) |
 |---|---|---|
-| 7 (3 held out: unseen shape, unseen colour, unseen combination) | **1.17 vs 3.67**, +2.50 [+2.24, +2.79] | 4.01 vs 4.30, +0.29 [−0.11, +0.68] |
-| 20 of 24 (6 colours × 4 shapes; 4 held-out *combinations*, every colour and shape seen) | **1.79 vs 4.11**, +2.31 [+2.13, +2.51] | 4.56 vs 4.62, +0.07 [−0.36, +0.49] |
+| 7 (3 held out: unseen shape, unseen colour, unseen combination) | **1.17 vs 3.67**, +2.50 [+2.23, +2.77] | 4.01 vs 4.30, +0.29 [−0.12, +0.70] |
+| 20 of 24 (6 colours × 4 shapes; 4 held-out *combinations*, every colour and shape seen), 12k steps | **1.84 vs 4.18**, +2.34 [+2.16, +2.52] | 4.56 vs 4.62, +0.07 [−0.36, +0.49] |
+| same, 36k steps | **1.42 vs 4.18**, +2.76 [+2.59, +2.94] | 4.38 vs 4.62, +0.25 [−0.16, +0.65] |
 
 - **One model can serve many cells.** On its 7 training cells the shared sampler is *more*
-  accurate than the per-cell ones (1.17 vs 1.38). At 20 cells it still gains +2.3 objects.
+  accurate than the per-cell ones (1.17 vs 1.38). At 20 cells with 36k steps it reaches 1.42,
+  level with the per-cell one-reference samplers, in a single model.
 - **It does not transfer to an unseen cell**, even when every colour and every shape has been
   seen. Per held-out cell: green/triangle 3.73 → 2.23 and yellow/star 5.15 → 4.30 improve;
   orange/cross 4.16 → 5.22 and purple/diamond 5.46 → 6.49 get worse. Pooled, the change is
   indistinguishable from zero.
+- **Per-cell held-out results are unstable** across training lengths: purple/diamond goes from
+  6.49 at 12k steps to 2.95 at 36k, and green/triangle from 2.23 to 3.56. Single held-out cells
+  should not be read as evidence either way; only the pooled interval should.
+- *Correction:* an earlier version of this table gave the 20-cell training row as 1.79 vs 4.11.
+  That was computed before the last training cell had been written, so it covered 19 cells. The
+  row above covers all 20.
 - This repeats the Part B finding in the main setup. The noise→count mapping is specific to each
   colour/shape combination, and it does not factor into a colour part and a shape part.
 
