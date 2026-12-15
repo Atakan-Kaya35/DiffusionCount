@@ -68,8 +68,19 @@ scfg = dict(cfg.sampler); scfg["norm_preserve"] = True
 for color, shape in cells:
     t0 = time.perf_counter(); d = f"{OUT}/{color}_{shape}"
     P = {n: ps.prompt(n, color, shape)[0] for n in T}
-    pj = json.load(open(f"{d}/pool.json")); assert pj["n_pool"] == args.pool
-    prow = pj["rows"]
+    pj = json.load(open(f"{d}/pool.json")); prow = pj["rows"]
+    if pj["n_pool"] < args.pool:  # grow: the seeded stream's prefix is unchanged, so render only new indices
+        jobs = [(i, n) for n in T for i in range(pj["n_pool"], args.pool)]
+        for b in range(0, len(jobs), 8):
+            jb = jobs[b:b + 8]
+            with torch.no_grad():
+                u8 = to_uint8_images(gen.decode(gen.generate_latents(torch.stack([pool[i] for i, _ in jb]).to(dev),
+                                                                     gen.encode_prompts([P[n] for _, n in jb]))))
+            oc = [float(r.count) for r in count_images(owl, list(u8), color, shape)]
+            prow += [dict(i=i, n=n, owl=oc[k], col=float(col.count(u8[k], color, shape).count)) for k, (i, n) in enumerate(jb)]
+        json.dump(dict(n_pool=args.pool, rows=prow), open(f"{d}/pool.json", "w"))
+        print(f"  {color}/{shape} pool grown to {args.pool} ({(time.perf_counter() - t0) / 60:.1f} min)", flush=True)
+    prow = [r for r in prow if r["i"] < args.pool]
     # refs[n] = list of pool indices (best first), padded table for batched lookup
     refs = {}
     for n in T:
