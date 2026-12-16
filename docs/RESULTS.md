@@ -526,3 +526,30 @@ Each n uses every pool noise whose image had exactly n objects as a reference (O
 - Exact references are also scarce at high n (often 0–2 at n ≥ 8 out of 128).
 
 **Conclusion.** Noise modification has reached its practical limit. Any variety that comes from the seed costs count accuracy. This motivates the move to other mechanisms.
+
+## Part C — new directions
+
+### C.1 Two-stage: black silhouettes, then colour in (`scripts/twostage_probe.py`, `scripts/twostage_eval.py`)
+
+The pipeline has two stages:
+
+- **Stage 1.** Render "{count} black {shape}" with the true count in the prompt.
+- **Stage 2.** Colour the silhouette pixels in the target colour (a deterministic fill that keeps the shading), encode the image, and run one SDEdit step at timestep t with the colour prompt.
+
+Without the fill (plain SDEdit), the crosses stay black even at t = 950: the colour counter finds nothing and CLIP drops to 24–25. With the fill, colour and image quality hold.
+
+Results on 3 cells, 240 paired held-out images:
+
+| arm | MAE | exact | CLIP | div |
+|---|---|---|---|---|
+| number in the prompt | 3.25 | 20% | 30.33 | 54.9 |
+| **two-stage, colour-in, t = 300** | 2.73 | 25% | 29.63 | 50.4 |
+| two-stage, colour-in, t = 500 | 2.86 | 23% | 29.91 | 51.2 |
+| Δφ routed (A.2) | 1.14 | 43% | 30.30 | 46.3 |
+
+- Against the prompt alone, two-stage gains **+0.53 [+0.15, +0.90]**. The gain comes from crosses: red/cross MAE 3.42 → 2.34 and green/cross 3.06 → 2.25. Triangles get worse (3.27 → 3.60), because black triangles render worse than red ones.
+- Δφ remains better by 1.59 [1.22, 1.99].
+- Repainting keeps the stage-1 count in about 65% of images for crosses and 33–39% for triangles.
+- **The useful property:** stage 1 does not depend on colour (red/cross and green/cross have identical stage-1 counts). Anything that fixes the count in stage 1 therefore works per *shape* and serves every colour, which the per-cell Δφ cannot do. Counting a black-on-white silhouette is also cheap and exact (connected components) for crosses. Stars and diamonds render as textured or faceted objects, so the connected-component count breaks down for them.
+
+![Two-stage vs prompt vs Δφ](figures/twostage_grid.png)
