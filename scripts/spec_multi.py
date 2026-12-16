@@ -39,6 +39,8 @@ ap.add_argument("--maxscore", type=float, default=2.0); ap.add_argument("--blend
 ap.add_argument("--pool", type=int, default=48); ap.add_argument("--tag", default="")
 ap.add_argument("--steps", type=int, default=4000)
 ap.add_argument("--quality", action="store_true", help="prefer clean references: pool_quality.json CLIP minus border penalty")
+ap.add_argument("--exact", action="store_true", help="oracle bank: refs = every pool noise with owl == n and |col - n| <= 1 (up to --k); falls back to --maxscore")
+ap.add_argument("--selonly", action="store_true", help="evaluate only the no-network arms (prompt, sel); no training")
 ap.add_argument("--outtag", default="", help="name for output files (default: tag)")
 ap.add_argument("--clipeval", action="store_true", help="CLIP-score every eval image and also render the prompt-only arm")
 ap.add_argument("--pairemb", action="store_true", help="route embedding per (count, reference) pair instead of per reference slot")
@@ -96,7 +98,8 @@ for color, shape in cells:
         if args.quality:  # within the count tolerance, cleanest first: exact-ish counts (score<=1) before score 2
             qd = {(r["i"], r["n"]): r["clip"] - 50 * r["border"] for r in json.load(open(f"{d}/pool_quality.json"))}
             cand = sorted(cand, key=lambda r: (abs(r["owl"] - n) + abs(r["col"] - n) > 1, -qd[(r["i"], n)]))
-        good = [r["i"] for r in cand if abs(r["owl"] - n) + abs(r["col"] - n) <= args.maxscore][:args.k]
+        good = [r["i"] for r in cand if args.exact and r["owl"] == n and abs(r["col"] - n) <= 1][:args.k] or \
+               [r["i"] for r in cand if abs(r["owl"] - n) + abs(r["col"] - n) <= args.maxscore][:args.k]
         refs[n] = good or [cand[0]["i"]]
     print(f"  {color}/{shape} refs per n: " + " ".join(str(len(refs[n])) for n in T), flush=True)
     K = max(len(v) for v in refs.values())
@@ -122,7 +125,9 @@ for color, shape in cells:
         if args.routed:
             net._k = target(e, j)[1] + (j * K if args.pairemb else 0)
         return net(e, NN[j], cb_all[j])
-    if os.path.exists(f):
+    if args.selonly:
+        pass
+    elif os.path.exists(f):
         net.load_state_dict(torch.load(f))
     else:
         opt = torch.optim.AdamW(net.parameters(), lr=2e-4)
@@ -139,10 +144,10 @@ for color, shape in cells:
 
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
-    for tag in ["prompt", f"sel{int(BL * 100)}", f"{TAG}_{int(BL * 100)}"]:
+    for tag in ["prompt", f"sel{int(BL * 100)}"] + ([] if args.selonly else [f"{TAG}_{int(BL * 100)}"]):
         # arm cache: an arm's images depend only on its key, so render each one once per cell
         key = ("prompt" if tag == "prompt" else
-               f"sel{int(BL * 100)}_k{args.k}_p{args.pool}" + ("q" if args.quality else "") if tag.startswith("sel") else tag)
+               f"sel{int(BL * 100)}_k{args.k}_p{args.pool}" + ("q" if args.quality else "") + ("x" if args.exact else "") if tag.startswith("sel") else tag)
         cf = f"{d}/armcache/{key}"
         if os.path.exists(cf + ".json"):
             cr = json.load(open(cf + ".json"))

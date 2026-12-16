@@ -506,3 +506,23 @@ The test covers 3 cells (red/cross, red/triangle, green/cross), 240 paired image
 - So choosing references by quality raises CLIP measurably and costs no significant counting accuracy. By eye, though, the gain is small: broken triangles and fused crosses are still there, because the frozen generator itself produces them.
 
 ![Old vs clean references](figures/specmain_clean_refs.png)
+
+### A.7 Oracle bank (`spec_multi.py --exact --k 32`)
+
+Each n uses every pool noise whose image had exactly n objects as a reference (OWLv2 = n and colour counter within 1, at most 32). The pilot covers 3 cells with 240 paired images.
+
+| arm | MAE | exact |
+|---|---|---|
+| number in the prompt | 3.25 | 20% |
+| current routed sampler (K = 6, blend 0.85) | 1.14 | 43% |
+| bank lookup, blend 1.0 (no network) | 0.13 | 93% |
+| bank, blend 0.95 (no network) | 0.72 | 59% |
+| **bank, learned Δφ, blend 0.95** | 1.04 | 46% |
+
+- The learned bank sampler beats the current one by +0.10 [−0.10, +0.30], which is **not significant**.
+- At blend 1.0 the result is a lookup table, not a sampler: the seed only chooses which stored noise is used. Its 93% is therefore the ceiling of the idea.
+- Keeping just 5% of the seed already costs most of that. On red/triangle exact counts fall from 100% to 45%.
+- The count is fragile in the noise: a near-exact noise stops being exact under a small perturbation.
+- Exact references are also scarce at high n (often 0–2 at n ≥ 8 out of 128).
+
+**Conclusion.** Noise modification has reached its practical limit. Any variety that comes from the seed costs count accuracy. This motivates the move to other mechanisms.
