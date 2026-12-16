@@ -1,0 +1,1601 @@
+item,prompt,seed,object,target,counted,image_correct,n_cond,in_train_range,num_objects,image_file
+0,A realistic photo of a scene with eleven cars.,0,car,11,19,False,11,False,1,0000_s0.png
+0,A realistic photo of a scene with eleven cars.,1,car,11,22,False,11,False,1,0000_s1.png
+0,A realistic photo of a scene with eleven cars.,2,car,11,14,False,11,False,1,0000_s2.png
+0,A realistic photo of a scene with eleven cars.,3,car,11,12,False,11,False,1,0000_s3.png
+1,A realistic photo of a scene with twelve cars.,0,car,12,18,False,12,False,1,0001_s0.png
+1,A realistic photo of a scene with twelve cars.,1,car,12,13,False,12,False,1,0001_s1.png
+1,A realistic photo of a scene with twelve cars.,2,car,12,19,False,12,False,1,0001_s2.png
+1,A realistic photo of a scene with twelve cars.,3,car,12,11,False,12,False,1,0001_s3.png
+2,A realistic photo of a scene with thirteen cars.,0,car,13,21,False,13,False,1,0002_s0.png
+2,A realistic photo of a scene with thirteen cars.,1,car,13,21,False,13,False,1,0002_s1.png
+2,A realistic photo of a scene with thirteen cars.,2,car,13,11,False,13,False,1,0002_s2.png
+2,A realistic photo of a scene with thirteen cars.,3,car,13,14,False,13,False,1,0002_s3.png
+3,A realistic photo of a scene with fourteen cars.,0,car,14,16,False,14,False,1,0003_s0.png
+3,A realistic photo of a scene with fourteen cars.,1,car,14,13,False,14,False,1,0003_s1.png
+3,A realistic photo of a scene with fourteen cars.,2,car,14,16,False,14,False,1,0003_s2.png
+3,A realistic photo of a scene with fourteen cars.,3,car,14,19,False,14,False,1,0003_s3.png
+4,A realistic photo of a scene with fifteen cars.,0,car,15,36,False,15,False,1,0004_s0.png
+4,A realistic photo of a scene with fifteen cars.,1,car,15,21,False,15,False,1,0004_s1.png
+4,A realistic photo of a scene with fifteen cars.,2,car,15,23,False,15,False,1,0004_s2.png
+4,A realistic photo of a scene with fifteen cars.,3,car,15,19,False,15,False,1,0004_s3.png
+5,A realistic photo of a scene with sixteen cars.,0,car,16,31,False,16,False,1,0005_s0.png
+5,A realistic photo of a scene with sixteen cars.,1,car,16,23,False,16,False,1,0005_s1.png
+5,A realistic photo of a scene with sixteen cars.,2,car,16,30,False,16,False,1,0005_s2.png
+5,A realistic photo of a scene with sixteen cars.,3,car,16,14,False,16,False,1,0005_s3.png
+6,A realistic photo of a scene with seventeen cars.,0,car,17,25,False,17,False,1,0006_s0.png
+6,A realistic photo of a scene with seventeen cars.,1,car,17,26,False,17,False,1,0006_s1.png
+6,A realistic photo of a scene with seventeen cars.,2,car,17,11,False,17,False,1,0006_s2.png
+6,A realistic photo of a scene with seventeen cars.,3,car,17,18,False,17,False,1,0006_s3.png
+7,A realistic photo of a scene with eighteen cars.,0,car,18,29,False,18,False,1,0007_s0.png
+7,A realistic photo of a scene with eighteen cars.,1,car,18,21,False,18,False,1,0007_s1.png
+7,A realistic photo of a scene with eighteen cars.,2,car,18,19,False,18,False,1,0007_s2.png
+7,A realistic photo of a scene with eighteen cars.,3,car,18,18,True,18,False,1,0007_s3.png
+8,A realistic photo of a scene with nineteen cars.,0,car,19,38,False,19,False,1,0008_s0.png
+8,A realistic photo of a scene with nineteen cars.,1,car,19,24,False,19,False,1,0008_s1.png
+8,A realistic photo of a scene with nineteen cars.,2,car,19,27,False,19,False,1,0008_s2.png
+8,A realistic photo of a scene with nineteen cars.,3,car,19,20,False,19,False,1,0008_s3.png
+9,A realistic photo of a scene with twenty cars.,0,car,20,33,False,20,False,1,0009_s0.png
+9,A realistic photo of a scene with twenty cars.,1,car,20,24,False,20,False,1,0009_s1.png
+9,A realistic photo of a scene with twenty cars.,2,car,20,26,False,20,False,1,0009_s2.png
+9,A realistic photo of a scene with twenty cars.,3,car,20,22,False,20,False,1,0009_s3.png
+10,A realistic photo of a scene with eleven airplanes.,0,airplane,11,17,False,11,False,1,0010_s0.png
+10,A realistic photo of a scene with eleven airplanes.,1,airplane,11,18,False,11,False,1,0010_s1.png
+10,A realistic photo of a scene with eleven airplanes.,2,airplane,11,13,False,11,False,1,0010_s2.png
+10,A realistic photo of a scene with eleven airplanes.,3,airplane,11,10,False,11,False,1,0010_s3.png
+11,A realistic photo of a scene with twelve airplanes.,0,airplane,12,19,False,12,False,1,0011_s0.png
+11,A realistic photo of a scene with twelve airplanes.,1,airplane,12,19,False,12,False,1,0011_s1.png
+11,A realistic photo of a scene with twelve airplanes.,2,airplane,12,14,False,12,False,1,0011_s2.png
+11,A realistic photo of a scene with twelve airplanes.,3,airplane,12,11,False,12,False,1,0011_s3.png
+12,A realistic photo of a scene with thirteen airplanes.,0,airplane,13,17,False,13,False,1,0012_s0.png
+12,A realistic photo of a scene with thirteen airplanes.,1,airplane,13,17,False,13,False,1,0012_s1.png
+12,A realistic photo of a scene with thirteen airplanes.,2,airplane,13,12,False,13,False,1,0012_s2.png
+12,A realistic photo of a scene with thirteen airplanes.,3,airplane,13,13,True,13,False,1,0012_s3.png
+13,A realistic photo of a scene with fourteen airplanes.,0,airplane,14,18,False,14,False,1,0013_s0.png
+13,A realistic photo of a scene with fourteen airplanes.,1,airplane,14,18,False,14,False,1,0013_s1.png
+13,A realistic photo of a scene with fourteen airplanes.,2,airplane,14,15,False,14,False,1,0013_s2.png
+13,A realistic photo of a scene with fourteen airplanes.,3,airplane,14,11,False,14,False,1,0013_s3.png
+14,A realistic photo of a scene with fifteen airplanes.,0,airplane,15,20,False,15,False,1,0014_s0.png
+14,A realistic photo of a scene with fifteen airplanes.,1,airplane,15,19,False,15,False,1,0014_s1.png
+14,A realistic photo of a scene with fifteen airplanes.,2,airplane,15,17,False,15,False,1,0014_s2.png
+14,A realistic photo of a scene with fifteen airplanes.,3,airplane,15,16,False,15,False,1,0014_s3.png
+15,A realistic photo of a scene with sixteen airplanes.,0,airplane,16,22,False,16,False,1,0015_s0.png
+15,A realistic photo of a scene with sixteen airplanes.,1,airplane,16,23,False,16,False,1,0015_s1.png
+15,A realistic photo of a scene with sixteen airplanes.,2,airplane,16,18,False,16,False,1,0015_s2.png
+15,A realistic photo of a scene with sixteen airplanes.,3,airplane,16,15,False,16,False,1,0015_s3.png
+16,A realistic photo of a scene with seventeen airplanes.,0,airplane,17,21,False,17,False,1,0016_s0.png
+16,A realistic photo of a scene with seventeen airplanes.,1,airplane,17,27,False,17,False,1,0016_s1.png
+16,A realistic photo of a scene with seventeen airplanes.,2,airplane,17,21,False,17,False,1,0016_s2.png
+16,A realistic photo of a scene with seventeen airplanes.,3,airplane,17,18,False,17,False,1,0016_s3.png
+17,A realistic photo of a scene with eighteen airplanes.,0,airplane,18,21,False,18,False,1,0017_s0.png
+17,A realistic photo of a scene with eighteen airplanes.,1,airplane,18,23,False,18,False,1,0017_s1.png
+17,A realistic photo of a scene with eighteen airplanes.,2,airplane,18,18,True,18,False,1,0017_s2.png
+17,A realistic photo of a scene with eighteen airplanes.,3,airplane,18,14,False,18,False,1,0017_s3.png
+18,A realistic photo of a scene with nineteen airplanes.,0,airplane,19,21,False,19,False,1,0018_s0.png
+18,A realistic photo of a scene with nineteen airplanes.,1,airplane,19,29,False,19,False,1,0018_s1.png
+18,A realistic photo of a scene with nineteen airplanes.,2,airplane,19,20,False,19,False,1,0018_s2.png
+18,A realistic photo of a scene with nineteen airplanes.,3,airplane,19,30,False,19,False,1,0018_s3.png
+19,A realistic photo of a scene with twenty airplanes.,0,airplane,20,21,False,20,False,1,0019_s0.png
+19,A realistic photo of a scene with twenty airplanes.,1,airplane,20,21,False,20,False,1,0019_s1.png
+19,A realistic photo of a scene with twenty airplanes.,2,airplane,20,18,False,20,False,1,0019_s2.png
+19,A realistic photo of a scene with twenty airplanes.,3,airplane,20,21,False,20,False,1,0019_s3.png
+20,A realistic photo of a scene with eleven birds.,0,bird,11,37,False,11,False,1,0020_s0.png
+20,A realistic photo of a scene with eleven birds.,1,bird,11,44,False,11,False,1,0020_s1.png
+20,A realistic photo of a scene with eleven birds.,2,bird,11,54,False,11,False,1,0020_s2.png
+20,A realistic photo of a scene with eleven birds.,3,bird,11,46,False,11,False,1,0020_s3.png
+21,A realistic photo of a scene with twelve birds.,0,bird,12,38,False,12,False,1,0021_s0.png
+21,A realistic photo of a scene with twelve birds.,1,bird,12,31,False,12,False,1,0021_s1.png
+21,A realistic photo of a scene with twelve birds.,2,bird,12,30,False,12,False,1,0021_s2.png
+21,A realistic photo of a scene with twelve birds.,3,bird,12,46,False,12,False,1,0021_s3.png
+22,A realistic photo of a scene with thirteen birds.,0,bird,13,33,False,13,False,1,0022_s0.png
+22,A realistic photo of a scene with thirteen birds.,1,bird,13,26,False,13,False,1,0022_s1.png
+22,A realistic photo of a scene with thirteen birds.,2,bird,13,29,False,13,False,1,0022_s2.png
+22,A realistic photo of a scene with thirteen birds.,3,bird,13,44,False,13,False,1,0022_s3.png
+23,A realistic photo of a scene with fourteen birds.,0,bird,14,35,False,14,False,1,0023_s0.png
+23,A realistic photo of a scene with fourteen birds.,1,bird,14,35,False,14,False,1,0023_s1.png
+23,A realistic photo of a scene with fourteen birds.,2,bird,14,39,False,14,False,1,0023_s2.png
+23,A realistic photo of a scene with fourteen birds.,3,bird,14,68,False,14,False,1,0023_s3.png
+24,A realistic photo of a scene with fifteen birds.,0,bird,15,41,False,15,False,1,0024_s0.png
+24,A realistic photo of a scene with fifteen birds.,1,bird,15,50,False,15,False,1,0024_s1.png
+24,A realistic photo of a scene with fifteen birds.,2,bird,15,48,False,15,False,1,0024_s2.png
+24,A realistic photo of a scene with fifteen birds.,3,bird,15,69,False,15,False,1,0024_s3.png
+25,A realistic photo of a scene with sixteen birds.,0,bird,16,42,False,16,False,1,0025_s0.png
+25,A realistic photo of a scene with sixteen birds.,1,bird,16,47,False,16,False,1,0025_s1.png
+25,A realistic photo of a scene with sixteen birds.,2,bird,16,42,False,16,False,1,0025_s2.png
+25,A realistic photo of a scene with sixteen birds.,3,bird,16,77,False,16,False,1,0025_s3.png
+26,A realistic photo of a scene with seventeen birds.,0,bird,17,61,False,17,False,1,0026_s0.png
+26,A realistic photo of a scene with seventeen birds.,1,bird,17,57,False,17,False,1,0026_s1.png
+26,A realistic photo of a scene with seventeen birds.,2,bird,17,58,False,17,False,1,0026_s2.png
+26,A realistic photo of a scene with seventeen birds.,3,bird,17,64,False,17,False,1,0026_s3.png
+27,A realistic photo of a scene with eighteen birds.,0,bird,18,44,False,18,False,1,0027_s0.png
+27,A realistic photo of a scene with eighteen birds.,1,bird,18,48,False,18,False,1,0027_s1.png
+27,A realistic photo of a scene with eighteen birds.,2,bird,18,46,False,18,False,1,0027_s2.png
+27,A realistic photo of a scene with eighteen birds.,3,bird,18,60,False,18,False,1,0027_s3.png
+28,A realistic photo of a scene with nineteen birds.,0,bird,19,43,False,19,False,1,0028_s0.png
+28,A realistic photo of a scene with nineteen birds.,1,bird,19,55,False,19,False,1,0028_s1.png
+28,A realistic photo of a scene with nineteen birds.,2,bird,19,56,False,19,False,1,0028_s2.png
+28,A realistic photo of a scene with nineteen birds.,3,bird,19,94,False,19,False,1,0028_s3.png
+29,A realistic photo of a scene with twenty birds.,0,bird,20,46,False,20,False,1,0029_s0.png
+29,A realistic photo of a scene with twenty birds.,1,bird,20,59,False,20,False,1,0029_s1.png
+29,A realistic photo of a scene with twenty birds.,2,bird,20,48,False,20,False,1,0029_s2.png
+29,A realistic photo of a scene with twenty birds.,3,bird,20,62,False,20,False,1,0029_s3.png
+30,A realistic photo of a scene with eleven cats.,0,cat,11,9,False,11,False,1,0030_s0.png
+30,A realistic photo of a scene with eleven cats.,1,cat,11,12,False,11,False,1,0030_s1.png
+30,A realistic photo of a scene with eleven cats.,2,cat,11,17,False,11,False,1,0030_s2.png
+30,A realistic photo of a scene with eleven cats.,3,cat,11,17,False,11,False,1,0030_s3.png
+31,A realistic photo of a scene with twelve cats.,0,cat,12,11,False,12,False,1,0031_s0.png
+31,A realistic photo of a scene with twelve cats.,1,cat,12,16,False,12,False,1,0031_s1.png
+31,A realistic photo of a scene with twelve cats.,2,cat,12,17,False,12,False,1,0031_s2.png
+31,A realistic photo of a scene with twelve cats.,3,cat,12,13,False,12,False,1,0031_s3.png
+32,A realistic photo of a scene with thirteen cats.,0,cat,13,8,False,13,False,1,0032_s0.png
+32,A realistic photo of a scene with thirteen cats.,1,cat,13,11,False,13,False,1,0032_s1.png
+32,A realistic photo of a scene with thirteen cats.,2,cat,13,18,False,13,False,1,0032_s2.png
+32,A realistic photo of a scene with thirteen cats.,3,cat,13,14,False,13,False,1,0032_s3.png
+33,A realistic photo of a scene with fourteen cats.,0,cat,14,11,False,14,False,1,0033_s0.png
+33,A realistic photo of a scene with fourteen cats.,1,cat,14,21,False,14,False,1,0033_s1.png
+33,A realistic photo of a scene with fourteen cats.,2,cat,14,22,False,14,False,1,0033_s2.png
+33,A realistic photo of a scene with fourteen cats.,3,cat,14,26,False,14,False,1,0033_s3.png
+34,A realistic photo of a scene with fifteen cats.,0,cat,15,16,False,15,False,1,0034_s0.png
+34,A realistic photo of a scene with fifteen cats.,1,cat,15,28,False,15,False,1,0034_s1.png
+34,A realistic photo of a scene with fifteen cats.,2,cat,15,21,False,15,False,1,0034_s2.png
+34,A realistic photo of a scene with fifteen cats.,3,cat,15,22,False,15,False,1,0034_s3.png
+35,A realistic photo of a scene with sixteen cats.,0,cat,16,23,False,16,False,1,0035_s0.png
+35,A realistic photo of a scene with sixteen cats.,1,cat,16,29,False,16,False,1,0035_s1.png
+35,A realistic photo of a scene with sixteen cats.,2,cat,16,31,False,16,False,1,0035_s2.png
+35,A realistic photo of a scene with sixteen cats.,3,cat,16,24,False,16,False,1,0035_s3.png
+36,A realistic photo of a scene with seventeen cats.,0,cat,17,20,False,17,False,1,0036_s0.png
+36,A realistic photo of a scene with seventeen cats.,1,cat,17,20,False,17,False,1,0036_s1.png
+36,A realistic photo of a scene with seventeen cats.,2,cat,17,27,False,17,False,1,0036_s2.png
+36,A realistic photo of a scene with seventeen cats.,3,cat,17,19,False,17,False,1,0036_s3.png
+37,A realistic photo of a scene with eighteen cats.,0,cat,18,20,False,18,False,1,0037_s0.png
+37,A realistic photo of a scene with eighteen cats.,1,cat,18,25,False,18,False,1,0037_s1.png
+37,A realistic photo of a scene with eighteen cats.,2,cat,18,24,False,18,False,1,0037_s2.png
+37,A realistic photo of a scene with eighteen cats.,3,cat,18,23,False,18,False,1,0037_s3.png
+38,A realistic photo of a scene with nineteen cats.,0,cat,19,21,False,19,False,1,0038_s0.png
+38,A realistic photo of a scene with nineteen cats.,1,cat,19,26,False,19,False,1,0038_s1.png
+38,A realistic photo of a scene with nineteen cats.,2,cat,19,27,False,19,False,1,0038_s2.png
+38,A realistic photo of a scene with nineteen cats.,3,cat,19,27,False,19,False,1,0038_s3.png
+39,A realistic photo of a scene with twenty cats.,0,cat,20,21,False,20,False,1,0039_s0.png
+39,A realistic photo of a scene with twenty cats.,1,cat,20,33,False,20,False,1,0039_s1.png
+39,A realistic photo of a scene with twenty cats.,2,cat,20,31,False,20,False,1,0039_s2.png
+39,A realistic photo of a scene with twenty cats.,3,cat,20,28,False,20,False,1,0039_s3.png
+40,A realistic photo of a scene with eleven dogs.,0,dog,11,14,False,11,False,1,0040_s0.png
+40,A realistic photo of a scene with eleven dogs.,1,dog,11,14,False,11,False,1,0040_s1.png
+40,A realistic photo of a scene with eleven dogs.,2,dog,11,20,False,11,False,1,0040_s2.png
+40,A realistic photo of a scene with eleven dogs.,3,dog,11,14,False,11,False,1,0040_s3.png
+41,A realistic photo of a scene with twelve dogs.,0,dog,12,14,False,12,False,1,0041_s0.png
+41,A realistic photo of a scene with twelve dogs.,1,dog,12,14,False,12,False,1,0041_s1.png
+41,A realistic photo of a scene with twelve dogs.,2,dog,12,16,False,12,False,1,0041_s2.png
+41,A realistic photo of a scene with twelve dogs.,3,dog,12,13,False,12,False,1,0041_s3.png
+42,A realistic photo of a scene with thirteen dogs.,0,dog,13,10,False,13,False,1,0042_s0.png
+42,A realistic photo of a scene with thirteen dogs.,1,dog,13,13,True,13,False,1,0042_s1.png
+42,A realistic photo of a scene with thirteen dogs.,2,dog,13,16,False,13,False,1,0042_s2.png
+42,A realistic photo of a scene with thirteen dogs.,3,dog,13,13,True,13,False,1,0042_s3.png
+43,A realistic photo of a scene with fourteen dogs.,0,dog,14,15,False,14,False,1,0043_s0.png
+43,A realistic photo of a scene with fourteen dogs.,1,dog,14,17,False,14,False,1,0043_s1.png
+43,A realistic photo of a scene with fourteen dogs.,2,dog,14,18,False,14,False,1,0043_s2.png
+43,A realistic photo of a scene with fourteen dogs.,3,dog,14,17,False,14,False,1,0043_s3.png
+44,A realistic photo of a scene with fifteen dogs.,0,dog,15,21,False,15,False,1,0044_s0.png
+44,A realistic photo of a scene with fifteen dogs.,1,dog,15,19,False,15,False,1,0044_s1.png
+44,A realistic photo of a scene with fifteen dogs.,2,dog,15,19,False,15,False,1,0044_s2.png
+44,A realistic photo of a scene with fifteen dogs.,3,dog,15,21,False,15,False,1,0044_s3.png
+45,A realistic photo of a scene with sixteen dogs.,0,dog,16,23,False,16,False,1,0045_s0.png
+45,A realistic photo of a scene with sixteen dogs.,1,dog,16,20,False,16,False,1,0045_s1.png
+45,A realistic photo of a scene with sixteen dogs.,2,dog,16,22,False,16,False,1,0045_s2.png
+45,A realistic photo of a scene with sixteen dogs.,3,dog,16,21,False,16,False,1,0045_s3.png
+46,A realistic photo of a scene with seventeen dogs.,0,dog,17,25,False,17,False,1,0046_s0.png
+46,A realistic photo of a scene with seventeen dogs.,1,dog,17,22,False,17,False,1,0046_s1.png
+46,A realistic photo of a scene with seventeen dogs.,2,dog,17,23,False,17,False,1,0046_s2.png
+46,A realistic photo of a scene with seventeen dogs.,3,dog,17,20,False,17,False,1,0046_s3.png
+47,A realistic photo of a scene with eighteen dogs.,0,dog,18,22,False,18,False,1,0047_s0.png
+47,A realistic photo of a scene with eighteen dogs.,1,dog,18,21,False,18,False,1,0047_s1.png
+47,A realistic photo of a scene with eighteen dogs.,2,dog,18,23,False,18,False,1,0047_s2.png
+47,A realistic photo of a scene with eighteen dogs.,3,dog,18,16,False,18,False,1,0047_s3.png
+48,A realistic photo of a scene with nineteen dogs.,0,dog,19,26,False,19,False,1,0048_s0.png
+48,A realistic photo of a scene with nineteen dogs.,1,dog,19,27,False,19,False,1,0048_s1.png
+48,A realistic photo of a scene with nineteen dogs.,2,dog,19,26,False,19,False,1,0048_s2.png
+48,A realistic photo of a scene with nineteen dogs.,3,dog,19,34,False,19,False,1,0048_s3.png
+49,A realistic photo of a scene with twenty dogs.,0,dog,20,21,False,20,False,1,0049_s0.png
+49,A realistic photo of a scene with twenty dogs.,1,dog,20,27,False,20,False,1,0049_s1.png
+49,A realistic photo of a scene with twenty dogs.,2,dog,20,25,False,20,False,1,0049_s2.png
+49,A realistic photo of a scene with twenty dogs.,3,dog,20,29,False,20,False,1,0049_s3.png
+50,A realistic photo of a scene with eleven horses.,0,horse,11,9,False,11,False,1,0050_s0.png
+50,A realistic photo of a scene with eleven horses.,1,horse,11,10,False,11,False,1,0050_s1.png
+50,A realistic photo of a scene with eleven horses.,2,horse,11,14,False,11,False,1,0050_s2.png
+50,A realistic photo of a scene with eleven horses.,3,horse,11,13,False,11,False,1,0050_s3.png
+51,A realistic photo of a scene with twelve horses.,0,horse,12,11,False,12,False,1,0051_s0.png
+51,A realistic photo of a scene with twelve horses.,1,horse,12,11,False,12,False,1,0051_s1.png
+51,A realistic photo of a scene with twelve horses.,2,horse,12,13,False,12,False,1,0051_s2.png
+51,A realistic photo of a scene with twelve horses.,3,horse,12,11,False,12,False,1,0051_s3.png
+52,A realistic photo of a scene with thirteen horses.,0,horse,13,10,False,13,False,1,0052_s0.png
+52,A realistic photo of a scene with thirteen horses.,1,horse,13,12,False,13,False,1,0052_s1.png
+52,A realistic photo of a scene with thirteen horses.,2,horse,13,10,False,13,False,1,0052_s2.png
+52,A realistic photo of a scene with thirteen horses.,3,horse,13,14,False,13,False,1,0052_s3.png
+53,A realistic photo of a scene with fourteen horses.,0,horse,14,19,False,14,False,1,0053_s0.png
+53,A realistic photo of a scene with fourteen horses.,1,horse,14,11,False,14,False,1,0053_s1.png
+53,A realistic photo of a scene with fourteen horses.,2,horse,14,24,False,14,False,1,0053_s2.png
+53,A realistic photo of a scene with fourteen horses.,3,horse,14,19,False,14,False,1,0053_s3.png
+54,A realistic photo of a scene with fifteen horses.,0,horse,15,14,False,15,False,1,0054_s0.png
+54,A realistic photo of a scene with fifteen horses.,1,horse,15,11,False,15,False,1,0054_s1.png
+54,A realistic photo of a scene with fifteen horses.,2,horse,15,24,False,15,False,1,0054_s2.png
+54,A realistic photo of a scene with fifteen horses.,3,horse,15,23,False,15,False,1,0054_s3.png
+55,A realistic photo of a scene with sixteen horses.,0,horse,16,18,False,16,False,1,0055_s0.png
+55,A realistic photo of a scene with sixteen horses.,1,horse,16,12,False,16,False,1,0055_s1.png
+55,A realistic photo of a scene with sixteen horses.,2,horse,16,25,False,16,False,1,0055_s2.png
+55,A realistic photo of a scene with sixteen horses.,3,horse,16,22,False,16,False,1,0055_s3.png
+56,A realistic photo of a scene with seventeen horses.,0,horse,17,14,False,17,False,1,0056_s0.png
+56,A realistic photo of a scene with seventeen horses.,1,horse,17,20,False,17,False,1,0056_s1.png
+56,A realistic photo of a scene with seventeen horses.,2,horse,17,24,False,17,False,1,0056_s2.png
+56,A realistic photo of a scene with seventeen horses.,3,horse,17,12,False,17,False,1,0056_s3.png
+57,A realistic photo of a scene with eighteen horses.,0,horse,18,9,False,18,False,1,0057_s0.png
+57,A realistic photo of a scene with eighteen horses.,1,horse,18,26,False,18,False,1,0057_s1.png
+57,A realistic photo of a scene with eighteen horses.,2,horse,18,16,False,18,False,1,0057_s2.png
+57,A realistic photo of a scene with eighteen horses.,3,horse,18,19,False,18,False,1,0057_s3.png
+58,A realistic photo of a scene with nineteen horses.,0,horse,19,15,False,19,False,1,0058_s0.png
+58,A realistic photo of a scene with nineteen horses.,1,horse,19,10,False,19,False,1,0058_s1.png
+58,A realistic photo of a scene with nineteen horses.,2,horse,19,24,False,19,False,1,0058_s2.png
+58,A realistic photo of a scene with nineteen horses.,3,horse,19,10,False,19,False,1,0058_s3.png
+59,A realistic photo of a scene with twenty horses.,0,horse,20,14,False,20,False,1,0059_s0.png
+59,A realistic photo of a scene with twenty horses.,1,horse,20,15,False,20,False,1,0059_s1.png
+59,A realistic photo of a scene with twenty horses.,2,horse,20,16,False,20,False,1,0059_s2.png
+59,A realistic photo of a scene with twenty horses.,3,horse,20,25,False,20,False,1,0059_s3.png
+60,A realistic photo of a scene with eleven sheep.,0,sheep,11,33,False,11,False,1,0060_s0.png
+60,A realistic photo of a scene with eleven sheep.,1,sheep,11,32,False,11,False,1,0060_s1.png
+60,A realistic photo of a scene with eleven sheep.,2,sheep,11,18,False,11,False,1,0060_s2.png
+60,A realistic photo of a scene with eleven sheep.,3,sheep,11,22,False,11,False,1,0060_s3.png
+61,A realistic photo of a scene with twelve sheep.,0,sheep,12,32,False,12,False,1,0061_s0.png
+61,A realistic photo of a scene with twelve sheep.,1,sheep,12,35,False,12,False,1,0061_s1.png
+61,A realistic photo of a scene with twelve sheep.,2,sheep,12,20,False,12,False,1,0061_s2.png
+61,A realistic photo of a scene with twelve sheep.,3,sheep,12,25,False,12,False,1,0061_s3.png
+62,A realistic photo of a scene with thirteen sheep.,0,sheep,13,36,False,13,False,1,0062_s0.png
+62,A realistic photo of a scene with thirteen sheep.,1,sheep,13,39,False,13,False,1,0062_s1.png
+62,A realistic photo of a scene with thirteen sheep.,2,sheep,13,18,False,13,False,1,0062_s2.png
+62,A realistic photo of a scene with thirteen sheep.,3,sheep,13,26,False,13,False,1,0062_s3.png
+63,A realistic photo of a scene with fourteen sheep.,0,sheep,14,38,False,14,False,1,0063_s0.png
+63,A realistic photo of a scene with fourteen sheep.,1,sheep,14,42,False,14,False,1,0063_s1.png
+63,A realistic photo of a scene with fourteen sheep.,2,sheep,14,29,False,14,False,1,0063_s2.png
+63,A realistic photo of a scene with fourteen sheep.,3,sheep,14,29,False,14,False,1,0063_s3.png
+64,A realistic photo of a scene with fifteen sheep.,0,sheep,15,35,False,15,False,1,0064_s0.png
+64,A realistic photo of a scene with fifteen sheep.,1,sheep,15,49,False,15,False,1,0064_s1.png
+64,A realistic photo of a scene with fifteen sheep.,2,sheep,15,35,False,15,False,1,0064_s2.png
+64,A realistic photo of a scene with fifteen sheep.,3,sheep,15,33,False,15,False,1,0064_s3.png
+65,A realistic photo of a scene with sixteen sheep.,0,sheep,16,39,False,16,False,1,0065_s0.png
+65,A realistic photo of a scene with sixteen sheep.,1,sheep,16,44,False,16,False,1,0065_s1.png
+65,A realistic photo of a scene with sixteen sheep.,2,sheep,16,27,False,16,False,1,0065_s2.png
+65,A realistic photo of a scene with sixteen sheep.,3,sheep,16,29,False,16,False,1,0065_s3.png
+66,A realistic photo of a scene with seventeen sheep.,0,sheep,17,32,False,17,False,1,0066_s0.png
+66,A realistic photo of a scene with seventeen sheep.,1,sheep,17,26,False,17,False,1,0066_s1.png
+66,A realistic photo of a scene with seventeen sheep.,2,sheep,17,29,False,17,False,1,0066_s2.png
+66,A realistic photo of a scene with seventeen sheep.,3,sheep,17,23,False,17,False,1,0066_s3.png
+67,A realistic photo of a scene with eighteen sheep.,0,sheep,18,39,False,18,False,1,0067_s0.png
+67,A realistic photo of a scene with eighteen sheep.,1,sheep,18,38,False,18,False,1,0067_s1.png
+67,A realistic photo of a scene with eighteen sheep.,2,sheep,18,35,False,18,False,1,0067_s2.png
+67,A realistic photo of a scene with eighteen sheep.,3,sheep,18,36,False,18,False,1,0067_s3.png
+68,A realistic photo of a scene with nineteen sheep.,0,sheep,19,35,False,19,False,1,0068_s0.png
+68,A realistic photo of a scene with nineteen sheep.,1,sheep,19,40,False,19,False,1,0068_s1.png
+68,A realistic photo of a scene with nineteen sheep.,2,sheep,19,36,False,19,False,1,0068_s2.png
+68,A realistic photo of a scene with nineteen sheep.,3,sheep,19,23,False,19,False,1,0068_s3.png
+69,A realistic photo of a scene with twenty sheep.,0,sheep,20,35,False,20,False,1,0069_s0.png
+69,A realistic photo of a scene with twenty sheep.,1,sheep,20,39,False,20,False,1,0069_s1.png
+69,A realistic photo of a scene with twenty sheep.,2,sheep,20,33,False,20,False,1,0069_s2.png
+69,A realistic photo of a scene with twenty sheep.,3,sheep,20,28,False,20,False,1,0069_s3.png
+70,A realistic photo of a scene with eleven cows.,0,cow,11,30,False,11,False,1,0070_s0.png
+70,A realistic photo of a scene with eleven cows.,1,cow,11,10,False,11,False,1,0070_s1.png
+70,A realistic photo of a scene with eleven cows.,2,cow,11,36,False,11,False,1,0070_s2.png
+70,A realistic photo of a scene with eleven cows.,3,cow,11,17,False,11,False,1,0070_s3.png
+71,A realistic photo of a scene with twelve cows.,0,cow,12,40,False,12,False,1,0071_s0.png
+71,A realistic photo of a scene with twelve cows.,1,cow,12,12,True,12,False,1,0071_s1.png
+71,A realistic photo of a scene with twelve cows.,2,cow,12,31,False,12,False,1,0071_s2.png
+71,A realistic photo of a scene with twelve cows.,3,cow,12,18,False,12,False,1,0071_s3.png
+72,A realistic photo of a scene with thirteen cows.,0,cow,13,28,False,13,False,1,0072_s0.png
+72,A realistic photo of a scene with thirteen cows.,1,cow,13,12,False,13,False,1,0072_s1.png
+72,A realistic photo of a scene with thirteen cows.,2,cow,13,30,False,13,False,1,0072_s2.png
+72,A realistic photo of a scene with thirteen cows.,3,cow,13,22,False,13,False,1,0072_s3.png
+73,A realistic photo of a scene with fourteen cows.,0,cow,14,30,False,14,False,1,0073_s0.png
+73,A realistic photo of a scene with fourteen cows.,1,cow,14,11,False,14,False,1,0073_s1.png
+73,A realistic photo of a scene with fourteen cows.,2,cow,14,41,False,14,False,1,0073_s2.png
+73,A realistic photo of a scene with fourteen cows.,3,cow,14,25,False,14,False,1,0073_s3.png
+74,A realistic photo of a scene with fifteen cows.,0,cow,15,26,False,15,False,1,0074_s0.png
+74,A realistic photo of a scene with fifteen cows.,1,cow,15,14,False,15,False,1,0074_s1.png
+74,A realistic photo of a scene with fifteen cows.,2,cow,15,36,False,15,False,1,0074_s2.png
+74,A realistic photo of a scene with fifteen cows.,3,cow,15,29,False,15,False,1,0074_s3.png
+75,A realistic photo of a scene with sixteen cows.,0,cow,16,29,False,16,False,1,0075_s0.png
+75,A realistic photo of a scene with sixteen cows.,1,cow,16,23,False,16,False,1,0075_s1.png
+75,A realistic photo of a scene with sixteen cows.,2,cow,16,37,False,16,False,1,0075_s2.png
+75,A realistic photo of a scene with sixteen cows.,3,cow,16,29,False,16,False,1,0075_s3.png
+76,A realistic photo of a scene with seventeen cows.,0,cow,17,23,False,17,False,1,0076_s0.png
+76,A realistic photo of a scene with seventeen cows.,1,cow,17,35,False,17,False,1,0076_s1.png
+76,A realistic photo of a scene with seventeen cows.,2,cow,17,29,False,17,False,1,0076_s2.png
+76,A realistic photo of a scene with seventeen cows.,3,cow,17,28,False,17,False,1,0076_s3.png
+77,A realistic photo of a scene with eighteen cows.,0,cow,18,24,False,18,False,1,0077_s0.png
+77,A realistic photo of a scene with eighteen cows.,1,cow,18,27,False,18,False,1,0077_s1.png
+77,A realistic photo of a scene with eighteen cows.,2,cow,18,37,False,18,False,1,0077_s2.png
+77,A realistic photo of a scene with eighteen cows.,3,cow,18,25,False,18,False,1,0077_s3.png
+78,A realistic photo of a scene with nineteen cows.,0,cow,19,28,False,19,False,1,0078_s0.png
+78,A realistic photo of a scene with nineteen cows.,1,cow,19,12,False,19,False,1,0078_s1.png
+78,A realistic photo of a scene with nineteen cows.,2,cow,19,34,False,19,False,1,0078_s2.png
+78,A realistic photo of a scene with nineteen cows.,3,cow,19,25,False,19,False,1,0078_s3.png
+79,A realistic photo of a scene with twenty cows.,0,cow,20,27,False,20,False,1,0079_s0.png
+79,A realistic photo of a scene with twenty cows.,1,cow,20,17,False,20,False,1,0079_s1.png
+79,A realistic photo of a scene with twenty cows.,2,cow,20,27,False,20,False,1,0079_s2.png
+79,A realistic photo of a scene with twenty cows.,3,cow,20,28,False,20,False,1,0079_s3.png
+80,A realistic photo of a scene with eleven elephants.,0,elephant,11,8,False,11,False,1,0080_s0.png
+80,A realistic photo of a scene with eleven elephants.,1,elephant,11,12,False,11,False,1,0080_s1.png
+80,A realistic photo of a scene with eleven elephants.,2,elephant,11,3,False,11,False,1,0080_s2.png
+80,A realistic photo of a scene with eleven elephants.,3,elephant,11,7,False,11,False,1,0080_s3.png
+81,A realistic photo of a scene with twelve elephants.,0,elephant,12,10,False,12,False,1,0081_s0.png
+81,A realistic photo of a scene with twelve elephants.,1,elephant,12,9,False,12,False,1,0081_s1.png
+81,A realistic photo of a scene with twelve elephants.,2,elephant,12,7,False,12,False,1,0081_s2.png
+81,A realistic photo of a scene with twelve elephants.,3,elephant,12,11,False,12,False,1,0081_s3.png
+82,A realistic photo of a scene with thirteen elephants.,0,elephant,13,9,False,13,False,1,0082_s0.png
+82,A realistic photo of a scene with thirteen elephants.,1,elephant,13,9,False,13,False,1,0082_s1.png
+82,A realistic photo of a scene with thirteen elephants.,2,elephant,13,5,False,13,False,1,0082_s2.png
+82,A realistic photo of a scene with thirteen elephants.,3,elephant,13,10,False,13,False,1,0082_s3.png
+83,A realistic photo of a scene with fourteen elephants.,0,elephant,14,11,False,14,False,1,0083_s0.png
+83,A realistic photo of a scene with fourteen elephants.,1,elephant,14,13,False,14,False,1,0083_s1.png
+83,A realistic photo of a scene with fourteen elephants.,2,elephant,14,10,False,14,False,1,0083_s2.png
+83,A realistic photo of a scene with fourteen elephants.,3,elephant,14,11,False,14,False,1,0083_s3.png
+84,A realistic photo of a scene with fifteen elephants.,0,elephant,15,12,False,15,False,1,0084_s0.png
+84,A realistic photo of a scene with fifteen elephants.,1,elephant,15,13,False,15,False,1,0084_s1.png
+84,A realistic photo of a scene with fifteen elephants.,2,elephant,15,7,False,15,False,1,0084_s2.png
+84,A realistic photo of a scene with fifteen elephants.,3,elephant,15,9,False,15,False,1,0084_s3.png
+85,A realistic photo of a scene with sixteen elephants.,0,elephant,16,11,False,16,False,1,0085_s0.png
+85,A realistic photo of a scene with sixteen elephants.,1,elephant,16,13,False,16,False,1,0085_s1.png
+85,A realistic photo of a scene with sixteen elephants.,2,elephant,16,8,False,16,False,1,0085_s2.png
+85,A realistic photo of a scene with sixteen elephants.,3,elephant,16,13,False,16,False,1,0085_s3.png
+86,A realistic photo of a scene with seventeen elephants.,0,elephant,17,9,False,17,False,1,0086_s0.png
+86,A realistic photo of a scene with seventeen elephants.,1,elephant,17,11,False,17,False,1,0086_s1.png
+86,A realistic photo of a scene with seventeen elephants.,2,elephant,17,7,False,17,False,1,0086_s2.png
+86,A realistic photo of a scene with seventeen elephants.,3,elephant,17,9,False,17,False,1,0086_s3.png
+87,A realistic photo of a scene with eighteen elephants.,0,elephant,18,13,False,18,False,1,0087_s0.png
+87,A realistic photo of a scene with eighteen elephants.,1,elephant,18,13,False,18,False,1,0087_s1.png
+87,A realistic photo of a scene with eighteen elephants.,2,elephant,18,10,False,18,False,1,0087_s2.png
+87,A realistic photo of a scene with eighteen elephants.,3,elephant,18,10,False,18,False,1,0087_s3.png
+88,A realistic photo of a scene with nineteen elephants.,0,elephant,19,6,False,19,False,1,0088_s0.png
+88,A realistic photo of a scene with nineteen elephants.,1,elephant,19,12,False,19,False,1,0088_s1.png
+88,A realistic photo of a scene with nineteen elephants.,2,elephant,19,3,False,19,False,1,0088_s2.png
+88,A realistic photo of a scene with nineteen elephants.,3,elephant,19,9,False,19,False,1,0088_s3.png
+89,A realistic photo of a scene with twenty elephants.,0,elephant,20,11,False,20,False,1,0089_s0.png
+89,A realistic photo of a scene with twenty elephants.,1,elephant,20,14,False,20,False,1,0089_s1.png
+89,A realistic photo of a scene with twenty elephants.,2,elephant,20,7,False,20,False,1,0089_s2.png
+89,A realistic photo of a scene with twenty elephants.,3,elephant,20,13,False,20,False,1,0089_s3.png
+90,A realistic photo of a scene with eleven bears.,0,bear,11,7,False,11,False,1,0090_s0.png
+90,A realistic photo of a scene with eleven bears.,1,bear,11,7,False,11,False,1,0090_s1.png
+90,A realistic photo of a scene with eleven bears.,2,bear,11,7,False,11,False,1,0090_s2.png
+90,A realistic photo of a scene with eleven bears.,3,bear,11,5,False,11,False,1,0090_s3.png
+91,A realistic photo of a scene with twelve bears.,0,bear,12,7,False,12,False,1,0091_s0.png
+91,A realistic photo of a scene with twelve bears.,1,bear,12,7,False,12,False,1,0091_s1.png
+91,A realistic photo of a scene with twelve bears.,2,bear,12,7,False,12,False,1,0091_s2.png
+91,A realistic photo of a scene with twelve bears.,3,bear,12,6,False,12,False,1,0091_s3.png
+92,A realistic photo of a scene with thirteen bears.,0,bear,13,5,False,13,False,1,0092_s0.png
+92,A realistic photo of a scene with thirteen bears.,1,bear,13,6,False,13,False,1,0092_s1.png
+92,A realistic photo of a scene with thirteen bears.,2,bear,13,7,False,13,False,1,0092_s2.png
+92,A realistic photo of a scene with thirteen bears.,3,bear,13,5,False,13,False,1,0092_s3.png
+93,A realistic photo of a scene with fourteen bears.,0,bear,14,7,False,14,False,1,0093_s0.png
+93,A realistic photo of a scene with fourteen bears.,1,bear,14,10,False,14,False,1,0093_s1.png
+93,A realistic photo of a scene with fourteen bears.,2,bear,14,10,False,14,False,1,0093_s2.png
+93,A realistic photo of a scene with fourteen bears.,3,bear,14,6,False,14,False,1,0093_s3.png
+94,A realistic photo of a scene with fifteen bears.,0,bear,15,7,False,15,False,1,0094_s0.png
+94,A realistic photo of a scene with fifteen bears.,1,bear,15,12,False,15,False,1,0094_s1.png
+94,A realistic photo of a scene with fifteen bears.,2,bear,15,9,False,15,False,1,0094_s2.png
+94,A realistic photo of a scene with fifteen bears.,3,bear,15,8,False,15,False,1,0094_s3.png
+95,A realistic photo of a scene with sixteen bears.,0,bear,16,8,False,16,False,1,0095_s0.png
+95,A realistic photo of a scene with sixteen bears.,1,bear,16,13,False,16,False,1,0095_s1.png
+95,A realistic photo of a scene with sixteen bears.,2,bear,16,15,False,16,False,1,0095_s2.png
+95,A realistic photo of a scene with sixteen bears.,3,bear,16,7,False,16,False,1,0095_s3.png
+96,A realistic photo of a scene with seventeen bears.,0,bear,17,9,False,17,False,1,0096_s0.png
+96,A realistic photo of a scene with seventeen bears.,1,bear,17,12,False,17,False,1,0096_s1.png
+96,A realistic photo of a scene with seventeen bears.,2,bear,17,15,False,17,False,1,0096_s2.png
+96,A realistic photo of a scene with seventeen bears.,3,bear,17,15,False,17,False,1,0096_s3.png
+97,A realistic photo of a scene with eighteen bears.,0,bear,18,7,False,18,False,1,0097_s0.png
+97,A realistic photo of a scene with eighteen bears.,1,bear,18,10,False,18,False,1,0097_s1.png
+97,A realistic photo of a scene with eighteen bears.,2,bear,18,9,False,18,False,1,0097_s2.png
+97,A realistic photo of a scene with eighteen bears.,3,bear,18,7,False,18,False,1,0097_s3.png
+98,A realistic photo of a scene with nineteen bears.,0,bear,19,12,False,19,False,1,0098_s0.png
+98,A realistic photo of a scene with nineteen bears.,1,bear,19,16,False,19,False,1,0098_s1.png
+98,A realistic photo of a scene with nineteen bears.,2,bear,19,17,False,19,False,1,0098_s2.png
+98,A realistic photo of a scene with nineteen bears.,3,bear,19,14,False,19,False,1,0098_s3.png
+99,A realistic photo of a scene with twenty bears.,0,bear,20,9,False,20,False,1,0099_s0.png
+99,A realistic photo of a scene with twenty bears.,1,bear,20,15,False,20,False,1,0099_s1.png
+99,A realistic photo of a scene with twenty bears.,2,bear,20,27,False,20,False,1,0099_s2.png
+99,A realistic photo of a scene with twenty bears.,3,bear,20,17,False,20,False,1,0099_s3.png
+100,A realistic photo of a scene with eleven backpacks.,0,backpack,11,28,False,11,False,1,0100_s0.png
+100,A realistic photo of a scene with eleven backpacks.,1,backpack,11,36,False,11,False,1,0100_s1.png
+100,A realistic photo of a scene with eleven backpacks.,2,backpack,11,27,False,11,False,1,0100_s2.png
+100,A realistic photo of a scene with eleven backpacks.,3,backpack,11,25,False,11,False,1,0100_s3.png
+101,A realistic photo of a scene with twelve backpacks.,0,backpack,12,18,False,12,False,1,0101_s0.png
+101,A realistic photo of a scene with twelve backpacks.,1,backpack,12,22,False,12,False,1,0101_s1.png
+101,A realistic photo of a scene with twelve backpacks.,2,backpack,12,24,False,12,False,1,0101_s2.png
+101,A realistic photo of a scene with twelve backpacks.,3,backpack,12,27,False,12,False,1,0101_s3.png
+102,A realistic photo of a scene with thirteen backpacks.,0,backpack,13,17,False,13,False,1,0102_s0.png
+102,A realistic photo of a scene with thirteen backpacks.,1,backpack,13,24,False,13,False,1,0102_s1.png
+102,A realistic photo of a scene with thirteen backpacks.,2,backpack,13,24,False,13,False,1,0102_s2.png
+102,A realistic photo of a scene with thirteen backpacks.,3,backpack,13,21,False,13,False,1,0102_s3.png
+103,A realistic photo of a scene with fourteen backpacks.,0,backpack,14,16,False,14,False,1,0103_s0.png
+103,A realistic photo of a scene with fourteen backpacks.,1,backpack,14,25,False,14,False,1,0103_s1.png
+103,A realistic photo of a scene with fourteen backpacks.,2,backpack,14,28,False,14,False,1,0103_s2.png
+103,A realistic photo of a scene with fourteen backpacks.,3,backpack,14,28,False,14,False,1,0103_s3.png
+104,A realistic photo of a scene with fifteen backpacks.,0,backpack,15,19,False,15,False,1,0104_s0.png
+104,A realistic photo of a scene with fifteen backpacks.,1,backpack,15,27,False,15,False,1,0104_s1.png
+104,A realistic photo of a scene with fifteen backpacks.,2,backpack,15,29,False,15,False,1,0104_s2.png
+104,A realistic photo of a scene with fifteen backpacks.,3,backpack,15,31,False,15,False,1,0104_s3.png
+105,A realistic photo of a scene with sixteen backpacks.,0,backpack,16,23,False,16,False,1,0105_s0.png
+105,A realistic photo of a scene with sixteen backpacks.,1,backpack,16,28,False,16,False,1,0105_s1.png
+105,A realistic photo of a scene with sixteen backpacks.,2,backpack,16,30,False,16,False,1,0105_s2.png
+105,A realistic photo of a scene with sixteen backpacks.,3,backpack,16,30,False,16,False,1,0105_s3.png
+106,A realistic photo of a scene with seventeen backpacks.,0,backpack,17,30,False,17,False,1,0106_s0.png
+106,A realistic photo of a scene with seventeen backpacks.,1,backpack,17,33,False,17,False,1,0106_s1.png
+106,A realistic photo of a scene with seventeen backpacks.,2,backpack,17,32,False,17,False,1,0106_s2.png
+106,A realistic photo of a scene with seventeen backpacks.,3,backpack,17,42,False,17,False,1,0106_s3.png
+107,A realistic photo of a scene with eighteen backpacks.,0,backpack,18,20,False,18,False,1,0107_s0.png
+107,A realistic photo of a scene with eighteen backpacks.,1,backpack,18,32,False,18,False,1,0107_s1.png
+107,A realistic photo of a scene with eighteen backpacks.,2,backpack,18,31,False,18,False,1,0107_s2.png
+107,A realistic photo of a scene with eighteen backpacks.,3,backpack,18,37,False,18,False,1,0107_s3.png
+108,A realistic photo of a scene with nineteen backpacks.,0,backpack,19,27,False,19,False,1,0108_s0.png
+108,A realistic photo of a scene with nineteen backpacks.,1,backpack,19,34,False,19,False,1,0108_s1.png
+108,A realistic photo of a scene with nineteen backpacks.,2,backpack,19,31,False,19,False,1,0108_s2.png
+108,A realistic photo of a scene with nineteen backpacks.,3,backpack,19,39,False,19,False,1,0108_s3.png
+109,A realistic photo of a scene with twenty backpacks.,0,backpack,20,21,False,20,False,1,0109_s0.png
+109,A realistic photo of a scene with twenty backpacks.,1,backpack,20,29,False,20,False,1,0109_s1.png
+109,A realistic photo of a scene with twenty backpacks.,2,backpack,20,31,False,20,False,1,0109_s2.png
+109,A realistic photo of a scene with twenty backpacks.,3,backpack,20,35,False,20,False,1,0109_s3.png
+110,A realistic photo of a scene with eleven ties.,0,tie,11,10,False,11,False,1,0110_s0.png
+110,A realistic photo of a scene with eleven ties.,1,tie,11,11,True,11,False,1,0110_s1.png
+110,A realistic photo of a scene with eleven ties.,2,tie,11,17,False,11,False,1,0110_s2.png
+110,A realistic photo of a scene with eleven ties.,3,tie,11,11,True,11,False,1,0110_s3.png
+111,A realistic photo of a scene with twelve ties.,0,tie,12,9,False,12,False,1,0111_s0.png
+111,A realistic photo of a scene with twelve ties.,1,tie,12,8,False,12,False,1,0111_s1.png
+111,A realistic photo of a scene with twelve ties.,2,tie,12,12,True,12,False,1,0111_s2.png
+111,A realistic photo of a scene with twelve ties.,3,tie,12,10,False,12,False,1,0111_s3.png
+112,A realistic photo of a scene with thirteen ties.,0,tie,13,7,False,13,False,1,0112_s0.png
+112,A realistic photo of a scene with thirteen ties.,1,tie,13,8,False,13,False,1,0112_s1.png
+112,A realistic photo of a scene with thirteen ties.,2,tie,13,8,False,13,False,1,0112_s2.png
+112,A realistic photo of a scene with thirteen ties.,3,tie,13,7,False,13,False,1,0112_s3.png
+113,A realistic photo of a scene with fourteen ties.,0,tie,14,12,False,14,False,1,0113_s0.png
+113,A realistic photo of a scene with fourteen ties.,1,tie,14,13,False,14,False,1,0113_s1.png
+113,A realistic photo of a scene with fourteen ties.,2,tie,14,26,False,14,False,1,0113_s2.png
+113,A realistic photo of a scene with fourteen ties.,3,tie,14,13,False,14,False,1,0113_s3.png
+114,A realistic photo of a scene with fifteen ties.,0,tie,15,12,False,15,False,1,0114_s0.png
+114,A realistic photo of a scene with fifteen ties.,1,tie,15,23,False,15,False,1,0114_s1.png
+114,A realistic photo of a scene with fifteen ties.,2,tie,15,22,False,15,False,1,0114_s2.png
+114,A realistic photo of a scene with fifteen ties.,3,tie,15,35,False,15,False,1,0114_s3.png
+115,A realistic photo of a scene with sixteen ties.,0,tie,16,16,True,16,False,1,0115_s0.png
+115,A realistic photo of a scene with sixteen ties.,1,tie,16,12,False,16,False,1,0115_s1.png
+115,A realistic photo of a scene with sixteen ties.,2,tie,16,25,False,16,False,1,0115_s2.png
+115,A realistic photo of a scene with sixteen ties.,3,tie,16,29,False,16,False,1,0115_s3.png
+116,A realistic photo of a scene with seventeen ties.,0,tie,17,20,False,17,False,1,0116_s0.png
+116,A realistic photo of a scene with seventeen ties.,1,tie,17,20,False,17,False,1,0116_s1.png
+116,A realistic photo of a scene with seventeen ties.,2,tie,17,22,False,17,False,1,0116_s2.png
+116,A realistic photo of a scene with seventeen ties.,3,tie,17,26,False,17,False,1,0116_s3.png
+117,A realistic photo of a scene with eighteen ties.,0,tie,18,10,False,18,False,1,0117_s0.png
+117,A realistic photo of a scene with eighteen ties.,1,tie,18,13,False,18,False,1,0117_s1.png
+117,A realistic photo of a scene with eighteen ties.,2,tie,18,22,False,18,False,1,0117_s2.png
+117,A realistic photo of a scene with eighteen ties.,3,tie,18,34,False,18,False,1,0117_s3.png
+118,A realistic photo of a scene with nineteen ties.,0,tie,19,17,False,19,False,1,0118_s0.png
+118,A realistic photo of a scene with nineteen ties.,1,tie,19,24,False,19,False,1,0118_s1.png
+118,A realistic photo of a scene with nineteen ties.,2,tie,19,15,False,19,False,1,0118_s2.png
+118,A realistic photo of a scene with nineteen ties.,3,tie,19,12,False,19,False,1,0118_s3.png
+119,A realistic photo of a scene with twenty ties.,0,tie,20,21,False,20,False,1,0119_s0.png
+119,A realistic photo of a scene with twenty ties.,1,tie,20,25,False,20,False,1,0119_s1.png
+119,A realistic photo of a scene with twenty ties.,2,tie,20,25,False,20,False,1,0119_s2.png
+119,A realistic photo of a scene with twenty ties.,3,tie,20,13,False,20,False,1,0119_s3.png
+120,A realistic photo of a scene with eleven sports balls.,0,sports ball,11,19,False,11,False,1,0120_s0.png
+120,A realistic photo of a scene with eleven sports balls.,1,sports ball,11,19,False,11,False,1,0120_s1.png
+120,A realistic photo of a scene with eleven sports balls.,2,sports ball,11,22,False,11,False,1,0120_s2.png
+120,A realistic photo of a scene with eleven sports balls.,3,sports ball,11,24,False,11,False,1,0120_s3.png
+121,A realistic photo of a scene with twelve sports balls.,0,sports ball,12,21,False,12,False,1,0121_s0.png
+121,A realistic photo of a scene with twelve sports balls.,1,sports ball,12,18,False,12,False,1,0121_s1.png
+121,A realistic photo of a scene with twelve sports balls.,2,sports ball,12,24,False,12,False,1,0121_s2.png
+121,A realistic photo of a scene with twelve sports balls.,3,sports ball,12,25,False,12,False,1,0121_s3.png
+122,A realistic photo of a scene with thirteen sports balls.,0,sports ball,13,18,False,13,False,1,0122_s0.png
+122,A realistic photo of a scene with thirteen sports balls.,1,sports ball,13,19,False,13,False,1,0122_s1.png
+122,A realistic photo of a scene with thirteen sports balls.,2,sports ball,13,26,False,13,False,1,0122_s2.png
+122,A realistic photo of a scene with thirteen sports balls.,3,sports ball,13,22,False,13,False,1,0122_s3.png
+123,A realistic photo of a scene with fourteen sports balls.,0,sports ball,14,21,False,14,False,1,0123_s0.png
+123,A realistic photo of a scene with fourteen sports balls.,1,sports ball,14,18,False,14,False,1,0123_s1.png
+123,A realistic photo of a scene with fourteen sports balls.,2,sports ball,14,27,False,14,False,1,0123_s2.png
+123,A realistic photo of a scene with fourteen sports balls.,3,sports ball,14,26,False,14,False,1,0123_s3.png
+124,A realistic photo of a scene with fifteen sports balls.,0,sports ball,15,20,False,15,False,1,0124_s0.png
+124,A realistic photo of a scene with fifteen sports balls.,1,sports ball,15,19,False,15,False,1,0124_s1.png
+124,A realistic photo of a scene with fifteen sports balls.,2,sports ball,15,27,False,15,False,1,0124_s2.png
+124,A realistic photo of a scene with fifteen sports balls.,3,sports ball,15,32,False,15,False,1,0124_s3.png
+125,A realistic photo of a scene with sixteen sports balls.,0,sports ball,16,20,False,16,False,1,0125_s0.png
+125,A realistic photo of a scene with sixteen sports balls.,1,sports ball,16,21,False,16,False,1,0125_s1.png
+125,A realistic photo of a scene with sixteen sports balls.,2,sports ball,16,29,False,16,False,1,0125_s2.png
+125,A realistic photo of a scene with sixteen sports balls.,3,sports ball,16,28,False,16,False,1,0125_s3.png
+126,A realistic photo of a scene with seventeen sports balls.,0,sports ball,17,24,False,17,False,1,0126_s0.png
+126,A realistic photo of a scene with seventeen sports balls.,1,sports ball,17,22,False,17,False,1,0126_s1.png
+126,A realistic photo of a scene with seventeen sports balls.,2,sports ball,17,31,False,17,False,1,0126_s2.png
+126,A realistic photo of a scene with seventeen sports balls.,3,sports ball,17,32,False,17,False,1,0126_s3.png
+127,A realistic photo of a scene with eighteen sports balls.,0,sports ball,18,20,False,18,False,1,0127_s0.png
+127,A realistic photo of a scene with eighteen sports balls.,1,sports ball,18,20,False,18,False,1,0127_s1.png
+127,A realistic photo of a scene with eighteen sports balls.,2,sports ball,18,28,False,18,False,1,0127_s2.png
+127,A realistic photo of a scene with eighteen sports balls.,3,sports ball,18,28,False,18,False,1,0127_s3.png
+128,A realistic photo of a scene with nineteen sports balls.,0,sports ball,19,27,False,19,False,1,0128_s0.png
+128,A realistic photo of a scene with nineteen sports balls.,1,sports ball,19,28,False,19,False,1,0128_s1.png
+128,A realistic photo of a scene with nineteen sports balls.,2,sports ball,19,31,False,19,False,1,0128_s2.png
+128,A realistic photo of a scene with nineteen sports balls.,3,sports ball,19,32,False,19,False,1,0128_s3.png
+129,A realistic photo of a scene with twenty sports balls.,0,sports ball,20,25,False,20,False,1,0129_s0.png
+129,A realistic photo of a scene with twenty sports balls.,1,sports ball,20,36,False,20,False,1,0129_s1.png
+129,A realistic photo of a scene with twenty sports balls.,2,sports ball,20,32,False,20,False,1,0129_s2.png
+129,A realistic photo of a scene with twenty sports balls.,3,sports ball,20,33,False,20,False,1,0129_s3.png
+130,A realistic photo of a scene with eleven baseball gloves.,0,baseball glove,11,2,False,11,False,1,0130_s0.png
+130,A realistic photo of a scene with eleven baseball gloves.,1,baseball glove,11,12,False,11,False,1,0130_s1.png
+130,A realistic photo of a scene with eleven baseball gloves.,2,baseball glove,11,7,False,11,False,1,0130_s2.png
+130,A realistic photo of a scene with eleven baseball gloves.,3,baseball glove,11,6,False,11,False,1,0130_s3.png
+131,A realistic photo of a scene with twelve baseball gloves.,0,baseball glove,12,9,False,12,False,1,0131_s0.png
+131,A realistic photo of a scene with twelve baseball gloves.,1,baseball glove,12,9,False,12,False,1,0131_s1.png
+131,A realistic photo of a scene with twelve baseball gloves.,2,baseball glove,12,8,False,12,False,1,0131_s2.png
+131,A realistic photo of a scene with twelve baseball gloves.,3,baseball glove,12,7,False,12,False,1,0131_s3.png
+132,A realistic photo of a scene with thirteen baseball gloves.,0,baseball glove,13,10,False,13,False,1,0132_s0.png
+132,A realistic photo of a scene with thirteen baseball gloves.,1,baseball glove,13,10,False,13,False,1,0132_s1.png
+132,A realistic photo of a scene with thirteen baseball gloves.,2,baseball glove,13,8,False,13,False,1,0132_s2.png
+132,A realistic photo of a scene with thirteen baseball gloves.,3,baseball glove,13,9,False,13,False,1,0132_s3.png
+133,A realistic photo of a scene with fourteen baseball gloves.,0,baseball glove,14,11,False,14,False,1,0133_s0.png
+133,A realistic photo of a scene with fourteen baseball gloves.,1,baseball glove,14,12,False,14,False,1,0133_s1.png
+133,A realistic photo of a scene with fourteen baseball gloves.,2,baseball glove,14,13,False,14,False,1,0133_s2.png
+133,A realistic photo of a scene with fourteen baseball gloves.,3,baseball glove,14,12,False,14,False,1,0133_s3.png
+134,A realistic photo of a scene with fifteen baseball gloves.,0,baseball glove,15,12,False,15,False,1,0134_s0.png
+134,A realistic photo of a scene with fifteen baseball gloves.,1,baseball glove,15,8,False,15,False,1,0134_s1.png
+134,A realistic photo of a scene with fifteen baseball gloves.,2,baseball glove,15,14,False,15,False,1,0134_s2.png
+134,A realistic photo of a scene with fifteen baseball gloves.,3,baseball glove,15,8,False,15,False,1,0134_s3.png
+135,A realistic photo of a scene with sixteen baseball gloves.,0,baseball glove,16,13,False,16,False,1,0135_s0.png
+135,A realistic photo of a scene with sixteen baseball gloves.,1,baseball glove,16,9,False,16,False,1,0135_s1.png
+135,A realistic photo of a scene with sixteen baseball gloves.,2,baseball glove,16,12,False,16,False,1,0135_s2.png
+135,A realistic photo of a scene with sixteen baseball gloves.,3,baseball glove,16,9,False,16,False,1,0135_s3.png
+136,A realistic photo of a scene with seventeen baseball gloves.,0,baseball glove,17,4,False,17,False,1,0136_s0.png
+136,A realistic photo of a scene with seventeen baseball gloves.,1,baseball glove,17,11,False,17,False,1,0136_s1.png
+136,A realistic photo of a scene with seventeen baseball gloves.,2,baseball glove,17,5,False,17,False,1,0136_s2.png
+136,A realistic photo of a scene with seventeen baseball gloves.,3,baseball glove,17,4,False,17,False,1,0136_s3.png
+137,A realistic photo of a scene with eighteen baseball gloves.,0,baseball glove,18,7,False,18,False,1,0137_s0.png
+137,A realistic photo of a scene with eighteen baseball gloves.,1,baseball glove,18,8,False,18,False,1,0137_s1.png
+137,A realistic photo of a scene with eighteen baseball gloves.,2,baseball glove,18,10,False,18,False,1,0137_s2.png
+137,A realistic photo of a scene with eighteen baseball gloves.,3,baseball glove,18,8,False,18,False,1,0137_s3.png
+138,A realistic photo of a scene with nineteen baseball gloves.,0,baseball glove,19,3,False,19,False,1,0138_s0.png
+138,A realistic photo of a scene with nineteen baseball gloves.,1,baseball glove,19,8,False,19,False,1,0138_s1.png
+138,A realistic photo of a scene with nineteen baseball gloves.,2,baseball glove,19,4,False,19,False,1,0138_s2.png
+138,A realistic photo of a scene with nineteen baseball gloves.,3,baseball glove,19,3,False,19,False,1,0138_s3.png
+139,A realistic photo of a scene with twenty baseball gloves.,0,baseball glove,20,12,False,20,False,1,0139_s0.png
+139,A realistic photo of a scene with twenty baseball gloves.,1,baseball glove,20,8,False,20,False,1,0139_s1.png
+139,A realistic photo of a scene with twenty baseball gloves.,2,baseball glove,20,13,False,20,False,1,0139_s2.png
+139,A realistic photo of a scene with twenty baseball gloves.,3,baseball glove,20,12,False,20,False,1,0139_s3.png
+140,A realistic photo of a scene with eleven cups.,0,cup,11,19,False,11,False,1,0140_s0.png
+140,A realistic photo of a scene with eleven cups.,1,cup,11,24,False,11,False,1,0140_s1.png
+140,A realistic photo of a scene with eleven cups.,2,cup,11,12,False,11,False,1,0140_s2.png
+140,A realistic photo of a scene with eleven cups.,3,cup,11,11,True,11,False,1,0140_s3.png
+141,A realistic photo of a scene with twelve cups.,0,cup,12,17,False,12,False,1,0141_s0.png
+141,A realistic photo of a scene with twelve cups.,1,cup,12,16,False,12,False,1,0141_s1.png
+141,A realistic photo of a scene with twelve cups.,2,cup,12,15,False,12,False,1,0141_s2.png
+141,A realistic photo of a scene with twelve cups.,3,cup,12,9,False,12,False,1,0141_s3.png
+142,A realistic photo of a scene with thirteen cups.,0,cup,13,17,False,13,False,1,0142_s0.png
+142,A realistic photo of a scene with thirteen cups.,1,cup,13,20,False,13,False,1,0142_s1.png
+142,A realistic photo of a scene with thirteen cups.,2,cup,13,12,False,13,False,1,0142_s2.png
+142,A realistic photo of a scene with thirteen cups.,3,cup,13,7,False,13,False,1,0142_s3.png
+143,A realistic photo of a scene with fourteen cups.,0,cup,14,29,False,14,False,1,0143_s0.png
+143,A realistic photo of a scene with fourteen cups.,1,cup,14,36,False,14,False,1,0143_s1.png
+143,A realistic photo of a scene with fourteen cups.,2,cup,14,22,False,14,False,1,0143_s2.png
+143,A realistic photo of a scene with fourteen cups.,3,cup,14,21,False,14,False,1,0143_s3.png
+144,A realistic photo of a scene with fifteen cups.,0,cup,15,36,False,15,False,1,0144_s0.png
+144,A realistic photo of a scene with fifteen cups.,1,cup,15,36,False,15,False,1,0144_s1.png
+144,A realistic photo of a scene with fifteen cups.,2,cup,15,33,False,15,False,1,0144_s2.png
+144,A realistic photo of a scene with fifteen cups.,3,cup,15,29,False,15,False,1,0144_s3.png
+145,A realistic photo of a scene with sixteen cups.,0,cup,16,30,False,16,False,1,0145_s0.png
+145,A realistic photo of a scene with sixteen cups.,1,cup,16,37,False,16,False,1,0145_s1.png
+145,A realistic photo of a scene with sixteen cups.,2,cup,16,27,False,16,False,1,0145_s2.png
+145,A realistic photo of a scene with sixteen cups.,3,cup,16,34,False,16,False,1,0145_s3.png
+146,A realistic photo of a scene with seventeen cups.,0,cup,17,39,False,17,False,1,0146_s0.png
+146,A realistic photo of a scene with seventeen cups.,1,cup,17,38,False,17,False,1,0146_s1.png
+146,A realistic photo of a scene with seventeen cups.,2,cup,17,36,False,17,False,1,0146_s2.png
+146,A realistic photo of a scene with seventeen cups.,3,cup,17,32,False,17,False,1,0146_s3.png
+147,A realistic photo of a scene with eighteen cups.,0,cup,18,29,False,18,False,1,0147_s0.png
+147,A realistic photo of a scene with eighteen cups.,1,cup,18,39,False,18,False,1,0147_s1.png
+147,A realistic photo of a scene with eighteen cups.,2,cup,18,36,False,18,False,1,0147_s2.png
+147,A realistic photo of a scene with eighteen cups.,3,cup,18,30,False,18,False,1,0147_s3.png
+148,A realistic photo of a scene with nineteen cups.,0,cup,19,30,False,19,False,1,0148_s0.png
+148,A realistic photo of a scene with nineteen cups.,1,cup,19,37,False,19,False,1,0148_s1.png
+148,A realistic photo of a scene with nineteen cups.,2,cup,19,39,False,19,False,1,0148_s2.png
+148,A realistic photo of a scene with nineteen cups.,3,cup,19,46,False,19,False,1,0148_s3.png
+149,A realistic photo of a scene with twenty cups.,0,cup,20,33,False,20,False,1,0149_s0.png
+149,A realistic photo of a scene with twenty cups.,1,cup,20,40,False,20,False,1,0149_s1.png
+149,A realistic photo of a scene with twenty cups.,2,cup,20,39,False,20,False,1,0149_s2.png
+149,A realistic photo of a scene with twenty cups.,3,cup,20,32,False,20,False,1,0149_s3.png
+150,A realistic photo of a scene with eleven bowls.,0,bowl,11,19,False,11,False,1,0150_s0.png
+150,A realistic photo of a scene with eleven bowls.,1,bowl,11,18,False,11,False,1,0150_s1.png
+150,A realistic photo of a scene with eleven bowls.,2,bowl,11,18,False,11,False,1,0150_s2.png
+150,A realistic photo of a scene with eleven bowls.,3,bowl,11,17,False,11,False,1,0150_s3.png
+151,A realistic photo of a scene with twelve bowls.,0,bowl,12,20,False,12,False,1,0151_s0.png
+151,A realistic photo of a scene with twelve bowls.,1,bowl,12,15,False,12,False,1,0151_s1.png
+151,A realistic photo of a scene with twelve bowls.,2,bowl,12,18,False,12,False,1,0151_s2.png
+151,A realistic photo of a scene with twelve bowls.,3,bowl,12,16,False,12,False,1,0151_s3.png
+152,A realistic photo of a scene with thirteen bowls.,0,bowl,13,19,False,13,False,1,0152_s0.png
+152,A realistic photo of a scene with thirteen bowls.,1,bowl,13,16,False,13,False,1,0152_s1.png
+152,A realistic photo of a scene with thirteen bowls.,2,bowl,13,20,False,13,False,1,0152_s2.png
+152,A realistic photo of a scene with thirteen bowls.,3,bowl,13,21,False,13,False,1,0152_s3.png
+153,A realistic photo of a scene with fourteen bowls.,0,bowl,14,23,False,14,False,1,0153_s0.png
+153,A realistic photo of a scene with fourteen bowls.,1,bowl,14,17,False,14,False,1,0153_s1.png
+153,A realistic photo of a scene with fourteen bowls.,2,bowl,14,19,False,14,False,1,0153_s2.png
+153,A realistic photo of a scene with fourteen bowls.,3,bowl,14,22,False,14,False,1,0153_s3.png
+154,A realistic photo of a scene with fifteen bowls.,0,bowl,15,28,False,15,False,1,0154_s0.png
+154,A realistic photo of a scene with fifteen bowls.,1,bowl,15,25,False,15,False,1,0154_s1.png
+154,A realistic photo of a scene with fifteen bowls.,2,bowl,15,22,False,15,False,1,0154_s2.png
+154,A realistic photo of a scene with fifteen bowls.,3,bowl,15,30,False,15,False,1,0154_s3.png
+155,A realistic photo of a scene with sixteen bowls.,0,bowl,16,29,False,16,False,1,0155_s0.png
+155,A realistic photo of a scene with sixteen bowls.,1,bowl,16,24,False,16,False,1,0155_s1.png
+155,A realistic photo of a scene with sixteen bowls.,2,bowl,16,23,False,16,False,1,0155_s2.png
+155,A realistic photo of a scene with sixteen bowls.,3,bowl,16,26,False,16,False,1,0155_s3.png
+156,A realistic photo of a scene with seventeen bowls.,0,bowl,17,36,False,17,False,1,0156_s0.png
+156,A realistic photo of a scene with seventeen bowls.,1,bowl,17,26,False,17,False,1,0156_s1.png
+156,A realistic photo of a scene with seventeen bowls.,2,bowl,17,27,False,17,False,1,0156_s2.png
+156,A realistic photo of a scene with seventeen bowls.,3,bowl,17,28,False,17,False,1,0156_s3.png
+157,A realistic photo of a scene with eighteen bowls.,0,bowl,18,22,False,18,False,1,0157_s0.png
+157,A realistic photo of a scene with eighteen bowls.,1,bowl,18,21,False,18,False,1,0157_s1.png
+157,A realistic photo of a scene with eighteen bowls.,2,bowl,18,22,False,18,False,1,0157_s2.png
+157,A realistic photo of a scene with eighteen bowls.,3,bowl,18,25,False,18,False,1,0157_s3.png
+158,A realistic photo of a scene with nineteen bowls.,0,bowl,19,30,False,19,False,1,0158_s0.png
+158,A realistic photo of a scene with nineteen bowls.,1,bowl,19,20,False,19,False,1,0158_s1.png
+158,A realistic photo of a scene with nineteen bowls.,2,bowl,19,23,False,19,False,1,0158_s2.png
+158,A realistic photo of a scene with nineteen bowls.,3,bowl,19,24,False,19,False,1,0158_s3.png
+159,A realistic photo of a scene with twenty bowls.,0,bowl,20,24,False,20,False,1,0159_s0.png
+159,A realistic photo of a scene with twenty bowls.,1,bowl,20,24,False,20,False,1,0159_s1.png
+159,A realistic photo of a scene with twenty bowls.,2,bowl,20,25,False,20,False,1,0159_s2.png
+159,A realistic photo of a scene with twenty bowls.,3,bowl,20,27,False,20,False,1,0159_s3.png
+160,A realistic photo of a scene with eleven apples.,0,apple,11,10,False,11,False,1,0160_s0.png
+160,A realistic photo of a scene with eleven apples.,1,apple,11,15,False,11,False,1,0160_s1.png
+160,A realistic photo of a scene with eleven apples.,2,apple,11,19,False,11,False,1,0160_s2.png
+160,A realistic photo of a scene with eleven apples.,3,apple,11,8,False,11,False,1,0160_s3.png
+161,A realistic photo of a scene with twelve apples.,0,apple,12,21,False,12,False,1,0161_s0.png
+161,A realistic photo of a scene with twelve apples.,1,apple,12,17,False,12,False,1,0161_s1.png
+161,A realistic photo of a scene with twelve apples.,2,apple,12,20,False,12,False,1,0161_s2.png
+161,A realistic photo of a scene with twelve apples.,3,apple,12,14,False,12,False,1,0161_s3.png
+162,A realistic photo of a scene with thirteen apples.,0,apple,13,16,False,13,False,1,0162_s0.png
+162,A realistic photo of a scene with thirteen apples.,1,apple,13,9,False,13,False,1,0162_s1.png
+162,A realistic photo of a scene with thirteen apples.,2,apple,13,15,False,13,False,1,0162_s2.png
+162,A realistic photo of a scene with thirteen apples.,3,apple,13,7,False,13,False,1,0162_s3.png
+163,A realistic photo of a scene with fourteen apples.,0,apple,14,29,False,14,False,1,0163_s0.png
+163,A realistic photo of a scene with fourteen apples.,1,apple,14,20,False,14,False,1,0163_s1.png
+163,A realistic photo of a scene with fourteen apples.,2,apple,14,20,False,14,False,1,0163_s2.png
+163,A realistic photo of a scene with fourteen apples.,3,apple,14,13,False,14,False,1,0163_s3.png
+164,A realistic photo of a scene with fifteen apples.,0,apple,15,47,False,15,False,1,0164_s0.png
+164,A realistic photo of a scene with fifteen apples.,1,apple,15,32,False,15,False,1,0164_s1.png
+164,A realistic photo of a scene with fifteen apples.,2,apple,15,27,False,15,False,1,0164_s2.png
+164,A realistic photo of a scene with fifteen apples.,3,apple,15,25,False,15,False,1,0164_s3.png
+165,A realistic photo of a scene with sixteen apples.,0,apple,16,34,False,16,False,1,0165_s0.png
+165,A realistic photo of a scene with sixteen apples.,1,apple,16,24,False,16,False,1,0165_s1.png
+165,A realistic photo of a scene with sixteen apples.,2,apple,16,26,False,16,False,1,0165_s2.png
+165,A realistic photo of a scene with sixteen apples.,3,apple,16,19,False,16,False,1,0165_s3.png
+166,A realistic photo of a scene with seventeen apples.,0,apple,17,39,False,17,False,1,0166_s0.png
+166,A realistic photo of a scene with seventeen apples.,1,apple,17,37,False,17,False,1,0166_s1.png
+166,A realistic photo of a scene with seventeen apples.,2,apple,17,32,False,17,False,1,0166_s2.png
+166,A realistic photo of a scene with seventeen apples.,3,apple,17,29,False,17,False,1,0166_s3.png
+167,A realistic photo of a scene with eighteen apples.,0,apple,18,39,False,18,False,1,0167_s0.png
+167,A realistic photo of a scene with eighteen apples.,1,apple,18,29,False,18,False,1,0167_s1.png
+167,A realistic photo of a scene with eighteen apples.,2,apple,18,24,False,18,False,1,0167_s2.png
+167,A realistic photo of a scene with eighteen apples.,3,apple,18,34,False,18,False,1,0167_s3.png
+168,A realistic photo of a scene with nineteen apples.,0,apple,19,52,False,19,False,1,0168_s0.png
+168,A realistic photo of a scene with nineteen apples.,1,apple,19,34,False,19,False,1,0168_s1.png
+168,A realistic photo of a scene with nineteen apples.,2,apple,19,29,False,19,False,1,0168_s2.png
+168,A realistic photo of a scene with nineteen apples.,3,apple,19,51,False,19,False,1,0168_s3.png
+169,A realistic photo of a scene with twenty apples.,0,apple,20,45,False,20,False,1,0169_s0.png
+169,A realistic photo of a scene with twenty apples.,1,apple,20,36,False,20,False,1,0169_s1.png
+169,A realistic photo of a scene with twenty apples.,2,apple,20,38,False,20,False,1,0169_s2.png
+169,A realistic photo of a scene with twenty apples.,3,apple,20,44,False,20,False,1,0169_s3.png
+170,A realistic photo of a scene with eleven donuts.,0,donut,11,17,False,11,False,1,0170_s0.png
+170,A realistic photo of a scene with eleven donuts.,1,donut,11,15,False,11,False,1,0170_s1.png
+170,A realistic photo of a scene with eleven donuts.,2,donut,11,19,False,11,False,1,0170_s2.png
+170,A realistic photo of a scene with eleven donuts.,3,donut,11,12,False,11,False,1,0170_s3.png
+171,A realistic photo of a scene with twelve donuts.,0,donut,12,16,False,12,False,1,0171_s0.png
+171,A realistic photo of a scene with twelve donuts.,1,donut,12,14,False,12,False,1,0171_s1.png
+171,A realistic photo of a scene with twelve donuts.,2,donut,12,20,False,12,False,1,0171_s2.png
+171,A realistic photo of a scene with twelve donuts.,3,donut,12,11,False,12,False,1,0171_s3.png
+172,A realistic photo of a scene with thirteen donuts.,0,donut,13,15,False,13,False,1,0172_s0.png
+172,A realistic photo of a scene with thirteen donuts.,1,donut,13,15,False,13,False,1,0172_s1.png
+172,A realistic photo of a scene with thirteen donuts.,2,donut,13,16,False,13,False,1,0172_s2.png
+172,A realistic photo of a scene with thirteen donuts.,3,donut,13,15,False,13,False,1,0172_s3.png
+173,A realistic photo of a scene with fourteen donuts.,0,donut,14,20,False,14,False,1,0173_s0.png
+173,A realistic photo of a scene with fourteen donuts.,1,donut,14,14,True,14,False,1,0173_s1.png
+173,A realistic photo of a scene with fourteen donuts.,2,donut,14,22,False,14,False,1,0173_s2.png
+173,A realistic photo of a scene with fourteen donuts.,3,donut,14,19,False,14,False,1,0173_s3.png
+174,A realistic photo of a scene with fifteen donuts.,0,donut,15,21,False,15,False,1,0174_s0.png
+174,A realistic photo of a scene with fifteen donuts.,1,donut,15,16,False,15,False,1,0174_s1.png
+174,A realistic photo of a scene with fifteen donuts.,2,donut,15,23,False,15,False,1,0174_s2.png
+174,A realistic photo of a scene with fifteen donuts.,3,donut,15,19,False,15,False,1,0174_s3.png
+175,A realistic photo of a scene with sixteen donuts.,0,donut,16,21,False,16,False,1,0175_s0.png
+175,A realistic photo of a scene with sixteen donuts.,1,donut,16,15,False,16,False,1,0175_s1.png
+175,A realistic photo of a scene with sixteen donuts.,2,donut,16,25,False,16,False,1,0175_s2.png
+175,A realistic photo of a scene with sixteen donuts.,3,donut,16,18,False,16,False,1,0175_s3.png
+176,A realistic photo of a scene with seventeen donuts.,0,donut,17,24,False,17,False,1,0176_s0.png
+176,A realistic photo of a scene with seventeen donuts.,1,donut,17,17,True,17,False,1,0176_s1.png
+176,A realistic photo of a scene with seventeen donuts.,2,donut,17,24,False,17,False,1,0176_s2.png
+176,A realistic photo of a scene with seventeen donuts.,3,donut,17,26,False,17,False,1,0176_s3.png
+177,A realistic photo of a scene with eighteen donuts.,0,donut,18,19,False,18,False,1,0177_s0.png
+177,A realistic photo of a scene with eighteen donuts.,1,donut,18,16,False,18,False,1,0177_s1.png
+177,A realistic photo of a scene with eighteen donuts.,2,donut,18,22,False,18,False,1,0177_s2.png
+177,A realistic photo of a scene with eighteen donuts.,3,donut,18,18,True,18,False,1,0177_s3.png
+178,A realistic photo of a scene with nineteen donuts.,0,donut,19,23,False,19,False,1,0178_s0.png
+178,A realistic photo of a scene with nineteen donuts.,1,donut,19,17,False,19,False,1,0178_s1.png
+178,A realistic photo of a scene with nineteen donuts.,2,donut,19,24,False,19,False,1,0178_s2.png
+178,A realistic photo of a scene with nineteen donuts.,3,donut,19,23,False,19,False,1,0178_s3.png
+179,A realistic photo of a scene with twenty donuts.,0,donut,20,27,False,20,False,1,0179_s0.png
+179,A realistic photo of a scene with twenty donuts.,1,donut,20,17,False,20,False,1,0179_s1.png
+179,A realistic photo of a scene with twenty donuts.,2,donut,20,29,False,20,False,1,0179_s2.png
+179,A realistic photo of a scene with twenty donuts.,3,donut,20,23,False,20,False,1,0179_s3.png
+180,A realistic photo of a scene with eleven cell phones.,0,cell phone,11,26,False,11,False,1,0180_s0.png
+180,A realistic photo of a scene with eleven cell phones.,1,cell phone,11,29,False,11,False,1,0180_s1.png
+180,A realistic photo of a scene with eleven cell phones.,2,cell phone,11,28,False,11,False,1,0180_s2.png
+180,A realistic photo of a scene with eleven cell phones.,3,cell phone,11,38,False,11,False,1,0180_s3.png
+181,A realistic photo of a scene with twelve cell phones.,0,cell phone,12,24,False,12,False,1,0181_s0.png
+181,A realistic photo of a scene with twelve cell phones.,1,cell phone,12,26,False,12,False,1,0181_s1.png
+181,A realistic photo of a scene with twelve cell phones.,2,cell phone,12,23,False,12,False,1,0181_s2.png
+181,A realistic photo of a scene with twelve cell phones.,3,cell phone,12,33,False,12,False,1,0181_s3.png
+182,A realistic photo of a scene with thirteen cell phones.,0,cell phone,13,22,False,13,False,1,0182_s0.png
+182,A realistic photo of a scene with thirteen cell phones.,1,cell phone,13,34,False,13,False,1,0182_s1.png
+182,A realistic photo of a scene with thirteen cell phones.,2,cell phone,13,27,False,13,False,1,0182_s2.png
+182,A realistic photo of a scene with thirteen cell phones.,3,cell phone,13,28,False,13,False,1,0182_s3.png
+183,A realistic photo of a scene with fourteen cell phones.,0,cell phone,14,26,False,14,False,1,0183_s0.png
+183,A realistic photo of a scene with fourteen cell phones.,1,cell phone,14,33,False,14,False,1,0183_s1.png
+183,A realistic photo of a scene with fourteen cell phones.,2,cell phone,14,27,False,14,False,1,0183_s2.png
+183,A realistic photo of a scene with fourteen cell phones.,3,cell phone,14,36,False,14,False,1,0183_s3.png
+184,A realistic photo of a scene with fifteen cell phones.,0,cell phone,15,34,False,15,False,1,0184_s0.png
+184,A realistic photo of a scene with fifteen cell phones.,1,cell phone,15,35,False,15,False,1,0184_s1.png
+184,A realistic photo of a scene with fifteen cell phones.,2,cell phone,15,32,False,15,False,1,0184_s2.png
+184,A realistic photo of a scene with fifteen cell phones.,3,cell phone,15,41,False,15,False,1,0184_s3.png
+185,A realistic photo of a scene with sixteen cell phones.,0,cell phone,16,34,False,16,False,1,0185_s0.png
+185,A realistic photo of a scene with sixteen cell phones.,1,cell phone,16,32,False,16,False,1,0185_s1.png
+185,A realistic photo of a scene with sixteen cell phones.,2,cell phone,16,30,False,16,False,1,0185_s2.png
+185,A realistic photo of a scene with sixteen cell phones.,3,cell phone,16,41,False,16,False,1,0185_s3.png
+186,A realistic photo of a scene with seventeen cell phones.,0,cell phone,17,34,False,17,False,1,0186_s0.png
+186,A realistic photo of a scene with seventeen cell phones.,1,cell phone,17,32,False,17,False,1,0186_s1.png
+186,A realistic photo of a scene with seventeen cell phones.,2,cell phone,17,31,False,17,False,1,0186_s2.png
+186,A realistic photo of a scene with seventeen cell phones.,3,cell phone,17,43,False,17,False,1,0186_s3.png
+187,A realistic photo of a scene with eighteen cell phones.,0,cell phone,18,33,False,18,False,1,0187_s0.png
+187,A realistic photo of a scene with eighteen cell phones.,1,cell phone,18,35,False,18,False,1,0187_s1.png
+187,A realistic photo of a scene with eighteen cell phones.,2,cell phone,18,31,False,18,False,1,0187_s2.png
+187,A realistic photo of a scene with eighteen cell phones.,3,cell phone,18,44,False,18,False,1,0187_s3.png
+188,A realistic photo of a scene with nineteen cell phones.,0,cell phone,19,38,False,19,False,1,0188_s0.png
+188,A realistic photo of a scene with nineteen cell phones.,1,cell phone,19,41,False,19,False,1,0188_s1.png
+188,A realistic photo of a scene with nineteen cell phones.,2,cell phone,19,38,False,19,False,1,0188_s2.png
+188,A realistic photo of a scene with nineteen cell phones.,3,cell phone,19,38,False,19,False,1,0188_s3.png
+189,A realistic photo of a scene with twenty cell phones.,0,cell phone,20,42,False,20,False,1,0189_s0.png
+189,A realistic photo of a scene with twenty cell phones.,1,cell phone,20,38,False,20,False,1,0189_s1.png
+189,A realistic photo of a scene with twenty cell phones.,2,cell phone,20,42,False,20,False,1,0189_s2.png
+189,A realistic photo of a scene with twenty cell phones.,3,cell phone,20,40,False,20,False,1,0189_s3.png
+190,A realistic photo of a scene with eleven clocks.,0,clock,11,19,False,11,False,1,0190_s0.png
+190,A realistic photo of a scene with eleven clocks.,1,clock,11,19,False,11,False,1,0190_s1.png
+190,A realistic photo of a scene with eleven clocks.,2,clock,11,22,False,11,False,1,0190_s2.png
+190,A realistic photo of a scene with eleven clocks.,3,clock,11,19,False,11,False,1,0190_s3.png
+191,A realistic photo of a scene with twelve clocks.,0,clock,12,16,False,12,False,1,0191_s0.png
+191,A realistic photo of a scene with twelve clocks.,1,clock,12,22,False,12,False,1,0191_s1.png
+191,A realistic photo of a scene with twelve clocks.,2,clock,12,26,False,12,False,1,0191_s2.png
+191,A realistic photo of a scene with twelve clocks.,3,clock,12,18,False,12,False,1,0191_s3.png
+192,A realistic photo of a scene with thirteen clocks.,0,clock,13,16,False,13,False,1,0192_s0.png
+192,A realistic photo of a scene with thirteen clocks.,1,clock,13,18,False,13,False,1,0192_s1.png
+192,A realistic photo of a scene with thirteen clocks.,2,clock,13,26,False,13,False,1,0192_s2.png
+192,A realistic photo of a scene with thirteen clocks.,3,clock,13,19,False,13,False,1,0192_s3.png
+193,A realistic photo of a scene with fourteen clocks.,0,clock,14,19,False,14,False,1,0193_s0.png
+193,A realistic photo of a scene with fourteen clocks.,1,clock,14,23,False,14,False,1,0193_s1.png
+193,A realistic photo of a scene with fourteen clocks.,2,clock,14,27,False,14,False,1,0193_s2.png
+193,A realistic photo of a scene with fourteen clocks.,3,clock,14,19,False,14,False,1,0193_s3.png
+194,A realistic photo of a scene with fifteen clocks.,0,clock,15,21,False,15,False,1,0194_s0.png
+194,A realistic photo of a scene with fifteen clocks.,1,clock,15,23,False,15,False,1,0194_s1.png
+194,A realistic photo of a scene with fifteen clocks.,2,clock,15,27,False,15,False,1,0194_s2.png
+194,A realistic photo of a scene with fifteen clocks.,3,clock,15,19,False,15,False,1,0194_s3.png
+195,A realistic photo of a scene with sixteen clocks.,0,clock,16,17,False,16,False,1,0195_s0.png
+195,A realistic photo of a scene with sixteen clocks.,1,clock,16,23,False,16,False,1,0195_s1.png
+195,A realistic photo of a scene with sixteen clocks.,2,clock,16,26,False,16,False,1,0195_s2.png
+195,A realistic photo of a scene with sixteen clocks.,3,clock,16,18,False,16,False,1,0195_s3.png
+196,A realistic photo of a scene with seventeen clocks.,0,clock,17,26,False,17,False,1,0196_s0.png
+196,A realistic photo of a scene with seventeen clocks.,1,clock,17,25,False,17,False,1,0196_s1.png
+196,A realistic photo of a scene with seventeen clocks.,2,clock,17,31,False,17,False,1,0196_s2.png
+196,A realistic photo of a scene with seventeen clocks.,3,clock,17,24,False,17,False,1,0196_s3.png
+197,A realistic photo of a scene with eighteen clocks.,0,clock,18,23,False,18,False,1,0197_s0.png
+197,A realistic photo of a scene with eighteen clocks.,1,clock,18,29,False,18,False,1,0197_s1.png
+197,A realistic photo of a scene with eighteen clocks.,2,clock,18,28,False,18,False,1,0197_s2.png
+197,A realistic photo of a scene with eighteen clocks.,3,clock,18,20,False,18,False,1,0197_s3.png
+198,A realistic photo of a scene with nineteen clocks.,0,clock,19,27,False,19,False,1,0198_s0.png
+198,A realistic photo of a scene with nineteen clocks.,1,clock,19,30,False,19,False,1,0198_s1.png
+198,A realistic photo of a scene with nineteen clocks.,2,clock,19,30,False,19,False,1,0198_s2.png
+198,A realistic photo of a scene with nineteen clocks.,3,clock,19,25,False,19,False,1,0198_s3.png
+199,A realistic photo of a scene with twenty clocks.,0,clock,20,23,False,20,False,1,0199_s0.png
+199,A realistic photo of a scene with twenty clocks.,1,clock,20,28,False,20,False,1,0199_s1.png
+199,A realistic photo of a scene with twenty clocks.,2,clock,20,30,False,20,False,1,0199_s2.png
+199,A realistic photo of a scene with twenty clocks.,3,clock,20,21,False,20,False,1,0199_s3.png
+200,A realistic photo of a scene with eleven bicycles.,0,bicycle,11,7,False,11,False,1,0200_s0.png
+200,A realistic photo of a scene with eleven bicycles.,1,bicycle,11,8,False,11,False,1,0200_s1.png
+200,A realistic photo of a scene with eleven bicycles.,2,bicycle,11,3,False,11,False,1,0200_s2.png
+200,A realistic photo of a scene with eleven bicycles.,3,bicycle,11,4,False,11,False,1,0200_s3.png
+201,A realistic photo of a scene with twelve bicycles.,0,bicycle,12,5,False,12,False,1,0201_s0.png
+201,A realistic photo of a scene with twelve bicycles.,1,bicycle,12,5,False,12,False,1,0201_s1.png
+201,A realistic photo of a scene with twelve bicycles.,2,bicycle,12,5,False,12,False,1,0201_s2.png
+201,A realistic photo of a scene with twelve bicycles.,3,bicycle,12,5,False,12,False,1,0201_s3.png
+202,A realistic photo of a scene with thirteen bicycles.,0,bicycle,13,6,False,13,False,1,0202_s0.png
+202,A realistic photo of a scene with thirteen bicycles.,1,bicycle,13,7,False,13,False,1,0202_s1.png
+202,A realistic photo of a scene with thirteen bicycles.,2,bicycle,13,6,False,13,False,1,0202_s2.png
+202,A realistic photo of a scene with thirteen bicycles.,3,bicycle,13,7,False,13,False,1,0202_s3.png
+203,A realistic photo of a scene with fourteen bicycles.,0,bicycle,14,8,False,14,False,1,0203_s0.png
+203,A realistic photo of a scene with fourteen bicycles.,1,bicycle,14,8,False,14,False,1,0203_s1.png
+203,A realistic photo of a scene with fourteen bicycles.,2,bicycle,14,5,False,14,False,1,0203_s2.png
+203,A realistic photo of a scene with fourteen bicycles.,3,bicycle,14,5,False,14,False,1,0203_s3.png
+204,A realistic photo of a scene with fifteen bicycles.,0,bicycle,15,8,False,15,False,1,0204_s0.png
+204,A realistic photo of a scene with fifteen bicycles.,1,bicycle,15,9,False,15,False,1,0204_s1.png
+204,A realistic photo of a scene with fifteen bicycles.,2,bicycle,15,5,False,15,False,1,0204_s2.png
+204,A realistic photo of a scene with fifteen bicycles.,3,bicycle,15,5,False,15,False,1,0204_s3.png
+205,A realistic photo of a scene with sixteen bicycles.,0,bicycle,16,4,False,16,False,1,0205_s0.png
+205,A realistic photo of a scene with sixteen bicycles.,1,bicycle,16,6,False,16,False,1,0205_s1.png
+205,A realistic photo of a scene with sixteen bicycles.,2,bicycle,16,4,False,16,False,1,0205_s2.png
+205,A realistic photo of a scene with sixteen bicycles.,3,bicycle,16,8,False,16,False,1,0205_s3.png
+206,A realistic photo of a scene with seventeen bicycles.,0,bicycle,17,7,False,17,False,1,0206_s0.png
+206,A realistic photo of a scene with seventeen bicycles.,1,bicycle,17,8,False,17,False,1,0206_s1.png
+206,A realistic photo of a scene with seventeen bicycles.,2,bicycle,17,6,False,17,False,1,0206_s2.png
+206,A realistic photo of a scene with seventeen bicycles.,3,bicycle,17,5,False,17,False,1,0206_s3.png
+207,A realistic photo of a scene with eighteen bicycles.,0,bicycle,18,8,False,18,False,1,0207_s0.png
+207,A realistic photo of a scene with eighteen bicycles.,1,bicycle,18,8,False,18,False,1,0207_s1.png
+207,A realistic photo of a scene with eighteen bicycles.,2,bicycle,18,5,False,18,False,1,0207_s2.png
+207,A realistic photo of a scene with eighteen bicycles.,3,bicycle,18,4,False,18,False,1,0207_s3.png
+208,A realistic photo of a scene with nineteen bicycles.,0,bicycle,19,8,False,19,False,1,0208_s0.png
+208,A realistic photo of a scene with nineteen bicycles.,1,bicycle,19,9,False,19,False,1,0208_s1.png
+208,A realistic photo of a scene with nineteen bicycles.,2,bicycle,19,5,False,19,False,1,0208_s2.png
+208,A realistic photo of a scene with nineteen bicycles.,3,bicycle,19,5,False,19,False,1,0208_s3.png
+209,A realistic photo of a scene with twenty bicycles.,0,bicycle,20,8,False,20,False,1,0209_s0.png
+209,A realistic photo of a scene with twenty bicycles.,1,bicycle,20,9,False,20,False,1,0209_s1.png
+209,A realistic photo of a scene with twenty bicycles.,2,bicycle,20,5,False,20,False,1,0209_s2.png
+209,A realistic photo of a scene with twenty bicycles.,3,bicycle,20,4,False,20,False,1,0209_s3.png
+210,A realistic photo of a scene with eleven motorcycles.,0,motorcycle,11,8,False,11,False,1,0210_s0.png
+210,A realistic photo of a scene with eleven motorcycles.,1,motorcycle,11,6,False,11,False,1,0210_s1.png
+210,A realistic photo of a scene with eleven motorcycles.,2,motorcycle,11,6,False,11,False,1,0210_s2.png
+210,A realistic photo of a scene with eleven motorcycles.,3,motorcycle,11,9,False,11,False,1,0210_s3.png
+211,A realistic photo of a scene with twelve motorcycles.,0,motorcycle,12,8,False,12,False,1,0211_s0.png
+211,A realistic photo of a scene with twelve motorcycles.,1,motorcycle,12,7,False,12,False,1,0211_s1.png
+211,A realistic photo of a scene with twelve motorcycles.,2,motorcycle,12,9,False,12,False,1,0211_s2.png
+211,A realistic photo of a scene with twelve motorcycles.,3,motorcycle,12,10,False,12,False,1,0211_s3.png
+212,A realistic photo of a scene with thirteen motorcycles.,0,motorcycle,13,9,False,13,False,1,0212_s0.png
+212,A realistic photo of a scene with thirteen motorcycles.,1,motorcycle,13,7,False,13,False,1,0212_s1.png
+212,A realistic photo of a scene with thirteen motorcycles.,2,motorcycle,13,10,False,13,False,1,0212_s2.png
+212,A realistic photo of a scene with thirteen motorcycles.,3,motorcycle,13,9,False,13,False,1,0212_s3.png
+213,A realistic photo of a scene with fourteen motorcycles.,0,motorcycle,14,7,False,14,False,1,0213_s0.png
+213,A realistic photo of a scene with fourteen motorcycles.,1,motorcycle,14,6,False,14,False,1,0213_s1.png
+213,A realistic photo of a scene with fourteen motorcycles.,2,motorcycle,14,9,False,14,False,1,0213_s2.png
+213,A realistic photo of a scene with fourteen motorcycles.,3,motorcycle,14,9,False,14,False,1,0213_s3.png
+214,A realistic photo of a scene with fifteen motorcycles.,0,motorcycle,15,10,False,15,False,1,0214_s0.png
+214,A realistic photo of a scene with fifteen motorcycles.,1,motorcycle,15,8,False,15,False,1,0214_s1.png
+214,A realistic photo of a scene with fifteen motorcycles.,2,motorcycle,15,7,False,15,False,1,0214_s2.png
+214,A realistic photo of a scene with fifteen motorcycles.,3,motorcycle,15,10,False,15,False,1,0214_s3.png
+215,A realistic photo of a scene with sixteen motorcycles.,0,motorcycle,16,14,False,16,False,1,0215_s0.png
+215,A realistic photo of a scene with sixteen motorcycles.,1,motorcycle,16,6,False,16,False,1,0215_s1.png
+215,A realistic photo of a scene with sixteen motorcycles.,2,motorcycle,16,7,False,16,False,1,0215_s2.png
+215,A realistic photo of a scene with sixteen motorcycles.,3,motorcycle,16,9,False,16,False,1,0215_s3.png
+216,A realistic photo of a scene with seventeen motorcycles.,0,motorcycle,17,11,False,17,False,1,0216_s0.png
+216,A realistic photo of a scene with seventeen motorcycles.,1,motorcycle,17,6,False,17,False,1,0216_s1.png
+216,A realistic photo of a scene with seventeen motorcycles.,2,motorcycle,17,7,False,17,False,1,0216_s2.png
+216,A realistic photo of a scene with seventeen motorcycles.,3,motorcycle,17,9,False,17,False,1,0216_s3.png
+217,A realistic photo of a scene with eighteen motorcycles.,0,motorcycle,18,12,False,18,False,1,0217_s0.png
+217,A realistic photo of a scene with eighteen motorcycles.,1,motorcycle,18,7,False,18,False,1,0217_s1.png
+217,A realistic photo of a scene with eighteen motorcycles.,2,motorcycle,18,8,False,18,False,1,0217_s2.png
+217,A realistic photo of a scene with eighteen motorcycles.,3,motorcycle,18,11,False,18,False,1,0217_s3.png
+218,A realistic photo of a scene with nineteen motorcycles.,0,motorcycle,19,9,False,19,False,1,0218_s0.png
+218,A realistic photo of a scene with nineteen motorcycles.,1,motorcycle,19,7,False,19,False,1,0218_s1.png
+218,A realistic photo of a scene with nineteen motorcycles.,2,motorcycle,19,6,False,19,False,1,0218_s2.png
+218,A realistic photo of a scene with nineteen motorcycles.,3,motorcycle,19,9,False,19,False,1,0218_s3.png
+219,A realistic photo of a scene with twenty motorcycles.,0,motorcycle,20,10,False,20,False,1,0219_s0.png
+219,A realistic photo of a scene with twenty motorcycles.,1,motorcycle,20,9,False,20,False,1,0219_s1.png
+219,A realistic photo of a scene with twenty motorcycles.,2,motorcycle,20,6,False,20,False,1,0219_s2.png
+219,A realistic photo of a scene with twenty motorcycles.,3,motorcycle,20,9,False,20,False,1,0219_s3.png
+220,A realistic photo of a scene with eleven buses.,0,bus,11,9,False,11,False,1,0220_s0.png
+220,A realistic photo of a scene with eleven buses.,1,bus,11,9,False,11,False,1,0220_s1.png
+220,A realistic photo of a scene with eleven buses.,2,bus,11,4,False,11,False,1,0220_s2.png
+220,A realistic photo of a scene with eleven buses.,3,bus,11,10,False,11,False,1,0220_s3.png
+221,A realistic photo of a scene with twelve buses.,0,bus,12,15,False,12,False,1,0221_s0.png
+221,A realistic photo of a scene with twelve buses.,1,bus,12,9,False,12,False,1,0221_s1.png
+221,A realistic photo of a scene with twelve buses.,2,bus,12,3,False,12,False,1,0221_s2.png
+221,A realistic photo of a scene with twelve buses.,3,bus,12,13,False,12,False,1,0221_s3.png
+222,A realistic photo of a scene with thirteen buses.,0,bus,13,15,False,13,False,1,0222_s0.png
+222,A realistic photo of a scene with thirteen buses.,1,bus,13,7,False,13,False,1,0222_s1.png
+222,A realistic photo of a scene with thirteen buses.,2,bus,13,3,False,13,False,1,0222_s2.png
+222,A realistic photo of a scene with thirteen buses.,3,bus,13,9,False,13,False,1,0222_s3.png
+223,A realistic photo of a scene with fourteen buses.,0,bus,14,16,False,14,False,1,0223_s0.png
+223,A realistic photo of a scene with fourteen buses.,1,bus,14,6,False,14,False,1,0223_s1.png
+223,A realistic photo of a scene with fourteen buses.,2,bus,14,3,False,14,False,1,0223_s2.png
+223,A realistic photo of a scene with fourteen buses.,3,bus,14,12,False,14,False,1,0223_s3.png
+224,A realistic photo of a scene with fifteen buses.,0,bus,15,22,False,15,False,1,0224_s0.png
+224,A realistic photo of a scene with fifteen buses.,1,bus,15,14,False,15,False,1,0224_s1.png
+224,A realistic photo of a scene with fifteen buses.,2,bus,15,4,False,15,False,1,0224_s2.png
+224,A realistic photo of a scene with fifteen buses.,3,bus,15,14,False,15,False,1,0224_s3.png
+225,A realistic photo of a scene with sixteen buses.,0,bus,16,20,False,16,False,1,0225_s0.png
+225,A realistic photo of a scene with sixteen buses.,1,bus,16,25,False,16,False,1,0225_s1.png
+225,A realistic photo of a scene with sixteen buses.,2,bus,16,5,False,16,False,1,0225_s2.png
+225,A realistic photo of a scene with sixteen buses.,3,bus,16,14,False,16,False,1,0225_s3.png
+226,A realistic photo of a scene with seventeen buses.,0,bus,17,7,False,17,False,1,0226_s0.png
+226,A realistic photo of a scene with seventeen buses.,1,bus,17,6,False,17,False,1,0226_s1.png
+226,A realistic photo of a scene with seventeen buses.,2,bus,17,3,False,17,False,1,0226_s2.png
+226,A realistic photo of a scene with seventeen buses.,3,bus,17,18,False,17,False,1,0226_s3.png
+227,A realistic photo of a scene with eighteen buses.,0,bus,18,18,True,18,False,1,0227_s0.png
+227,A realistic photo of a scene with eighteen buses.,1,bus,18,14,False,18,False,1,0227_s1.png
+227,A realistic photo of a scene with eighteen buses.,2,bus,18,9,False,18,False,1,0227_s2.png
+227,A realistic photo of a scene with eighteen buses.,3,bus,18,13,False,18,False,1,0227_s3.png
+228,A realistic photo of a scene with nineteen buses.,0,bus,19,15,False,19,False,1,0228_s0.png
+228,A realistic photo of a scene with nineteen buses.,1,bus,19,6,False,19,False,1,0228_s1.png
+228,A realistic photo of a scene with nineteen buses.,2,bus,19,3,False,19,False,1,0228_s2.png
+228,A realistic photo of a scene with nineteen buses.,3,bus,19,13,False,19,False,1,0228_s3.png
+229,A realistic photo of a scene with twenty buses.,0,bus,20,25,False,20,False,1,0229_s0.png
+229,A realistic photo of a scene with twenty buses.,1,bus,20,24,False,20,False,1,0229_s1.png
+229,A realistic photo of a scene with twenty buses.,2,bus,20,11,False,20,False,1,0229_s2.png
+229,A realistic photo of a scene with twenty buses.,3,bus,20,12,False,20,False,1,0229_s3.png
+230,A realistic photo of a scene with eleven trucks.,0,truck,11,25,False,11,False,1,0230_s0.png
+230,A realistic photo of a scene with eleven trucks.,1,truck,11,19,False,11,False,1,0230_s1.png
+230,A realistic photo of a scene with eleven trucks.,2,truck,11,14,False,11,False,1,0230_s2.png
+230,A realistic photo of a scene with eleven trucks.,3,truck,11,17,False,11,False,1,0230_s3.png
+231,A realistic photo of a scene with twelve trucks.,0,truck,12,30,False,12,False,1,0231_s0.png
+231,A realistic photo of a scene with twelve trucks.,1,truck,12,17,False,12,False,1,0231_s1.png
+231,A realistic photo of a scene with twelve trucks.,2,truck,12,12,True,12,False,1,0231_s2.png
+231,A realistic photo of a scene with twelve trucks.,3,truck,12,20,False,12,False,1,0231_s3.png
+232,A realistic photo of a scene with thirteen trucks.,0,truck,13,30,False,13,False,1,0232_s0.png
+232,A realistic photo of a scene with thirteen trucks.,1,truck,13,18,False,13,False,1,0232_s1.png
+232,A realistic photo of a scene with thirteen trucks.,2,truck,13,15,False,13,False,1,0232_s2.png
+232,A realistic photo of a scene with thirteen trucks.,3,truck,13,20,False,13,False,1,0232_s3.png
+233,A realistic photo of a scene with fourteen trucks.,0,truck,14,38,False,14,False,1,0233_s0.png
+233,A realistic photo of a scene with fourteen trucks.,1,truck,14,22,False,14,False,1,0233_s1.png
+233,A realistic photo of a scene with fourteen trucks.,2,truck,14,12,False,14,False,1,0233_s2.png
+233,A realistic photo of a scene with fourteen trucks.,3,truck,14,24,False,14,False,1,0233_s3.png
+234,A realistic photo of a scene with fifteen trucks.,0,truck,15,36,False,15,False,1,0234_s0.png
+234,A realistic photo of a scene with fifteen trucks.,1,truck,15,16,False,15,False,1,0234_s1.png
+234,A realistic photo of a scene with fifteen trucks.,2,truck,15,16,False,15,False,1,0234_s2.png
+234,A realistic photo of a scene with fifteen trucks.,3,truck,15,18,False,15,False,1,0234_s3.png
+235,A realistic photo of a scene with sixteen trucks.,0,truck,16,24,False,16,False,1,0235_s0.png
+235,A realistic photo of a scene with sixteen trucks.,1,truck,16,16,True,16,False,1,0235_s1.png
+235,A realistic photo of a scene with sixteen trucks.,2,truck,16,12,False,16,False,1,0235_s2.png
+235,A realistic photo of a scene with sixteen trucks.,3,truck,16,28,False,16,False,1,0235_s3.png
+236,A realistic photo of a scene with seventeen trucks.,0,truck,17,32,False,17,False,1,0236_s0.png
+236,A realistic photo of a scene with seventeen trucks.,1,truck,17,15,False,17,False,1,0236_s1.png
+236,A realistic photo of a scene with seventeen trucks.,2,truck,17,13,False,17,False,1,0236_s2.png
+236,A realistic photo of a scene with seventeen trucks.,3,truck,17,20,False,17,False,1,0236_s3.png
+237,A realistic photo of a scene with eighteen trucks.,0,truck,18,26,False,18,False,1,0237_s0.png
+237,A realistic photo of a scene with eighteen trucks.,1,truck,18,9,False,18,False,1,0237_s1.png
+237,A realistic photo of a scene with eighteen trucks.,2,truck,18,12,False,18,False,1,0237_s2.png
+237,A realistic photo of a scene with eighteen trucks.,3,truck,18,32,False,18,False,1,0237_s3.png
+238,A realistic photo of a scene with nineteen trucks.,0,truck,19,31,False,19,False,1,0238_s0.png
+238,A realistic photo of a scene with nineteen trucks.,1,truck,19,15,False,19,False,1,0238_s1.png
+238,A realistic photo of a scene with nineteen trucks.,2,truck,19,12,False,19,False,1,0238_s2.png
+238,A realistic photo of a scene with nineteen trucks.,3,truck,19,19,True,19,False,1,0238_s3.png
+239,A realistic photo of a scene with twenty trucks.,0,truck,20,19,False,20,False,1,0239_s0.png
+239,A realistic photo of a scene with twenty trucks.,1,truck,20,13,False,20,False,1,0239_s1.png
+239,A realistic photo of a scene with twenty trucks.,2,truck,20,15,False,20,False,1,0239_s2.png
+239,A realistic photo of a scene with twenty trucks.,3,truck,20,23,False,20,False,1,0239_s3.png
+240,A realistic photo of a scene with eleven boats.,0,boat,11,27,False,11,False,1,0240_s0.png
+240,A realistic photo of a scene with eleven boats.,1,boat,11,30,False,11,False,1,0240_s1.png
+240,A realistic photo of a scene with eleven boats.,2,boat,11,22,False,11,False,1,0240_s2.png
+240,A realistic photo of a scene with eleven boats.,3,boat,11,15,False,11,False,1,0240_s3.png
+241,A realistic photo of a scene with twelve boats.,0,boat,12,12,True,12,False,1,0241_s0.png
+241,A realistic photo of a scene with twelve boats.,1,boat,12,24,False,12,False,1,0241_s1.png
+241,A realistic photo of a scene with twelve boats.,2,boat,12,12,True,12,False,1,0241_s2.png
+241,A realistic photo of a scene with twelve boats.,3,boat,12,12,True,12,False,1,0241_s3.png
+242,A realistic photo of a scene with thirteen boats.,0,boat,13,28,False,13,False,1,0242_s0.png
+242,A realistic photo of a scene with thirteen boats.,1,boat,13,29,False,13,False,1,0242_s1.png
+242,A realistic photo of a scene with thirteen boats.,2,boat,13,24,False,13,False,1,0242_s2.png
+242,A realistic photo of a scene with thirteen boats.,3,boat,13,19,False,13,False,1,0242_s3.png
+243,A realistic photo of a scene with fourteen boats.,0,boat,14,22,False,14,False,1,0243_s0.png
+243,A realistic photo of a scene with fourteen boats.,1,boat,14,26,False,14,False,1,0243_s1.png
+243,A realistic photo of a scene with fourteen boats.,2,boat,14,22,False,14,False,1,0243_s2.png
+243,A realistic photo of a scene with fourteen boats.,3,boat,14,12,False,14,False,1,0243_s3.png
+244,A realistic photo of a scene with fifteen boats.,0,boat,15,27,False,15,False,1,0244_s0.png
+244,A realistic photo of a scene with fifteen boats.,1,boat,15,26,False,15,False,1,0244_s1.png
+244,A realistic photo of a scene with fifteen boats.,2,boat,15,24,False,15,False,1,0244_s2.png
+244,A realistic photo of a scene with fifteen boats.,3,boat,15,16,False,15,False,1,0244_s3.png
+245,A realistic photo of a scene with sixteen boats.,0,boat,16,34,False,16,False,1,0245_s0.png
+245,A realistic photo of a scene with sixteen boats.,1,boat,16,26,False,16,False,1,0245_s1.png
+245,A realistic photo of a scene with sixteen boats.,2,boat,16,24,False,16,False,1,0245_s2.png
+245,A realistic photo of a scene with sixteen boats.,3,boat,16,20,False,16,False,1,0245_s3.png
+246,A realistic photo of a scene with seventeen boats.,0,boat,17,33,False,17,False,1,0246_s0.png
+246,A realistic photo of a scene with seventeen boats.,1,boat,17,27,False,17,False,1,0246_s1.png
+246,A realistic photo of a scene with seventeen boats.,2,boat,17,19,False,17,False,1,0246_s2.png
+246,A realistic photo of a scene with seventeen boats.,3,boat,17,16,False,17,False,1,0246_s3.png
+247,A realistic photo of a scene with eighteen boats.,0,boat,18,32,False,18,False,1,0247_s0.png
+247,A realistic photo of a scene with eighteen boats.,1,boat,18,26,False,18,False,1,0247_s1.png
+247,A realistic photo of a scene with eighteen boats.,2,boat,18,17,False,18,False,1,0247_s2.png
+247,A realistic photo of a scene with eighteen boats.,3,boat,18,11,False,18,False,1,0247_s3.png
+248,A realistic photo of a scene with nineteen boats.,0,boat,19,31,False,19,False,1,0248_s0.png
+248,A realistic photo of a scene with nineteen boats.,1,boat,19,26,False,19,False,1,0248_s1.png
+248,A realistic photo of a scene with nineteen boats.,2,boat,19,33,False,19,False,1,0248_s2.png
+248,A realistic photo of a scene with nineteen boats.,3,boat,19,18,False,19,False,1,0248_s3.png
+249,A realistic photo of a scene with twenty boats.,0,boat,20,34,False,20,False,1,0249_s0.png
+249,A realistic photo of a scene with twenty boats.,1,boat,20,25,False,20,False,1,0249_s1.png
+249,A realistic photo of a scene with twenty boats.,2,boat,20,27,False,20,False,1,0249_s2.png
+249,A realistic photo of a scene with twenty boats.,3,boat,20,17,False,20,False,1,0249_s3.png
+250,A realistic photo of a scene with eleven traffic lights.,0,traffic light,11,8,False,11,False,1,0250_s0.png
+250,A realistic photo of a scene with eleven traffic lights.,1,traffic light,11,9,False,11,False,1,0250_s1.png
+250,A realistic photo of a scene with eleven traffic lights.,2,traffic light,11,4,False,11,False,1,0250_s2.png
+250,A realistic photo of a scene with eleven traffic lights.,3,traffic light,11,5,False,11,False,1,0250_s3.png
+251,A realistic photo of a scene with twelve traffic lights.,0,traffic light,12,8,False,12,False,1,0251_s0.png
+251,A realistic photo of a scene with twelve traffic lights.,1,traffic light,12,7,False,12,False,1,0251_s1.png
+251,A realistic photo of a scene with twelve traffic lights.,2,traffic light,12,6,False,12,False,1,0251_s2.png
+251,A realistic photo of a scene with twelve traffic lights.,3,traffic light,12,4,False,12,False,1,0251_s3.png
+252,A realistic photo of a scene with thirteen traffic lights.,0,traffic light,13,6,False,13,False,1,0252_s0.png
+252,A realistic photo of a scene with thirteen traffic lights.,1,traffic light,13,5,False,13,False,1,0252_s1.png
+252,A realistic photo of a scene with thirteen traffic lights.,2,traffic light,13,5,False,13,False,1,0252_s2.png
+252,A realistic photo of a scene with thirteen traffic lights.,3,traffic light,13,7,False,13,False,1,0252_s3.png
+253,A realistic photo of a scene with fourteen traffic lights.,0,traffic light,14,8,False,14,False,1,0253_s0.png
+253,A realistic photo of a scene with fourteen traffic lights.,1,traffic light,14,6,False,14,False,1,0253_s1.png
+253,A realistic photo of a scene with fourteen traffic lights.,2,traffic light,14,3,False,14,False,1,0253_s2.png
+253,A realistic photo of a scene with fourteen traffic lights.,3,traffic light,14,5,False,14,False,1,0253_s3.png
+254,A realistic photo of a scene with fifteen traffic lights.,0,traffic light,15,10,False,15,False,1,0254_s0.png
+254,A realistic photo of a scene with fifteen traffic lights.,1,traffic light,15,8,False,15,False,1,0254_s1.png
+254,A realistic photo of a scene with fifteen traffic lights.,2,traffic light,15,4,False,15,False,1,0254_s2.png
+254,A realistic photo of a scene with fifteen traffic lights.,3,traffic light,15,9,False,15,False,1,0254_s3.png
+255,A realistic photo of a scene with sixteen traffic lights.,0,traffic light,16,8,False,16,False,1,0255_s0.png
+255,A realistic photo of a scene with sixteen traffic lights.,1,traffic light,16,9,False,16,False,1,0255_s1.png
+255,A realistic photo of a scene with sixteen traffic lights.,2,traffic light,16,5,False,16,False,1,0255_s2.png
+255,A realistic photo of a scene with sixteen traffic lights.,3,traffic light,16,6,False,16,False,1,0255_s3.png
+256,A realistic photo of a scene with seventeen traffic lights.,0,traffic light,17,9,False,17,False,1,0256_s0.png
+256,A realistic photo of a scene with seventeen traffic lights.,1,traffic light,17,9,False,17,False,1,0256_s1.png
+256,A realistic photo of a scene with seventeen traffic lights.,2,traffic light,17,4,False,17,False,1,0256_s2.png
+256,A realistic photo of a scene with seventeen traffic lights.,3,traffic light,17,4,False,17,False,1,0256_s3.png
+257,A realistic photo of a scene with eighteen traffic lights.,0,traffic light,18,8,False,18,False,1,0257_s0.png
+257,A realistic photo of a scene with eighteen traffic lights.,1,traffic light,18,10,False,18,False,1,0257_s1.png
+257,A realistic photo of a scene with eighteen traffic lights.,2,traffic light,18,4,False,18,False,1,0257_s2.png
+257,A realistic photo of a scene with eighteen traffic lights.,3,traffic light,18,9,False,18,False,1,0257_s3.png
+258,A realistic photo of a scene with nineteen traffic lights.,0,traffic light,19,11,False,19,False,1,0258_s0.png
+258,A realistic photo of a scene with nineteen traffic lights.,1,traffic light,19,8,False,19,False,1,0258_s1.png
+258,A realistic photo of a scene with nineteen traffic lights.,2,traffic light,19,7,False,19,False,1,0258_s2.png
+258,A realistic photo of a scene with nineteen traffic lights.,3,traffic light,19,9,False,19,False,1,0258_s3.png
+259,A realistic photo of a scene with twenty traffic lights.,0,traffic light,20,6,False,20,False,1,0259_s0.png
+259,A realistic photo of a scene with twenty traffic lights.,1,traffic light,20,10,False,20,False,1,0259_s1.png
+259,A realistic photo of a scene with twenty traffic lights.,2,traffic light,20,4,False,20,False,1,0259_s2.png
+259,A realistic photo of a scene with twenty traffic lights.,3,traffic light,20,4,False,20,False,1,0259_s3.png
+260,A realistic photo of a scene with eleven benches.,0,bench,11,5,False,11,False,1,0260_s0.png
+260,A realistic photo of a scene with eleven benches.,1,bench,11,9,False,11,False,1,0260_s1.png
+260,A realistic photo of a scene with eleven benches.,2,bench,11,5,False,11,False,1,0260_s2.png
+260,A realistic photo of a scene with eleven benches.,3,bench,11,6,False,11,False,1,0260_s3.png
+261,A realistic photo of a scene with twelve benches.,0,bench,12,4,False,12,False,1,0261_s0.png
+261,A realistic photo of a scene with twelve benches.,1,bench,12,11,False,12,False,1,0261_s1.png
+261,A realistic photo of a scene with twelve benches.,2,bench,12,6,False,12,False,1,0261_s2.png
+261,A realistic photo of a scene with twelve benches.,3,bench,12,7,False,12,False,1,0261_s3.png
+262,A realistic photo of a scene with thirteen benches.,0,bench,13,3,False,13,False,1,0262_s0.png
+262,A realistic photo of a scene with thirteen benches.,1,bench,13,9,False,13,False,1,0262_s1.png
+262,A realistic photo of a scene with thirteen benches.,2,bench,13,3,False,13,False,1,0262_s2.png
+262,A realistic photo of a scene with thirteen benches.,3,bench,13,6,False,13,False,1,0262_s3.png
+263,A realistic photo of a scene with fourteen benches.,0,bench,14,4,False,14,False,1,0263_s0.png
+263,A realistic photo of a scene with fourteen benches.,1,bench,14,7,False,14,False,1,0263_s1.png
+263,A realistic photo of a scene with fourteen benches.,2,bench,14,8,False,14,False,1,0263_s2.png
+263,A realistic photo of a scene with fourteen benches.,3,bench,14,8,False,14,False,1,0263_s3.png
+264,A realistic photo of a scene with fifteen benches.,0,bench,15,4,False,15,False,1,0264_s0.png
+264,A realistic photo of a scene with fifteen benches.,1,bench,15,14,False,15,False,1,0264_s1.png
+264,A realistic photo of a scene with fifteen benches.,2,bench,15,11,False,15,False,1,0264_s2.png
+264,A realistic photo of a scene with fifteen benches.,3,bench,15,6,False,15,False,1,0264_s3.png
+265,A realistic photo of a scene with sixteen benches.,0,bench,16,6,False,16,False,1,0265_s0.png
+265,A realistic photo of a scene with sixteen benches.,1,bench,16,9,False,16,False,1,0265_s1.png
+265,A realistic photo of a scene with sixteen benches.,2,bench,16,10,False,16,False,1,0265_s2.png
+265,A realistic photo of a scene with sixteen benches.,3,bench,16,7,False,16,False,1,0265_s3.png
+266,A realistic photo of a scene with seventeen benches.,0,bench,17,4,False,17,False,1,0266_s0.png
+266,A realistic photo of a scene with seventeen benches.,1,bench,17,7,False,17,False,1,0266_s1.png
+266,A realistic photo of a scene with seventeen benches.,2,bench,17,7,False,17,False,1,0266_s2.png
+266,A realistic photo of a scene with seventeen benches.,3,bench,17,4,False,17,False,1,0266_s3.png
+267,A realistic photo of a scene with eighteen benches.,0,bench,18,4,False,18,False,1,0267_s0.png
+267,A realistic photo of a scene with eighteen benches.,1,bench,18,9,False,18,False,1,0267_s1.png
+267,A realistic photo of a scene with eighteen benches.,2,bench,18,10,False,18,False,1,0267_s2.png
+267,A realistic photo of a scene with eighteen benches.,3,bench,18,7,False,18,False,1,0267_s3.png
+268,A realistic photo of a scene with nineteen benches.,0,bench,19,4,False,19,False,1,0268_s0.png
+268,A realistic photo of a scene with nineteen benches.,1,bench,19,10,False,19,False,1,0268_s1.png
+268,A realistic photo of a scene with nineteen benches.,2,bench,19,6,False,19,False,1,0268_s2.png
+268,A realistic photo of a scene with nineteen benches.,3,bench,19,5,False,19,False,1,0268_s3.png
+269,A realistic photo of a scene with twenty benches.,0,bench,20,5,False,20,False,1,0269_s0.png
+269,A realistic photo of a scene with twenty benches.,1,bench,20,10,False,20,False,1,0269_s1.png
+269,A realistic photo of a scene with twenty benches.,2,bench,20,8,False,20,False,1,0269_s2.png
+269,A realistic photo of a scene with twenty benches.,3,bench,20,9,False,20,False,1,0269_s3.png
+270,A realistic photo of a scene with eleven zebras.,0,zebra,11,22,False,11,False,1,0270_s0.png
+270,A realistic photo of a scene with eleven zebras.,1,zebra,11,12,False,11,False,1,0270_s1.png
+270,A realistic photo of a scene with eleven zebras.,2,zebra,11,18,False,11,False,1,0270_s2.png
+270,A realistic photo of a scene with eleven zebras.,3,zebra,11,7,False,11,False,1,0270_s3.png
+271,A realistic photo of a scene with twelve zebras.,0,zebra,12,24,False,12,False,1,0271_s0.png
+271,A realistic photo of a scene with twelve zebras.,1,zebra,12,11,False,12,False,1,0271_s1.png
+271,A realistic photo of a scene with twelve zebras.,2,zebra,12,26,False,12,False,1,0271_s2.png
+271,A realistic photo of a scene with twelve zebras.,3,zebra,12,4,False,12,False,1,0271_s3.png
+272,A realistic photo of a scene with thirteen zebras.,0,zebra,13,26,False,13,False,1,0272_s0.png
+272,A realistic photo of a scene with thirteen zebras.,1,zebra,13,11,False,13,False,1,0272_s1.png
+272,A realistic photo of a scene with thirteen zebras.,2,zebra,13,14,False,13,False,1,0272_s2.png
+272,A realistic photo of a scene with thirteen zebras.,3,zebra,13,3,False,13,False,1,0272_s3.png
+273,A realistic photo of a scene with fourteen zebras.,0,zebra,14,21,False,14,False,1,0273_s0.png
+273,A realistic photo of a scene with fourteen zebras.,1,zebra,14,27,False,14,False,1,0273_s1.png
+273,A realistic photo of a scene with fourteen zebras.,2,zebra,14,20,False,14,False,1,0273_s2.png
+273,A realistic photo of a scene with fourteen zebras.,3,zebra,14,7,False,14,False,1,0273_s3.png
+274,A realistic photo of a scene with fifteen zebras.,0,zebra,15,19,False,15,False,1,0274_s0.png
+274,A realistic photo of a scene with fifteen zebras.,1,zebra,15,37,False,15,False,1,0274_s1.png
+274,A realistic photo of a scene with fifteen zebras.,2,zebra,15,21,False,15,False,1,0274_s2.png
+274,A realistic photo of a scene with fifteen zebras.,3,zebra,15,25,False,15,False,1,0274_s3.png
+275,A realistic photo of a scene with sixteen zebras.,0,zebra,16,21,False,16,False,1,0275_s0.png
+275,A realistic photo of a scene with sixteen zebras.,1,zebra,16,33,False,16,False,1,0275_s1.png
+275,A realistic photo of a scene with sixteen zebras.,2,zebra,16,26,False,16,False,1,0275_s2.png
+275,A realistic photo of a scene with sixteen zebras.,3,zebra,16,19,False,16,False,1,0275_s3.png
+276,A realistic photo of a scene with seventeen zebras.,0,zebra,17,23,False,17,False,1,0276_s0.png
+276,A realistic photo of a scene with seventeen zebras.,1,zebra,17,29,False,17,False,1,0276_s1.png
+276,A realistic photo of a scene with seventeen zebras.,2,zebra,17,30,False,17,False,1,0276_s2.png
+276,A realistic photo of a scene with seventeen zebras.,3,zebra,17,19,False,17,False,1,0276_s3.png
+277,A realistic photo of a scene with eighteen zebras.,0,zebra,18,19,False,18,False,1,0277_s0.png
+277,A realistic photo of a scene with eighteen zebras.,1,zebra,18,34,False,18,False,1,0277_s1.png
+277,A realistic photo of a scene with eighteen zebras.,2,zebra,18,29,False,18,False,1,0277_s2.png
+277,A realistic photo of a scene with eighteen zebras.,3,zebra,18,25,False,18,False,1,0277_s3.png
+278,A realistic photo of a scene with nineteen zebras.,0,zebra,19,20,False,19,False,1,0278_s0.png
+278,A realistic photo of a scene with nineteen zebras.,1,zebra,19,34,False,19,False,1,0278_s1.png
+278,A realistic photo of a scene with nineteen zebras.,2,zebra,19,32,False,19,False,1,0278_s2.png
+278,A realistic photo of a scene with nineteen zebras.,3,zebra,19,11,False,19,False,1,0278_s3.png
+279,A realistic photo of a scene with twenty zebras.,0,zebra,20,19,False,20,False,1,0279_s0.png
+279,A realistic photo of a scene with twenty zebras.,1,zebra,20,36,False,20,False,1,0279_s1.png
+279,A realistic photo of a scene with twenty zebras.,2,zebra,20,30,False,20,False,1,0279_s2.png
+279,A realistic photo of a scene with twenty zebras.,3,zebra,20,18,False,20,False,1,0279_s3.png
+280,A realistic photo of a scene with eleven giraffes.,0,giraffe,11,5,False,11,False,1,0280_s0.png
+280,A realistic photo of a scene with eleven giraffes.,1,giraffe,11,5,False,11,False,1,0280_s1.png
+280,A realistic photo of a scene with eleven giraffes.,2,giraffe,11,7,False,11,False,1,0280_s2.png
+280,A realistic photo of a scene with eleven giraffes.,3,giraffe,11,5,False,11,False,1,0280_s3.png
+281,A realistic photo of a scene with twelve giraffes.,0,giraffe,12,6,False,12,False,1,0281_s0.png
+281,A realistic photo of a scene with twelve giraffes.,1,giraffe,12,5,False,12,False,1,0281_s1.png
+281,A realistic photo of a scene with twelve giraffes.,2,giraffe,12,8,False,12,False,1,0281_s2.png
+281,A realistic photo of a scene with twelve giraffes.,3,giraffe,12,5,False,12,False,1,0281_s3.png
+282,A realistic photo of a scene with thirteen giraffes.,0,giraffe,13,6,False,13,False,1,0282_s0.png
+282,A realistic photo of a scene with thirteen giraffes.,1,giraffe,13,5,False,13,False,1,0282_s1.png
+282,A realistic photo of a scene with thirteen giraffes.,2,giraffe,13,11,False,13,False,1,0282_s2.png
+282,A realistic photo of a scene with thirteen giraffes.,3,giraffe,13,6,False,13,False,1,0282_s3.png
+283,A realistic photo of a scene with fourteen giraffes.,0,giraffe,14,8,False,14,False,1,0283_s0.png
+283,A realistic photo of a scene with fourteen giraffes.,1,giraffe,14,5,False,14,False,1,0283_s1.png
+283,A realistic photo of a scene with fourteen giraffes.,2,giraffe,14,13,False,14,False,1,0283_s2.png
+283,A realistic photo of a scene with fourteen giraffes.,3,giraffe,14,6,False,14,False,1,0283_s3.png
+284,A realistic photo of a scene with fifteen giraffes.,0,giraffe,15,4,False,15,False,1,0284_s0.png
+284,A realistic photo of a scene with fifteen giraffes.,1,giraffe,15,6,False,15,False,1,0284_s1.png
+284,A realistic photo of a scene with fifteen giraffes.,2,giraffe,15,12,False,15,False,1,0284_s2.png
+284,A realistic photo of a scene with fifteen giraffes.,3,giraffe,15,6,False,15,False,1,0284_s3.png
+285,A realistic photo of a scene with sixteen giraffes.,0,giraffe,16,7,False,16,False,1,0285_s0.png
+285,A realistic photo of a scene with sixteen giraffes.,1,giraffe,16,6,False,16,False,1,0285_s1.png
+285,A realistic photo of a scene with sixteen giraffes.,2,giraffe,16,11,False,16,False,1,0285_s2.png
+285,A realistic photo of a scene with sixteen giraffes.,3,giraffe,16,7,False,16,False,1,0285_s3.png
+286,A realistic photo of a scene with seventeen giraffes.,0,giraffe,17,6,False,17,False,1,0286_s0.png
+286,A realistic photo of a scene with seventeen giraffes.,1,giraffe,17,5,False,17,False,1,0286_s1.png
+286,A realistic photo of a scene with seventeen giraffes.,2,giraffe,17,8,False,17,False,1,0286_s2.png
+286,A realistic photo of a scene with seventeen giraffes.,3,giraffe,17,7,False,17,False,1,0286_s3.png
+287,A realistic photo of a scene with eighteen giraffes.,0,giraffe,18,6,False,18,False,1,0287_s0.png
+287,A realistic photo of a scene with eighteen giraffes.,1,giraffe,18,6,False,18,False,1,0287_s1.png
+287,A realistic photo of a scene with eighteen giraffes.,2,giraffe,18,11,False,18,False,1,0287_s2.png
+287,A realistic photo of a scene with eighteen giraffes.,3,giraffe,18,7,False,18,False,1,0287_s3.png
+288,A realistic photo of a scene with nineteen giraffes.,0,giraffe,19,7,False,19,False,1,0288_s0.png
+288,A realistic photo of a scene with nineteen giraffes.,1,giraffe,19,3,False,19,False,1,0288_s1.png
+288,A realistic photo of a scene with nineteen giraffes.,2,giraffe,19,8,False,19,False,1,0288_s2.png
+288,A realistic photo of a scene with nineteen giraffes.,3,giraffe,19,5,False,19,False,1,0288_s3.png
+289,A realistic photo of a scene with twenty giraffes.,0,giraffe,20,5,False,20,False,1,0289_s0.png
+289,A realistic photo of a scene with twenty giraffes.,1,giraffe,20,4,False,20,False,1,0289_s1.png
+289,A realistic photo of a scene with twenty giraffes.,2,giraffe,20,6,False,20,False,1,0289_s2.png
+289,A realistic photo of a scene with twenty giraffes.,3,giraffe,20,5,False,20,False,1,0289_s3.png
+290,A realistic photo of a scene with eleven umbrellas.,0,umbrella,11,36,False,11,False,1,0290_s0.png
+290,A realistic photo of a scene with eleven umbrellas.,1,umbrella,11,28,False,11,False,1,0290_s1.png
+290,A realistic photo of a scene with eleven umbrellas.,2,umbrella,11,30,False,11,False,1,0290_s2.png
+290,A realistic photo of a scene with eleven umbrellas.,3,umbrella,11,31,False,11,False,1,0290_s3.png
+291,A realistic photo of a scene with twelve umbrellas.,0,umbrella,12,32,False,12,False,1,0291_s0.png
+291,A realistic photo of a scene with twelve umbrellas.,1,umbrella,12,28,False,12,False,1,0291_s1.png
+291,A realistic photo of a scene with twelve umbrellas.,2,umbrella,12,32,False,12,False,1,0291_s2.png
+291,A realistic photo of a scene with twelve umbrellas.,3,umbrella,12,28,False,12,False,1,0291_s3.png
+292,A realistic photo of a scene with thirteen umbrellas.,0,umbrella,13,35,False,13,False,1,0292_s0.png
+292,A realistic photo of a scene with thirteen umbrellas.,1,umbrella,13,31,False,13,False,1,0292_s1.png
+292,A realistic photo of a scene with thirteen umbrellas.,2,umbrella,13,27,False,13,False,1,0292_s2.png
+292,A realistic photo of a scene with thirteen umbrellas.,3,umbrella,13,30,False,13,False,1,0292_s3.png
+293,A realistic photo of a scene with fourteen umbrellas.,0,umbrella,14,32,False,14,False,1,0293_s0.png
+293,A realistic photo of a scene with fourteen umbrellas.,1,umbrella,14,24,False,14,False,1,0293_s1.png
+293,A realistic photo of a scene with fourteen umbrellas.,2,umbrella,14,41,False,14,False,1,0293_s2.png
+293,A realistic photo of a scene with fourteen umbrellas.,3,umbrella,14,24,False,14,False,1,0293_s3.png
+294,A realistic photo of a scene with fifteen umbrellas.,0,umbrella,15,34,False,15,False,1,0294_s0.png
+294,A realistic photo of a scene with fifteen umbrellas.,1,umbrella,15,28,False,15,False,1,0294_s1.png
+294,A realistic photo of a scene with fifteen umbrellas.,2,umbrella,15,41,False,15,False,1,0294_s2.png
+294,A realistic photo of a scene with fifteen umbrellas.,3,umbrella,15,24,False,15,False,1,0294_s3.png
+295,A realistic photo of a scene with sixteen umbrellas.,0,umbrella,16,38,False,16,False,1,0295_s0.png
+295,A realistic photo of a scene with sixteen umbrellas.,1,umbrella,16,31,False,16,False,1,0295_s1.png
+295,A realistic photo of a scene with sixteen umbrellas.,2,umbrella,16,28,False,16,False,1,0295_s2.png
+295,A realistic photo of a scene with sixteen umbrellas.,3,umbrella,16,33,False,16,False,1,0295_s3.png
+296,A realistic photo of a scene with seventeen umbrellas.,0,umbrella,17,34,False,17,False,1,0296_s0.png
+296,A realistic photo of a scene with seventeen umbrellas.,1,umbrella,17,33,False,17,False,1,0296_s1.png
+296,A realistic photo of a scene with seventeen umbrellas.,2,umbrella,17,30,False,17,False,1,0296_s2.png
+296,A realistic photo of a scene with seventeen umbrellas.,3,umbrella,17,33,False,17,False,1,0296_s3.png
+297,A realistic photo of a scene with eighteen umbrellas.,0,umbrella,18,33,False,18,False,1,0297_s0.png
+297,A realistic photo of a scene with eighteen umbrellas.,1,umbrella,18,34,False,18,False,1,0297_s1.png
+297,A realistic photo of a scene with eighteen umbrellas.,2,umbrella,18,37,False,18,False,1,0297_s2.png
+297,A realistic photo of a scene with eighteen umbrellas.,3,umbrella,18,32,False,18,False,1,0297_s3.png
+298,A realistic photo of a scene with nineteen umbrellas.,0,umbrella,19,43,False,19,False,1,0298_s0.png
+298,A realistic photo of a scene with nineteen umbrellas.,1,umbrella,19,37,False,19,False,1,0298_s1.png
+298,A realistic photo of a scene with nineteen umbrellas.,2,umbrella,19,44,False,19,False,1,0298_s2.png
+298,A realistic photo of a scene with nineteen umbrellas.,3,umbrella,19,32,False,19,False,1,0298_s3.png
+299,A realistic photo of a scene with twenty umbrellas.,0,umbrella,20,37,False,20,False,1,0299_s0.png
+299,A realistic photo of a scene with twenty umbrellas.,1,umbrella,20,37,False,20,False,1,0299_s1.png
+299,A realistic photo of a scene with twenty umbrellas.,2,umbrella,20,49,False,20,False,1,0299_s2.png
+299,A realistic photo of a scene with twenty umbrellas.,3,umbrella,20,36,False,20,False,1,0299_s3.png
+300,A realistic photo of a scene with eleven suitcases.,0,suitcase,11,21,False,11,False,1,0300_s0.png
+300,A realistic photo of a scene with eleven suitcases.,1,suitcase,11,28,False,11,False,1,0300_s1.png
+300,A realistic photo of a scene with eleven suitcases.,2,suitcase,11,19,False,11,False,1,0300_s2.png
+300,A realistic photo of a scene with eleven suitcases.,3,suitcase,11,17,False,11,False,1,0300_s3.png
+301,A realistic photo of a scene with twelve suitcases.,0,suitcase,12,25,False,12,False,1,0301_s0.png
+301,A realistic photo of a scene with twelve suitcases.,1,suitcase,12,29,False,12,False,1,0301_s1.png
+301,A realistic photo of a scene with twelve suitcases.,2,suitcase,12,19,False,12,False,1,0301_s2.png
+301,A realistic photo of a scene with twelve suitcases.,3,suitcase,12,21,False,12,False,1,0301_s3.png
+302,A realistic photo of a scene with thirteen suitcases.,0,suitcase,13,25,False,13,False,1,0302_s0.png
+302,A realistic photo of a scene with thirteen suitcases.,1,suitcase,13,27,False,13,False,1,0302_s1.png
+302,A realistic photo of a scene with thirteen suitcases.,2,suitcase,13,19,False,13,False,1,0302_s2.png
+302,A realistic photo of a scene with thirteen suitcases.,3,suitcase,13,21,False,13,False,1,0302_s3.png
+303,A realistic photo of a scene with fourteen suitcases.,0,suitcase,14,27,False,14,False,1,0303_s0.png
+303,A realistic photo of a scene with fourteen suitcases.,1,suitcase,14,31,False,14,False,1,0303_s1.png
+303,A realistic photo of a scene with fourteen suitcases.,2,suitcase,14,21,False,14,False,1,0303_s2.png
+303,A realistic photo of a scene with fourteen suitcases.,3,suitcase,14,29,False,14,False,1,0303_s3.png
+304,A realistic photo of a scene with fifteen suitcases.,0,suitcase,15,33,False,15,False,1,0304_s0.png
+304,A realistic photo of a scene with fifteen suitcases.,1,suitcase,15,35,False,15,False,1,0304_s1.png
+304,A realistic photo of a scene with fifteen suitcases.,2,suitcase,15,22,False,15,False,1,0304_s2.png
+304,A realistic photo of a scene with fifteen suitcases.,3,suitcase,15,32,False,15,False,1,0304_s3.png
+305,A realistic photo of a scene with sixteen suitcases.,0,suitcase,16,28,False,16,False,1,0305_s0.png
+305,A realistic photo of a scene with sixteen suitcases.,1,suitcase,16,35,False,16,False,1,0305_s1.png
+305,A realistic photo of a scene with sixteen suitcases.,2,suitcase,16,24,False,16,False,1,0305_s2.png
+305,A realistic photo of a scene with sixteen suitcases.,3,suitcase,16,31,False,16,False,1,0305_s3.png
+306,A realistic photo of a scene with seventeen suitcases.,0,suitcase,17,26,False,17,False,1,0306_s0.png
+306,A realistic photo of a scene with seventeen suitcases.,1,suitcase,17,30,False,17,False,1,0306_s1.png
+306,A realistic photo of a scene with seventeen suitcases.,2,suitcase,17,22,False,17,False,1,0306_s2.png
+306,A realistic photo of a scene with seventeen suitcases.,3,suitcase,17,23,False,17,False,1,0306_s3.png
+307,A realistic photo of a scene with eighteen suitcases.,0,suitcase,18,27,False,18,False,1,0307_s0.png
+307,A realistic photo of a scene with eighteen suitcases.,1,suitcase,18,38,False,18,False,1,0307_s1.png
+307,A realistic photo of a scene with eighteen suitcases.,2,suitcase,18,23,False,18,False,1,0307_s2.png
+307,A realistic photo of a scene with eighteen suitcases.,3,suitcase,18,38,False,18,False,1,0307_s3.png
+308,A realistic photo of a scene with nineteen suitcases.,0,suitcase,19,27,False,19,False,1,0308_s0.png
+308,A realistic photo of a scene with nineteen suitcases.,1,suitcase,19,36,False,19,False,1,0308_s1.png
+308,A realistic photo of a scene with nineteen suitcases.,2,suitcase,19,23,False,19,False,1,0308_s2.png
+308,A realistic photo of a scene with nineteen suitcases.,3,suitcase,19,29,False,19,False,1,0308_s3.png
+309,A realistic photo of a scene with twenty suitcases.,0,suitcase,20,31,False,20,False,1,0309_s0.png
+309,A realistic photo of a scene with twenty suitcases.,1,suitcase,20,36,False,20,False,1,0309_s1.png
+309,A realistic photo of a scene with twenty suitcases.,2,suitcase,20,24,False,20,False,1,0309_s2.png
+309,A realistic photo of a scene with twenty suitcases.,3,suitcase,20,33,False,20,False,1,0309_s3.png
+310,A realistic photo of a scene with eleven kites.,0,kite,11,54,False,11,False,1,0310_s0.png
+310,A realistic photo of a scene with eleven kites.,1,kite,11,59,False,11,False,1,0310_s1.png
+310,A realistic photo of a scene with eleven kites.,2,kite,11,61,False,11,False,1,0310_s2.png
+310,A realistic photo of a scene with eleven kites.,3,kite,11,72,False,11,False,1,0310_s3.png
+311,A realistic photo of a scene with twelve kites.,0,kite,12,62,False,12,False,1,0311_s0.png
+311,A realistic photo of a scene with twelve kites.,1,kite,12,65,False,12,False,1,0311_s1.png
+311,A realistic photo of a scene with twelve kites.,2,kite,12,64,False,12,False,1,0311_s2.png
+311,A realistic photo of a scene with twelve kites.,3,kite,12,64,False,12,False,1,0311_s3.png
+312,A realistic photo of a scene with thirteen kites.,0,kite,13,62,False,13,False,1,0312_s0.png
+312,A realistic photo of a scene with thirteen kites.,1,kite,13,65,False,13,False,1,0312_s1.png
+312,A realistic photo of a scene with thirteen kites.,2,kite,13,66,False,13,False,1,0312_s2.png
+312,A realistic photo of a scene with thirteen kites.,3,kite,13,69,False,13,False,1,0312_s3.png
+313,A realistic photo of a scene with fourteen kites.,0,kite,14,72,False,14,False,1,0313_s0.png
+313,A realistic photo of a scene with fourteen kites.,1,kite,14,53,False,14,False,1,0313_s1.png
+313,A realistic photo of a scene with fourteen kites.,2,kite,14,77,False,14,False,1,0313_s2.png
+313,A realistic photo of a scene with fourteen kites.,3,kite,14,62,False,14,False,1,0313_s3.png
+314,A realistic photo of a scene with fifteen kites.,0,kite,15,88,False,15,False,1,0314_s0.png
+314,A realistic photo of a scene with fifteen kites.,1,kite,15,69,False,15,False,1,0314_s1.png
+314,A realistic photo of a scene with fifteen kites.,2,kite,15,86,False,15,False,1,0314_s2.png
+314,A realistic photo of a scene with fifteen kites.,3,kite,15,65,False,15,False,1,0314_s3.png
+315,A realistic photo of a scene with sixteen kites.,0,kite,16,79,False,16,False,1,0315_s0.png
+315,A realistic photo of a scene with sixteen kites.,1,kite,16,46,False,16,False,1,0315_s1.png
+315,A realistic photo of a scene with sixteen kites.,2,kite,16,68,False,16,False,1,0315_s2.png
+315,A realistic photo of a scene with sixteen kites.,3,kite,16,64,False,16,False,1,0315_s3.png
+316,A realistic photo of a scene with seventeen kites.,0,kite,17,86,False,17,False,1,0316_s0.png
+316,A realistic photo of a scene with seventeen kites.,1,kite,17,35,False,17,False,1,0316_s1.png
+316,A realistic photo of a scene with seventeen kites.,2,kite,17,86,False,17,False,1,0316_s2.png
+316,A realistic photo of a scene with seventeen kites.,3,kite,17,55,False,17,False,1,0316_s3.png
+317,A realistic photo of a scene with eighteen kites.,0,kite,18,89,False,18,False,1,0317_s0.png
+317,A realistic photo of a scene with eighteen kites.,1,kite,18,59,False,18,False,1,0317_s1.png
+317,A realistic photo of a scene with eighteen kites.,2,kite,18,87,False,18,False,1,0317_s2.png
+317,A realistic photo of a scene with eighteen kites.,3,kite,18,69,False,18,False,1,0317_s3.png
+318,A realistic photo of a scene with nineteen kites.,0,kite,19,83,False,19,False,1,0318_s0.png
+318,A realistic photo of a scene with nineteen kites.,1,kite,19,29,False,19,False,1,0318_s1.png
+318,A realistic photo of a scene with nineteen kites.,2,kite,19,85,False,19,False,1,0318_s2.png
+318,A realistic photo of a scene with nineteen kites.,3,kite,19,61,False,19,False,1,0318_s3.png
+319,A realistic photo of a scene with twenty kites.,0,kite,20,78,False,20,False,1,0319_s0.png
+319,A realistic photo of a scene with twenty kites.,1,kite,20,54,False,20,False,1,0319_s1.png
+319,A realistic photo of a scene with twenty kites.,2,kite,20,80,False,20,False,1,0319_s2.png
+319,A realistic photo of a scene with twenty kites.,3,kite,20,62,False,20,False,1,0319_s3.png
+320,A realistic photo of a scene with eleven bottles.,0,bottle,11,10,False,11,False,1,0320_s0.png
+320,A realistic photo of a scene with eleven bottles.,1,bottle,11,8,False,11,False,1,0320_s1.png
+320,A realistic photo of a scene with eleven bottles.,2,bottle,11,13,False,11,False,1,0320_s2.png
+320,A realistic photo of a scene with eleven bottles.,3,bottle,11,9,False,11,False,1,0320_s3.png
+321,A realistic photo of a scene with twelve bottles.,0,bottle,12,12,True,12,False,1,0321_s0.png
+321,A realistic photo of a scene with twelve bottles.,1,bottle,12,9,False,12,False,1,0321_s1.png
+321,A realistic photo of a scene with twelve bottles.,2,bottle,12,12,True,12,False,1,0321_s2.png
+321,A realistic photo of a scene with twelve bottles.,3,bottle,12,11,False,12,False,1,0321_s3.png
+322,A realistic photo of a scene with thirteen bottles.,0,bottle,13,12,False,13,False,1,0322_s0.png
+322,A realistic photo of a scene with thirteen bottles.,1,bottle,13,10,False,13,False,1,0322_s1.png
+322,A realistic photo of a scene with thirteen bottles.,2,bottle,13,12,False,13,False,1,0322_s2.png
+322,A realistic photo of a scene with thirteen bottles.,3,bottle,13,12,False,13,False,1,0322_s3.png
+323,A realistic photo of a scene with fourteen bottles.,0,bottle,14,14,True,14,False,1,0323_s0.png
+323,A realistic photo of a scene with fourteen bottles.,1,bottle,14,15,False,14,False,1,0323_s1.png
+323,A realistic photo of a scene with fourteen bottles.,2,bottle,14,13,False,14,False,1,0323_s2.png
+323,A realistic photo of a scene with fourteen bottles.,3,bottle,14,13,False,14,False,1,0323_s3.png
+324,A realistic photo of a scene with fifteen bottles.,0,bottle,15,15,True,15,False,1,0324_s0.png
+324,A realistic photo of a scene with fifteen bottles.,1,bottle,15,16,False,15,False,1,0324_s1.png
+324,A realistic photo of a scene with fifteen bottles.,2,bottle,15,15,True,15,False,1,0324_s2.png
+324,A realistic photo of a scene with fifteen bottles.,3,bottle,15,17,False,15,False,1,0324_s3.png
+325,A realistic photo of a scene with sixteen bottles.,0,bottle,16,13,False,16,False,1,0325_s0.png
+325,A realistic photo of a scene with sixteen bottles.,1,bottle,16,14,False,16,False,1,0325_s1.png
+325,A realistic photo of a scene with sixteen bottles.,2,bottle,16,14,False,16,False,1,0325_s2.png
+325,A realistic photo of a scene with sixteen bottles.,3,bottle,16,14,False,16,False,1,0325_s3.png
+326,A realistic photo of a scene with seventeen bottles.,0,bottle,17,19,False,17,False,1,0326_s0.png
+326,A realistic photo of a scene with seventeen bottles.,1,bottle,17,26,False,17,False,1,0326_s1.png
+326,A realistic photo of a scene with seventeen bottles.,2,bottle,17,23,False,17,False,1,0326_s2.png
+326,A realistic photo of a scene with seventeen bottles.,3,bottle,17,23,False,17,False,1,0326_s3.png
+327,A realistic photo of a scene with eighteen bottles.,0,bottle,18,18,True,18,False,1,0327_s0.png
+327,A realistic photo of a scene with eighteen bottles.,1,bottle,18,16,False,18,False,1,0327_s1.png
+327,A realistic photo of a scene with eighteen bottles.,2,bottle,18,16,False,18,False,1,0327_s2.png
+327,A realistic photo of a scene with eighteen bottles.,3,bottle,18,10,False,18,False,1,0327_s3.png
+328,A realistic photo of a scene with nineteen bottles.,0,bottle,19,24,False,19,False,1,0328_s0.png
+328,A realistic photo of a scene with nineteen bottles.,1,bottle,19,26,False,19,False,1,0328_s1.png
+328,A realistic photo of a scene with nineteen bottles.,2,bottle,19,6,False,19,False,1,0328_s2.png
+328,A realistic photo of a scene with nineteen bottles.,3,bottle,19,17,False,19,False,1,0328_s3.png
+329,A realistic photo of a scene with twenty bottles.,0,bottle,20,10,False,20,False,1,0329_s0.png
+329,A realistic photo of a scene with twenty bottles.,1,bottle,20,7,False,20,False,1,0329_s1.png
+329,A realistic photo of a scene with twenty bottles.,2,bottle,20,8,False,20,False,1,0329_s2.png
+329,A realistic photo of a scene with twenty bottles.,3,bottle,20,10,False,20,False,1,0329_s3.png
+330,A realistic photo of a scene with eleven wine glasses.,0,wine glass,11,8,False,11,False,1,0330_s0.png
+330,A realistic photo of a scene with eleven wine glasses.,1,wine glass,11,7,False,11,False,1,0330_s1.png
+330,A realistic photo of a scene with eleven wine glasses.,2,wine glass,11,8,False,11,False,1,0330_s2.png
+330,A realistic photo of a scene with eleven wine glasses.,3,wine glass,11,8,False,11,False,1,0330_s3.png
+331,A realistic photo of a scene with twelve wine glasses.,0,wine glass,12,10,False,12,False,1,0331_s0.png
+331,A realistic photo of a scene with twelve wine glasses.,1,wine glass,12,8,False,12,False,1,0331_s1.png
+331,A realistic photo of a scene with twelve wine glasses.,2,wine glass,12,7,False,12,False,1,0331_s2.png
+331,A realistic photo of a scene with twelve wine glasses.,3,wine glass,12,9,False,12,False,1,0331_s3.png
+332,A realistic photo of a scene with thirteen wine glasses.,0,wine glass,13,8,False,13,False,1,0332_s0.png
+332,A realistic photo of a scene with thirteen wine glasses.,1,wine glass,13,7,False,13,False,1,0332_s1.png
+332,A realistic photo of a scene with thirteen wine glasses.,2,wine glass,13,9,False,13,False,1,0332_s2.png
+332,A realistic photo of a scene with thirteen wine glasses.,3,wine glass,13,9,False,13,False,1,0332_s3.png
+333,A realistic photo of a scene with fourteen wine glasses.,0,wine glass,14,9,False,14,False,1,0333_s0.png
+333,A realistic photo of a scene with fourteen wine glasses.,1,wine glass,14,7,False,14,False,1,0333_s1.png
+333,A realistic photo of a scene with fourteen wine glasses.,2,wine glass,14,9,False,14,False,1,0333_s2.png
+333,A realistic photo of a scene with fourteen wine glasses.,3,wine glass,14,8,False,14,False,1,0333_s3.png
+334,A realistic photo of a scene with fifteen wine glasses.,0,wine glass,15,9,False,15,False,1,0334_s0.png
+334,A realistic photo of a scene with fifteen wine glasses.,1,wine glass,15,8,False,15,False,1,0334_s1.png
+334,A realistic photo of a scene with fifteen wine glasses.,2,wine glass,15,10,False,15,False,1,0334_s2.png
+334,A realistic photo of a scene with fifteen wine glasses.,3,wine glass,15,10,False,15,False,1,0334_s3.png
+335,A realistic photo of a scene with sixteen wine glasses.,0,wine glass,16,9,False,16,False,1,0335_s0.png
+335,A realistic photo of a scene with sixteen wine glasses.,1,wine glass,16,13,False,16,False,1,0335_s1.png
+335,A realistic photo of a scene with sixteen wine glasses.,2,wine glass,16,11,False,16,False,1,0335_s2.png
+335,A realistic photo of a scene with sixteen wine glasses.,3,wine glass,16,11,False,16,False,1,0335_s3.png
+336,A realistic photo of a scene with seventeen wine glasses.,0,wine glass,17,10,False,17,False,1,0336_s0.png
+336,A realistic photo of a scene with seventeen wine glasses.,1,wine glass,17,10,False,17,False,1,0336_s1.png
+336,A realistic photo of a scene with seventeen wine glasses.,2,wine glass,17,10,False,17,False,1,0336_s2.png
+336,A realistic photo of a scene with seventeen wine glasses.,3,wine glass,17,10,False,17,False,1,0336_s3.png
+337,A realistic photo of a scene with eighteen wine glasses.,0,wine glass,18,9,False,18,False,1,0337_s0.png
+337,A realistic photo of a scene with eighteen wine glasses.,1,wine glass,18,6,False,18,False,1,0337_s1.png
+337,A realistic photo of a scene with eighteen wine glasses.,2,wine glass,18,11,False,18,False,1,0337_s2.png
+337,A realistic photo of a scene with eighteen wine glasses.,3,wine glass,18,10,False,18,False,1,0337_s3.png
+338,A realistic photo of a scene with nineteen wine glasses.,0,wine glass,19,10,False,19,False,1,0338_s0.png
+338,A realistic photo of a scene with nineteen wine glasses.,1,wine glass,19,7,False,19,False,1,0338_s1.png
+338,A realistic photo of a scene with nineteen wine glasses.,2,wine glass,19,7,False,19,False,1,0338_s2.png
+338,A realistic photo of a scene with nineteen wine glasses.,3,wine glass,19,10,False,19,False,1,0338_s3.png
+339,A realistic photo of a scene with twenty wine glasses.,0,wine glass,20,9,False,20,False,1,0339_s0.png
+339,A realistic photo of a scene with twenty wine glasses.,1,wine glass,20,7,False,20,False,1,0339_s1.png
+339,A realistic photo of a scene with twenty wine glasses.,2,wine glass,20,10,False,20,False,1,0339_s2.png
+339,A realistic photo of a scene with twenty wine glasses.,3,wine glass,20,10,False,20,False,1,0339_s3.png
+340,A realistic photo of a scene with eleven bananas.,0,banana,11,22,False,11,False,1,0340_s0.png
+340,A realistic photo of a scene with eleven bananas.,1,banana,11,18,False,11,False,1,0340_s1.png
+340,A realistic photo of a scene with eleven bananas.,2,banana,11,38,False,11,False,1,0340_s2.png
+340,A realistic photo of a scene with eleven bananas.,3,banana,11,18,False,11,False,1,0340_s3.png
+341,A realistic photo of a scene with twelve bananas.,0,banana,12,39,False,12,False,1,0341_s0.png
+341,A realistic photo of a scene with twelve bananas.,1,banana,12,17,False,12,False,1,0341_s1.png
+341,A realistic photo of a scene with twelve bananas.,2,banana,12,32,False,12,False,1,0341_s2.png
+341,A realistic photo of a scene with twelve bananas.,3,banana,12,22,False,12,False,1,0341_s3.png
+342,A realistic photo of a scene with thirteen bananas.,0,banana,13,32,False,13,False,1,0342_s0.png
+342,A realistic photo of a scene with thirteen bananas.,1,banana,13,21,False,13,False,1,0342_s1.png
+342,A realistic photo of a scene with thirteen bananas.,2,banana,13,26,False,13,False,1,0342_s2.png
+342,A realistic photo of a scene with thirteen bananas.,3,banana,13,19,False,13,False,1,0342_s3.png
+343,A realistic photo of a scene with fourteen bananas.,0,banana,14,37,False,14,False,1,0343_s0.png
+343,A realistic photo of a scene with fourteen bananas.,1,banana,14,35,False,14,False,1,0343_s1.png
+343,A realistic photo of a scene with fourteen bananas.,2,banana,14,40,False,14,False,1,0343_s2.png
+343,A realistic photo of a scene with fourteen bananas.,3,banana,14,30,False,14,False,1,0343_s3.png
+344,A realistic photo of a scene with fifteen bananas.,0,banana,15,40,False,15,False,1,0344_s0.png
+344,A realistic photo of a scene with fifteen bananas.,1,banana,15,44,False,15,False,1,0344_s1.png
+344,A realistic photo of a scene with fifteen bananas.,2,banana,15,36,False,15,False,1,0344_s2.png
+344,A realistic photo of a scene with fifteen bananas.,3,banana,15,25,False,15,False,1,0344_s3.png
+345,A realistic photo of a scene with sixteen bananas.,0,banana,16,40,False,16,False,1,0345_s0.png
+345,A realistic photo of a scene with sixteen bananas.,1,banana,16,47,False,16,False,1,0345_s1.png
+345,A realistic photo of a scene with sixteen bananas.,2,banana,16,31,False,16,False,1,0345_s2.png
+345,A realistic photo of a scene with sixteen bananas.,3,banana,16,34,False,16,False,1,0345_s3.png
+346,A realistic photo of a scene with seventeen bananas.,0,banana,17,46,False,17,False,1,0346_s0.png
+346,A realistic photo of a scene with seventeen bananas.,1,banana,17,39,False,17,False,1,0346_s1.png
+346,A realistic photo of a scene with seventeen bananas.,2,banana,17,35,False,17,False,1,0346_s2.png
+346,A realistic photo of a scene with seventeen bananas.,3,banana,17,30,False,17,False,1,0346_s3.png
+347,A realistic photo of a scene with eighteen bananas.,0,banana,18,46,False,18,False,1,0347_s0.png
+347,A realistic photo of a scene with eighteen bananas.,1,banana,18,33,False,18,False,1,0347_s1.png
+347,A realistic photo of a scene with eighteen bananas.,2,banana,18,35,False,18,False,1,0347_s2.png
+347,A realistic photo of a scene with eighteen bananas.,3,banana,18,29,False,18,False,1,0347_s3.png
+348,A realistic photo of a scene with nineteen bananas.,0,banana,19,52,False,19,False,1,0348_s0.png
+348,A realistic photo of a scene with nineteen bananas.,1,banana,19,46,False,19,False,1,0348_s1.png
+348,A realistic photo of a scene with nineteen bananas.,2,banana,19,26,False,19,False,1,0348_s2.png
+348,A realistic photo of a scene with nineteen bananas.,3,banana,19,29,False,19,False,1,0348_s3.png
+349,A realistic photo of a scene with twenty bananas.,0,banana,20,46,False,20,False,1,0349_s0.png
+349,A realistic photo of a scene with twenty bananas.,1,banana,20,50,False,20,False,1,0349_s1.png
+349,A realistic photo of a scene with twenty bananas.,2,banana,20,32,False,20,False,1,0349_s2.png
+349,A realistic photo of a scene with twenty bananas.,3,banana,20,33,False,20,False,1,0349_s3.png
+350,A realistic photo of a scene with eleven oranges.,0,orange,11,52,False,11,False,1,0350_s0.png
+350,A realistic photo of a scene with eleven oranges.,1,orange,11,34,False,11,False,1,0350_s1.png
+350,A realistic photo of a scene with eleven oranges.,2,orange,11,31,False,11,False,1,0350_s2.png
+350,A realistic photo of a scene with eleven oranges.,3,orange,11,35,False,11,False,1,0350_s3.png
+351,A realistic photo of a scene with twelve oranges.,0,orange,12,55,False,12,False,1,0351_s0.png
+351,A realistic photo of a scene with twelve oranges.,1,orange,12,43,False,12,False,1,0351_s1.png
+351,A realistic photo of a scene with twelve oranges.,2,orange,12,27,False,12,False,1,0351_s2.png
+351,A realistic photo of a scene with twelve oranges.,3,orange,12,58,False,12,False,1,0351_s3.png
+352,A realistic photo of a scene with thirteen oranges.,0,orange,13,56,False,13,False,1,0352_s0.png
+352,A realistic photo of a scene with thirteen oranges.,1,orange,13,21,False,13,False,1,0352_s1.png
+352,A realistic photo of a scene with thirteen oranges.,2,orange,13,20,False,13,False,1,0352_s2.png
+352,A realistic photo of a scene with thirteen oranges.,3,orange,13,29,False,13,False,1,0352_s3.png
+353,A realistic photo of a scene with fourteen oranges.,0,orange,14,55,False,14,False,1,0353_s0.png
+353,A realistic photo of a scene with fourteen oranges.,1,orange,14,45,False,14,False,1,0353_s1.png
+353,A realistic photo of a scene with fourteen oranges.,2,orange,14,31,False,14,False,1,0353_s2.png
+353,A realistic photo of a scene with fourteen oranges.,3,orange,14,39,False,14,False,1,0353_s3.png
+354,A realistic photo of a scene with fifteen oranges.,0,orange,15,78,False,15,False,1,0354_s0.png
+354,A realistic photo of a scene with fifteen oranges.,1,orange,15,77,False,15,False,1,0354_s1.png
+354,A realistic photo of a scene with fifteen oranges.,2,orange,15,50,False,15,False,1,0354_s2.png
+354,A realistic photo of a scene with fifteen oranges.,3,orange,15,83,False,15,False,1,0354_s3.png
+355,A realistic photo of a scene with sixteen oranges.,0,orange,16,59,False,16,False,1,0355_s0.png
+355,A realistic photo of a scene with sixteen oranges.,1,orange,16,76,False,16,False,1,0355_s1.png
+355,A realistic photo of a scene with sixteen oranges.,2,orange,16,44,False,16,False,1,0355_s2.png
+355,A realistic photo of a scene with sixteen oranges.,3,orange,16,60,False,16,False,1,0355_s3.png
+356,A realistic photo of a scene with seventeen oranges.,0,orange,17,72,False,17,False,1,0356_s0.png
+356,A realistic photo of a scene with seventeen oranges.,1,orange,17,120,False,17,False,1,0356_s1.png
+356,A realistic photo of a scene with seventeen oranges.,2,orange,17,41,False,17,False,1,0356_s2.png
+356,A realistic photo of a scene with seventeen oranges.,3,orange,17,88,False,17,False,1,0356_s3.png
+357,A realistic photo of a scene with eighteen oranges.,0,orange,18,80,False,18,False,1,0357_s0.png
+357,A realistic photo of a scene with eighteen oranges.,1,orange,18,78,False,18,False,1,0357_s1.png
+357,A realistic photo of a scene with eighteen oranges.,2,orange,18,49,False,18,False,1,0357_s2.png
+357,A realistic photo of a scene with eighteen oranges.,3,orange,18,72,False,18,False,1,0357_s3.png
+358,A realistic photo of a scene with nineteen oranges.,0,orange,19,108,False,19,False,1,0358_s0.png
+358,A realistic photo of a scene with nineteen oranges.,1,orange,19,136,False,19,False,1,0358_s1.png
+358,A realistic photo of a scene with nineteen oranges.,2,orange,19,64,False,19,False,1,0358_s2.png
+358,A realistic photo of a scene with nineteen oranges.,3,orange,19,104,False,19,False,1,0358_s3.png
+359,A realistic photo of a scene with twenty oranges.,0,orange,20,58,False,20,False,1,0359_s0.png
+359,A realistic photo of a scene with twenty oranges.,1,orange,20,96,False,20,False,1,0359_s1.png
+359,A realistic photo of a scene with twenty oranges.,2,orange,20,42,False,20,False,1,0359_s2.png
+359,A realistic photo of a scene with twenty oranges.,3,orange,20,55,False,20,False,1,0359_s3.png
+360,A realistic photo of a scene with eleven chairs.,0,chair,11,6,False,11,False,1,0360_s0.png
+360,A realistic photo of a scene with eleven chairs.,1,chair,11,4,False,11,False,1,0360_s1.png
+360,A realistic photo of a scene with eleven chairs.,2,chair,11,4,False,11,False,1,0360_s2.png
+360,A realistic photo of a scene with eleven chairs.,3,chair,11,4,False,11,False,1,0360_s3.png
+361,A realistic photo of a scene with twelve chairs.,0,chair,12,5,False,12,False,1,0361_s0.png
+361,A realistic photo of a scene with twelve chairs.,1,chair,12,3,False,12,False,1,0361_s1.png
+361,A realistic photo of a scene with twelve chairs.,2,chair,12,1,False,12,False,1,0361_s2.png
+361,A realistic photo of a scene with twelve chairs.,3,chair,12,6,False,12,False,1,0361_s3.png
+362,A realistic photo of a scene with thirteen chairs.,0,chair,13,5,False,13,False,1,0362_s0.png
+362,A realistic photo of a scene with thirteen chairs.,1,chair,13,3,False,13,False,1,0362_s1.png
+362,A realistic photo of a scene with thirteen chairs.,2,chair,13,5,False,13,False,1,0362_s2.png
+362,A realistic photo of a scene with thirteen chairs.,3,chair,13,8,False,13,False,1,0362_s3.png
+363,A realistic photo of a scene with fourteen chairs.,0,chair,14,8,False,14,False,1,0363_s0.png
+363,A realistic photo of a scene with fourteen chairs.,1,chair,14,5,False,14,False,1,0363_s1.png
+363,A realistic photo of a scene with fourteen chairs.,2,chair,14,7,False,14,False,1,0363_s2.png
+363,A realistic photo of a scene with fourteen chairs.,3,chair,14,4,False,14,False,1,0363_s3.png
+364,A realistic photo of a scene with fifteen chairs.,0,chair,15,8,False,15,False,1,0364_s0.png
+364,A realistic photo of a scene with fifteen chairs.,1,chair,15,7,False,15,False,1,0364_s1.png
+364,A realistic photo of a scene with fifteen chairs.,2,chair,15,7,False,15,False,1,0364_s2.png
+364,A realistic photo of a scene with fifteen chairs.,3,chair,15,8,False,15,False,1,0364_s3.png
+365,A realistic photo of a scene with sixteen chairs.,0,chair,16,7,False,16,False,1,0365_s0.png
+365,A realistic photo of a scene with sixteen chairs.,1,chair,16,3,False,16,False,1,0365_s1.png
+365,A realistic photo of a scene with sixteen chairs.,2,chair,16,6,False,16,False,1,0365_s2.png
+365,A realistic photo of a scene with sixteen chairs.,3,chair,16,11,False,16,False,1,0365_s3.png
+366,A realistic photo of a scene with seventeen chairs.,0,chair,17,8,False,17,False,1,0366_s0.png
+366,A realistic photo of a scene with seventeen chairs.,1,chair,17,5,False,17,False,1,0366_s1.png
+366,A realistic photo of a scene with seventeen chairs.,2,chair,17,9,False,17,False,1,0366_s2.png
+366,A realistic photo of a scene with seventeen chairs.,3,chair,17,8,False,17,False,1,0366_s3.png
+367,A realistic photo of a scene with eighteen chairs.,0,chair,18,10,False,18,False,1,0367_s0.png
+367,A realistic photo of a scene with eighteen chairs.,1,chair,18,4,False,18,False,1,0367_s1.png
+367,A realistic photo of a scene with eighteen chairs.,2,chair,18,10,False,18,False,1,0367_s2.png
+367,A realistic photo of a scene with eighteen chairs.,3,chair,18,5,False,18,False,1,0367_s3.png
+368,A realistic photo of a scene with nineteen chairs.,0,chair,19,6,False,19,False,1,0368_s0.png
+368,A realistic photo of a scene with nineteen chairs.,1,chair,19,7,False,19,False,1,0368_s1.png
+368,A realistic photo of a scene with nineteen chairs.,2,chair,19,7,False,19,False,1,0368_s2.png
+368,A realistic photo of a scene with nineteen chairs.,3,chair,19,5,False,19,False,1,0368_s3.png
+369,A realistic photo of a scene with twenty chairs.,0,chair,20,9,False,20,False,1,0369_s0.png
+369,A realistic photo of a scene with twenty chairs.,1,chair,20,5,False,20,False,1,0369_s1.png
+369,A realistic photo of a scene with twenty chairs.,2,chair,20,6,False,20,False,1,0369_s2.png
+369,A realistic photo of a scene with twenty chairs.,3,chair,20,4,False,20,False,1,0369_s3.png
+370,A realistic photo of a scene with eleven laptops.,0,laptop,11,12,False,11,False,1,0370_s0.png
+370,A realistic photo of a scene with eleven laptops.,1,laptop,11,19,False,11,False,1,0370_s1.png
+370,A realistic photo of a scene with eleven laptops.,2,laptop,11,19,False,11,False,1,0370_s2.png
+370,A realistic photo of a scene with eleven laptops.,3,laptop,11,15,False,11,False,1,0370_s3.png
+371,A realistic photo of a scene with twelve laptops.,0,laptop,12,18,False,12,False,1,0371_s0.png
+371,A realistic photo of a scene with twelve laptops.,1,laptop,12,23,False,12,False,1,0371_s1.png
+371,A realistic photo of a scene with twelve laptops.,2,laptop,12,17,False,12,False,1,0371_s2.png
+371,A realistic photo of a scene with twelve laptops.,3,laptop,12,16,False,12,False,1,0371_s3.png
+372,A realistic photo of a scene with thirteen laptops.,0,laptop,13,20,False,13,False,1,0372_s0.png
+372,A realistic photo of a scene with thirteen laptops.,1,laptop,13,23,False,13,False,1,0372_s1.png
+372,A realistic photo of a scene with thirteen laptops.,2,laptop,13,13,True,13,False,1,0372_s2.png
+372,A realistic photo of a scene with thirteen laptops.,3,laptop,13,18,False,13,False,1,0372_s3.png
+373,A realistic photo of a scene with fourteen laptops.,0,laptop,14,17,False,14,False,1,0373_s0.png
+373,A realistic photo of a scene with fourteen laptops.,1,laptop,14,22,False,14,False,1,0373_s1.png
+373,A realistic photo of a scene with fourteen laptops.,2,laptop,14,18,False,14,False,1,0373_s2.png
+373,A realistic photo of a scene with fourteen laptops.,3,laptop,14,15,False,14,False,1,0373_s3.png
+374,A realistic photo of a scene with fifteen laptops.,0,laptop,15,16,False,15,False,1,0374_s0.png
+374,A realistic photo of a scene with fifteen laptops.,1,laptop,15,24,False,15,False,1,0374_s1.png
+374,A realistic photo of a scene with fifteen laptops.,2,laptop,15,21,False,15,False,1,0374_s2.png
+374,A realistic photo of a scene with fifteen laptops.,3,laptop,15,17,False,15,False,1,0374_s3.png
+375,A realistic photo of a scene with sixteen laptops.,0,laptop,16,12,False,16,False,1,0375_s0.png
+375,A realistic photo of a scene with sixteen laptops.,1,laptop,16,23,False,16,False,1,0375_s1.png
+375,A realistic photo of a scene with sixteen laptops.,2,laptop,16,18,False,16,False,1,0375_s2.png
+375,A realistic photo of a scene with sixteen laptops.,3,laptop,16,14,False,16,False,1,0375_s3.png
+376,A realistic photo of a scene with seventeen laptops.,0,laptop,17,22,False,17,False,1,0376_s0.png
+376,A realistic photo of a scene with seventeen laptops.,1,laptop,17,18,False,17,False,1,0376_s1.png
+376,A realistic photo of a scene with seventeen laptops.,2,laptop,17,23,False,17,False,1,0376_s2.png
+376,A realistic photo of a scene with seventeen laptops.,3,laptop,17,18,False,17,False,1,0376_s3.png
+377,A realistic photo of a scene with eighteen laptops.,0,laptop,18,9,False,18,False,1,0377_s0.png
+377,A realistic photo of a scene with eighteen laptops.,1,laptop,18,17,False,18,False,1,0377_s1.png
+377,A realistic photo of a scene with eighteen laptops.,2,laptop,18,10,False,18,False,1,0377_s2.png
+377,A realistic photo of a scene with eighteen laptops.,3,laptop,18,2,False,18,False,1,0377_s3.png
+378,A realistic photo of a scene with nineteen laptops.,0,laptop,19,14,False,19,False,1,0378_s0.png
+378,A realistic photo of a scene with nineteen laptops.,1,laptop,19,18,False,19,False,1,0378_s1.png
+378,A realistic photo of a scene with nineteen laptops.,2,laptop,19,23,False,19,False,1,0378_s2.png
+378,A realistic photo of a scene with nineteen laptops.,3,laptop,19,28,False,19,False,1,0378_s3.png
+379,A realistic photo of a scene with twenty laptops.,0,laptop,20,13,False,20,False,1,0379_s0.png
+379,A realistic photo of a scene with twenty laptops.,1,laptop,20,20,True,20,False,1,0379_s1.png
+379,A realistic photo of a scene with twenty laptops.,2,laptop,20,21,False,20,False,1,0379_s2.png
+379,A realistic photo of a scene with twenty laptops.,3,laptop,20,7,False,20,False,1,0379_s3.png
+380,A realistic photo of a scene with eleven books.,0,book,11,31,False,11,False,1,0380_s0.png
+380,A realistic photo of a scene with eleven books.,1,book,11,17,False,11,False,1,0380_s1.png
+380,A realistic photo of a scene with eleven books.,2,book,11,43,False,11,False,1,0380_s2.png
+380,A realistic photo of a scene with eleven books.,3,book,11,13,False,11,False,1,0380_s3.png
+381,A realistic photo of a scene with twelve books.,0,book,12,38,False,12,False,1,0381_s0.png
+381,A realistic photo of a scene with twelve books.,1,book,12,32,False,12,False,1,0381_s1.png
+381,A realistic photo of a scene with twelve books.,2,book,12,30,False,12,False,1,0381_s2.png
+381,A realistic photo of a scene with twelve books.,3,book,12,23,False,12,False,1,0381_s3.png
+382,A realistic photo of a scene with thirteen books.,0,book,13,32,False,13,False,1,0382_s0.png
+382,A realistic photo of a scene with thirteen books.,1,book,13,25,False,13,False,1,0382_s1.png
+382,A realistic photo of a scene with thirteen books.,2,book,13,30,False,13,False,1,0382_s2.png
+382,A realistic photo of a scene with thirteen books.,3,book,13,22,False,13,False,1,0382_s3.png
+383,A realistic photo of a scene with fourteen books.,0,book,14,21,False,14,False,1,0383_s0.png
+383,A realistic photo of a scene with fourteen books.,1,book,14,22,False,14,False,1,0383_s1.png
+383,A realistic photo of a scene with fourteen books.,2,book,14,32,False,14,False,1,0383_s2.png
+383,A realistic photo of a scene with fourteen books.,3,book,14,23,False,14,False,1,0383_s3.png
+384,A realistic photo of a scene with fifteen books.,0,book,15,11,False,15,False,1,0384_s0.png
+384,A realistic photo of a scene with fifteen books.,1,book,15,11,False,15,False,1,0384_s1.png
+384,A realistic photo of a scene with fifteen books.,2,book,15,18,False,15,False,1,0384_s2.png
+384,A realistic photo of a scene with fifteen books.,3,book,15,12,False,15,False,1,0384_s3.png
+385,A realistic photo of a scene with sixteen books.,0,book,16,9,False,16,False,1,0385_s0.png
+385,A realistic photo of a scene with sixteen books.,1,book,16,1,False,16,False,1,0385_s1.png
+385,A realistic photo of a scene with sixteen books.,2,book,16,8,False,16,False,1,0385_s2.png
+385,A realistic photo of a scene with sixteen books.,3,book,16,10,False,16,False,1,0385_s3.png
+386,A realistic photo of a scene with seventeen books.,0,book,17,4,False,17,False,1,0386_s0.png
+386,A realistic photo of a scene with seventeen books.,1,book,17,14,False,17,False,1,0386_s1.png
+386,A realistic photo of a scene with seventeen books.,2,book,17,5,False,17,False,1,0386_s2.png
+386,A realistic photo of a scene with seventeen books.,3,book,17,10,False,17,False,1,0386_s3.png
+387,A realistic photo of a scene with eighteen books.,0,book,18,0,False,18,False,1,0387_s0.png
+387,A realistic photo of a scene with eighteen books.,1,book,18,3,False,18,False,1,0387_s1.png
+387,A realistic photo of a scene with eighteen books.,2,book,18,7,False,18,False,1,0387_s2.png
+387,A realistic photo of a scene with eighteen books.,3,book,18,16,False,18,False,1,0387_s3.png
+388,A realistic photo of a scene with nineteen books.,0,book,19,4,False,19,False,1,0388_s0.png
+388,A realistic photo of a scene with nineteen books.,1,book,19,4,False,19,False,1,0388_s1.png
+388,A realistic photo of a scene with nineteen books.,2,book,19,9,False,19,False,1,0388_s2.png
+388,A realistic photo of a scene with nineteen books.,3,book,19,19,True,19,False,1,0388_s3.png
+389,A realistic photo of a scene with twenty books.,0,book,20,2,False,20,False,1,0389_s0.png
+389,A realistic photo of a scene with twenty books.,1,book,20,0,False,20,False,1,0389_s1.png
+389,A realistic photo of a scene with twenty books.,2,book,20,8,False,20,False,1,0389_s2.png
+389,A realistic photo of a scene with twenty books.,3,book,20,16,False,20,False,1,0389_s3.png
+390,A realistic photo of a scene with eleven teddy bears.,0,teddy bear,11,6,False,11,False,1,0390_s0.png
+390,A realistic photo of a scene with eleven teddy bears.,1,teddy bear,11,7,False,11,False,1,0390_s1.png
+390,A realistic photo of a scene with eleven teddy bears.,2,teddy bear,11,9,False,11,False,1,0390_s2.png
+390,A realistic photo of a scene with eleven teddy bears.,3,teddy bear,11,4,False,11,False,1,0390_s3.png
+391,A realistic photo of a scene with twelve teddy bears.,0,teddy bear,12,6,False,12,False,1,0391_s0.png
+391,A realistic photo of a scene with twelve teddy bears.,1,teddy bear,12,6,False,12,False,1,0391_s1.png
+391,A realistic photo of a scene with twelve teddy bears.,2,teddy bear,12,8,False,12,False,1,0391_s2.png
+391,A realistic photo of a scene with twelve teddy bears.,3,teddy bear,12,6,False,12,False,1,0391_s3.png
+392,A realistic photo of a scene with thirteen teddy bears.,0,teddy bear,13,6,False,13,False,1,0392_s0.png
+392,A realistic photo of a scene with thirteen teddy bears.,1,teddy bear,13,5,False,13,False,1,0392_s1.png
+392,A realistic photo of a scene with thirteen teddy bears.,2,teddy bear,13,9,False,13,False,1,0392_s2.png
+392,A realistic photo of a scene with thirteen teddy bears.,3,teddy bear,13,4,False,13,False,1,0392_s3.png
+393,A realistic photo of a scene with fourteen teddy bears.,0,teddy bear,14,6,False,14,False,1,0393_s0.png
+393,A realistic photo of a scene with fourteen teddy bears.,1,teddy bear,14,6,False,14,False,1,0393_s1.png
+393,A realistic photo of a scene with fourteen teddy bears.,2,teddy bear,14,8,False,14,False,1,0393_s2.png
+393,A realistic photo of a scene with fourteen teddy bears.,3,teddy bear,14,11,False,14,False,1,0393_s3.png
+394,A realistic photo of a scene with fifteen teddy bears.,0,teddy bear,15,9,False,15,False,1,0394_s0.png
+394,A realistic photo of a scene with fifteen teddy bears.,1,teddy bear,15,9,False,15,False,1,0394_s1.png
+394,A realistic photo of a scene with fifteen teddy bears.,2,teddy bear,15,9,False,15,False,1,0394_s2.png
+394,A realistic photo of a scene with fifteen teddy bears.,3,teddy bear,15,12,False,15,False,1,0394_s3.png
+395,A realistic photo of a scene with sixteen teddy bears.,0,teddy bear,16,9,False,16,False,1,0395_s0.png
+395,A realistic photo of a scene with sixteen teddy bears.,1,teddy bear,16,8,False,16,False,1,0395_s1.png
+395,A realistic photo of a scene with sixteen teddy bears.,2,teddy bear,16,11,False,16,False,1,0395_s2.png
+395,A realistic photo of a scene with sixteen teddy bears.,3,teddy bear,16,13,False,16,False,1,0395_s3.png
+396,A realistic photo of a scene with seventeen teddy bears.,0,teddy bear,17,8,False,17,False,1,0396_s0.png
+396,A realistic photo of a scene with seventeen teddy bears.,1,teddy bear,17,12,False,17,False,1,0396_s1.png
+396,A realistic photo of a scene with seventeen teddy bears.,2,teddy bear,17,9,False,17,False,1,0396_s2.png
+396,A realistic photo of a scene with seventeen teddy bears.,3,teddy bear,17,11,False,17,False,1,0396_s3.png
+397,A realistic photo of a scene with eighteen teddy bears.,0,teddy bear,18,10,False,18,False,1,0397_s0.png
+397,A realistic photo of a scene with eighteen teddy bears.,1,teddy bear,18,10,False,18,False,1,0397_s1.png
+397,A realistic photo of a scene with eighteen teddy bears.,2,teddy bear,18,9,False,18,False,1,0397_s2.png
+397,A realistic photo of a scene with eighteen teddy bears.,3,teddy bear,18,12,False,18,False,1,0397_s3.png
+398,A realistic photo of a scene with nineteen teddy bears.,0,teddy bear,19,10,False,19,False,1,0398_s0.png
+398,A realistic photo of a scene with nineteen teddy bears.,1,teddy bear,19,16,False,19,False,1,0398_s1.png
+398,A realistic photo of a scene with nineteen teddy bears.,2,teddy bear,19,10,False,19,False,1,0398_s2.png
+398,A realistic photo of a scene with nineteen teddy bears.,3,teddy bear,19,13,False,19,False,1,0398_s3.png
+399,A realistic photo of a scene with twenty teddy bears.,0,teddy bear,20,15,False,20,False,1,0399_s0.png
+399,A realistic photo of a scene with twenty teddy bears.,1,teddy bear,20,19,False,20,False,1,0399_s1.png
+399,A realistic photo of a scene with twenty teddy bears.,2,teddy bear,20,13,False,20,False,1,0399_s2.png
+399,A realistic photo of a scene with twenty teddy bears.,3,teddy bear,20,17,False,20,False,1,0399_s3.png

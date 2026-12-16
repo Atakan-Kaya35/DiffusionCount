@@ -1,0 +1,43 @@
+{
+  "benchmark": "d2d_large",
+  "num_prompts": 400,
+  "seeds": 4,
+  "multi_object_count": "sum",
+  "image_exact_acc": 0.040625,
+  "num_images": 1600,
+  "image_exact_acc_per_seed": {
+    "0": 0.05,
+    "1": 0.0375,
+    "2": 0.03,
+    "3": 0.045
+  },
+  "image_exact_acc_mean_over_seeds": 0.040624999999999994,
+  "image_exact_acc_std_over_seeds": 0.007577722283113839,
+  "object": {
+    "n": 1600,
+    "exact_acc": 0.040625,
+    "within1_acc": 0.110625,
+    "mae": 6.82,
+    "rel_err": 0.4445743056742234,
+    "exact_acc@11": 0.0375,
+    "exact_acc@12": 0.05,
+    "exact_acc@13": 0.08125,
+    "exact_acc@14": 0.0375,
+    "exact_acc@15": 0.0375,
+    "exact_acc@16": 0.04375,
+    "exact_acc@17": 0.025,
+    "exact_acc@18": 0.05,
+    "exact_acc@19": 0.025,
+    "exact_acc@20": 0.01875
+  },
+  "in_train_range": {
+    "image_exact_acc": NaN,
+    "num_images": 0
+  },
+  "out_of_train_range": {
+    "image_exact_acc": 0.040625,
+    "num_images": 1600
+  },
+  "latency_ms_per_image": 195.75416187505652,
+  "clip_score": 32.280819380283354
+}

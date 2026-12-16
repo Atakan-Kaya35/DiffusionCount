@@ -1,0 +1,1601 @@
+item,prompt,seed,object,target,counted,image_correct,n_cond,in_train_range,num_objects,image_file
+0,A realistic photo of a scene with one car.,0,car,1,1,True,1,True,1,0000_s0.png
+0,A realistic photo of a scene with one car.,1,car,1,2,False,1,True,1,0000_s1.png
+0,A realistic photo of a scene with one car.,2,car,1,1,True,1,True,1,0000_s2.png
+0,A realistic photo of a scene with one car.,3,car,1,2,False,1,True,1,0000_s3.png
+1,A realistic photo of a scene with two cars.,0,car,2,2,True,2,True,1,0001_s0.png
+1,A realistic photo of a scene with two cars.,1,car,2,2,True,2,True,1,0001_s1.png
+1,A realistic photo of a scene with two cars.,2,car,2,2,True,2,True,1,0001_s2.png
+1,A realistic photo of a scene with two cars.,3,car,2,3,False,2,True,1,0001_s3.png
+2,A realistic photo of a scene with three cars.,0,car,3,11,False,3,True,1,0002_s0.png
+2,A realistic photo of a scene with three cars.,1,car,3,6,False,3,True,1,0002_s1.png
+2,A realistic photo of a scene with three cars.,2,car,3,8,False,3,True,1,0002_s2.png
+2,A realistic photo of a scene with three cars.,3,car,3,4,False,3,True,1,0002_s3.png
+3,A realistic photo of a scene with four cars.,0,car,4,9,False,4,True,1,0003_s0.png
+3,A realistic photo of a scene with four cars.,1,car,4,8,False,4,True,1,0003_s1.png
+3,A realistic photo of a scene with four cars.,2,car,4,9,False,4,True,1,0003_s2.png
+3,A realistic photo of a scene with four cars.,3,car,4,9,False,4,True,1,0003_s3.png
+4,A realistic photo of a scene with five cars.,0,car,5,10,False,5,True,1,0004_s0.png
+4,A realistic photo of a scene with five cars.,1,car,5,5,True,5,True,1,0004_s1.png
+4,A realistic photo of a scene with five cars.,2,car,5,8,False,5,True,1,0004_s2.png
+4,A realistic photo of a scene with five cars.,3,car,5,8,False,5,True,1,0004_s3.png
+5,A realistic photo of a scene with six cars.,0,car,6,10,False,6,True,1,0005_s0.png
+5,A realistic photo of a scene with six cars.,1,car,6,8,False,6,True,1,0005_s1.png
+5,A realistic photo of a scene with six cars.,2,car,6,8,False,6,True,1,0005_s2.png
+5,A realistic photo of a scene with six cars.,3,car,6,8,False,6,True,1,0005_s3.png
+6,A realistic photo of a scene with seven cars.,0,car,7,9,False,7,True,1,0006_s0.png
+6,A realistic photo of a scene with seven cars.,1,car,7,9,False,7,True,1,0006_s1.png
+6,A realistic photo of a scene with seven cars.,2,car,7,10,False,7,True,1,0006_s2.png
+6,A realistic photo of a scene with seven cars.,3,car,7,6,False,7,True,1,0006_s3.png
+7,A realistic photo of a scene with eight cars.,0,car,8,11,False,8,True,1,0007_s0.png
+7,A realistic photo of a scene with eight cars.,1,car,8,9,False,8,True,1,0007_s1.png
+7,A realistic photo of a scene with eight cars.,2,car,8,11,False,8,True,1,0007_s2.png
+7,A realistic photo of a scene with eight cars.,3,car,8,7,False,8,True,1,0007_s3.png
+8,A realistic photo of a scene with nine cars.,0,car,9,13,False,9,True,1,0008_s0.png
+8,A realistic photo of a scene with nine cars.,1,car,9,13,False,9,True,1,0008_s1.png
+8,A realistic photo of a scene with nine cars.,2,car,9,13,False,9,True,1,0008_s2.png
+8,A realistic photo of a scene with nine cars.,3,car,9,10,False,9,True,1,0008_s3.png
+9,A realistic photo of a scene with ten cars.,0,car,10,14,False,10,True,1,0009_s0.png
+9,A realistic photo of a scene with ten cars.,1,car,10,18,False,10,True,1,0009_s1.png
+9,A realistic photo of a scene with ten cars.,2,car,10,21,False,10,True,1,0009_s2.png
+9,A realistic photo of a scene with ten cars.,3,car,10,13,False,10,True,1,0009_s3.png
+10,A realistic photo of a scene with one airplane.,0,airplane,1,1,True,1,True,1,0010_s0.png
+10,A realistic photo of a scene with one airplane.,1,airplane,1,1,True,1,True,1,0010_s1.png
+10,A realistic photo of a scene with one airplane.,2,airplane,1,1,True,1,True,1,0010_s2.png
+10,A realistic photo of a scene with one airplane.,3,airplane,1,1,True,1,True,1,0010_s3.png
+11,A realistic photo of a scene with two airplanes.,0,airplane,2,3,False,2,True,1,0011_s0.png
+11,A realistic photo of a scene with two airplanes.,1,airplane,2,2,True,2,True,1,0011_s1.png
+11,A realistic photo of a scene with two airplanes.,2,airplane,2,3,False,2,True,1,0011_s2.png
+11,A realistic photo of a scene with two airplanes.,3,airplane,2,2,True,2,True,1,0011_s3.png
+12,A realistic photo of a scene with three airplanes.,0,airplane,3,4,False,3,True,1,0012_s0.png
+12,A realistic photo of a scene with three airplanes.,1,airplane,3,2,False,3,True,1,0012_s1.png
+12,A realistic photo of a scene with three airplanes.,2,airplane,3,3,True,3,True,1,0012_s2.png
+12,A realistic photo of a scene with three airplanes.,3,airplane,3,4,False,3,True,1,0012_s3.png
+13,A realistic photo of a scene with four airplanes.,0,airplane,4,4,True,4,True,1,0013_s0.png
+13,A realistic photo of a scene with four airplanes.,1,airplane,4,3,False,4,True,1,0013_s1.png
+13,A realistic photo of a scene with four airplanes.,2,airplane,4,4,True,4,True,1,0013_s2.png
+13,A realistic photo of a scene with four airplanes.,3,airplane,4,4,True,4,True,1,0013_s3.png
+14,A realistic photo of a scene with five airplanes.,0,airplane,5,7,False,5,True,1,0014_s0.png
+14,A realistic photo of a scene with five airplanes.,1,airplane,5,5,True,5,True,1,0014_s1.png
+14,A realistic photo of a scene with five airplanes.,2,airplane,5,6,False,5,True,1,0014_s2.png
+14,A realistic photo of a scene with five airplanes.,3,airplane,5,5,True,5,True,1,0014_s3.png
+15,A realistic photo of a scene with six airplanes.,0,airplane,6,9,False,6,True,1,0015_s0.png
+15,A realistic photo of a scene with six airplanes.,1,airplane,6,8,False,6,True,1,0015_s1.png
+15,A realistic photo of a scene with six airplanes.,2,airplane,6,7,False,6,True,1,0015_s2.png
+15,A realistic photo of a scene with six airplanes.,3,airplane,6,7,False,6,True,1,0015_s3.png
+16,A realistic photo of a scene with seven airplanes.,0,airplane,7,9,False,7,True,1,0016_s0.png
+16,A realistic photo of a scene with seven airplanes.,1,airplane,7,9,False,7,True,1,0016_s1.png
+16,A realistic photo of a scene with seven airplanes.,2,airplane,7,5,False,7,True,1,0016_s2.png
+16,A realistic photo of a scene with seven airplanes.,3,airplane,7,5,False,7,True,1,0016_s3.png
+17,A realistic photo of a scene with eight airplanes.,0,airplane,8,10,False,8,True,1,0017_s0.png
+17,A realistic photo of a scene with eight airplanes.,1,airplane,8,14,False,8,True,1,0017_s1.png
+17,A realistic photo of a scene with eight airplanes.,2,airplane,8,6,False,8,True,1,0017_s2.png
+17,A realistic photo of a scene with eight airplanes.,3,airplane,8,6,False,8,True,1,0017_s3.png
+18,A realistic photo of a scene with nine airplanes.,0,airplane,9,16,False,9,True,1,0018_s0.png
+18,A realistic photo of a scene with nine airplanes.,1,airplane,9,16,False,9,True,1,0018_s1.png
+18,A realistic photo of a scene with nine airplanes.,2,airplane,9,9,True,9,True,1,0018_s2.png
+18,A realistic photo of a scene with nine airplanes.,3,airplane,9,10,False,9,True,1,0018_s3.png
+19,A realistic photo of a scene with ten airplanes.,0,airplane,10,17,False,10,True,1,0019_s0.png
+19,A realistic photo of a scene with ten airplanes.,1,airplane,10,19,False,10,True,1,0019_s1.png
+19,A realistic photo of a scene with ten airplanes.,2,airplane,10,12,False,10,True,1,0019_s2.png
+19,A realistic photo of a scene with ten airplanes.,3,airplane,10,13,False,10,True,1,0019_s3.png
+20,A realistic photo of a scene with one bird.,0,bird,1,2,False,1,True,1,0020_s0.png
+20,A realistic photo of a scene with one bird.,1,bird,1,1,True,1,True,1,0020_s1.png
+20,A realistic photo of a scene with one bird.,2,bird,1,2,False,1,True,1,0020_s2.png
+20,A realistic photo of a scene with one bird.,3,bird,1,1,True,1,True,1,0020_s3.png
+21,A realistic photo of a scene with two birds.,0,bird,2,3,False,2,True,1,0021_s0.png
+21,A realistic photo of a scene with two birds.,1,bird,2,2,True,2,True,1,0021_s1.png
+21,A realistic photo of a scene with two birds.,2,bird,2,3,False,2,True,1,0021_s2.png
+21,A realistic photo of a scene with two birds.,3,bird,2,3,False,2,True,1,0021_s3.png
+22,A realistic photo of a scene with three birds.,0,bird,3,5,False,3,True,1,0022_s0.png
+22,A realistic photo of a scene with three birds.,1,bird,3,4,False,3,True,1,0022_s1.png
+22,A realistic photo of a scene with three birds.,2,bird,3,5,False,3,True,1,0022_s2.png
+22,A realistic photo of a scene with three birds.,3,bird,3,3,True,3,True,1,0022_s3.png
+23,A realistic photo of a scene with four birds.,0,bird,4,5,False,4,True,1,0023_s0.png
+23,A realistic photo of a scene with four birds.,1,bird,4,4,True,4,True,1,0023_s1.png
+23,A realistic photo of a scene with four birds.,2,bird,4,5,False,4,True,1,0023_s2.png
+23,A realistic photo of a scene with four birds.,3,bird,4,8,False,4,True,1,0023_s3.png
+24,A realistic photo of a scene with five birds.,0,bird,5,10,False,5,True,1,0024_s0.png
+24,A realistic photo of a scene with five birds.,1,bird,5,8,False,5,True,1,0024_s1.png
+24,A realistic photo of a scene with five birds.,2,bird,5,6,False,5,True,1,0024_s2.png
+24,A realistic photo of a scene with five birds.,3,bird,5,8,False,5,True,1,0024_s3.png
+25,A realistic photo of a scene with six birds.,0,bird,6,11,False,6,True,1,0025_s0.png
+25,A realistic photo of a scene with six birds.,1,bird,6,11,False,6,True,1,0025_s1.png
+25,A realistic photo of a scene with six birds.,2,bird,6,9,False,6,True,1,0025_s2.png
+25,A realistic photo of a scene with six birds.,3,bird,6,11,False,6,True,1,0025_s3.png
+26,A realistic photo of a scene with seven birds.,0,bird,7,18,False,7,True,1,0026_s0.png
+26,A realistic photo of a scene with seven birds.,1,bird,7,14,False,7,True,1,0026_s1.png
+26,A realistic photo of a scene with seven birds.,2,bird,7,12,False,7,True,1,0026_s2.png
+26,A realistic photo of a scene with seven birds.,3,bird,7,16,False,7,True,1,0026_s3.png
+27,A realistic photo of a scene with eight birds.,0,bird,8,13,False,8,True,1,0027_s0.png
+27,A realistic photo of a scene with eight birds.,1,bird,8,14,False,8,True,1,0027_s1.png
+27,A realistic photo of a scene with eight birds.,2,bird,8,11,False,8,True,1,0027_s2.png
+27,A realistic photo of a scene with eight birds.,3,bird,8,17,False,8,True,1,0027_s3.png
+28,A realistic photo of a scene with nine birds.,0,bird,9,26,False,9,True,1,0028_s0.png
+28,A realistic photo of a scene with nine birds.,1,bird,9,22,False,9,True,1,0028_s1.png
+28,A realistic photo of a scene with nine birds.,2,bird,9,14,False,9,True,1,0028_s2.png
+28,A realistic photo of a scene with nine birds.,3,bird,9,20,False,9,True,1,0028_s3.png
+29,A realistic photo of a scene with ten birds.,0,bird,10,23,False,10,True,1,0029_s0.png
+29,A realistic photo of a scene with ten birds.,1,bird,10,13,False,10,True,1,0029_s1.png
+29,A realistic photo of a scene with ten birds.,2,bird,10,16,False,10,True,1,0029_s2.png
+29,A realistic photo of a scene with ten birds.,3,bird,10,20,False,10,True,1,0029_s3.png
+30,A realistic photo of a scene with one cat.,0,cat,1,1,True,1,True,1,0030_s0.png
+30,A realistic photo of a scene with one cat.,1,cat,1,1,True,1,True,1,0030_s1.png
+30,A realistic photo of a scene with one cat.,2,cat,1,1,True,1,True,1,0030_s2.png
+30,A realistic photo of a scene with one cat.,3,cat,1,1,True,1,True,1,0030_s3.png
+31,A realistic photo of a scene with two cats.,0,cat,2,2,True,2,True,1,0031_s0.png
+31,A realistic photo of a scene with two cats.,1,cat,2,2,True,2,True,1,0031_s1.png
+31,A realistic photo of a scene with two cats.,2,cat,2,2,True,2,True,1,0031_s2.png
+31,A realistic photo of a scene with two cats.,3,cat,2,2,True,2,True,1,0031_s3.png
+32,A realistic photo of a scene with three cats.,0,cat,3,3,True,3,True,1,0032_s0.png
+32,A realistic photo of a scene with three cats.,1,cat,3,3,True,3,True,1,0032_s1.png
+32,A realistic photo of a scene with three cats.,2,cat,3,2,False,3,True,1,0032_s2.png
+32,A realistic photo of a scene with three cats.,3,cat,3,3,True,3,True,1,0032_s3.png
+33,A realistic photo of a scene with four cats.,0,cat,4,3,False,4,True,1,0033_s0.png
+33,A realistic photo of a scene with four cats.,1,cat,4,4,True,4,True,1,0033_s1.png
+33,A realistic photo of a scene with four cats.,2,cat,4,5,False,4,True,1,0033_s2.png
+33,A realistic photo of a scene with four cats.,3,cat,4,4,True,4,True,1,0033_s3.png
+34,A realistic photo of a scene with five cats.,0,cat,5,5,True,5,True,1,0034_s0.png
+34,A realistic photo of a scene with five cats.,1,cat,5,4,False,5,True,1,0034_s1.png
+34,A realistic photo of a scene with five cats.,2,cat,5,4,False,5,True,1,0034_s2.png
+34,A realistic photo of a scene with five cats.,3,cat,5,7,False,5,True,1,0034_s3.png
+35,A realistic photo of a scene with six cats.,0,cat,6,6,True,6,True,1,0035_s0.png
+35,A realistic photo of a scene with six cats.,1,cat,6,7,False,6,True,1,0035_s1.png
+35,A realistic photo of a scene with six cats.,2,cat,6,5,False,6,True,1,0035_s2.png
+35,A realistic photo of a scene with six cats.,3,cat,6,6,True,6,True,1,0035_s3.png
+36,A realistic photo of a scene with seven cats.,0,cat,7,5,False,7,True,1,0036_s0.png
+36,A realistic photo of a scene with seven cats.,1,cat,7,9,False,7,True,1,0036_s1.png
+36,A realistic photo of a scene with seven cats.,2,cat,7,5,False,7,True,1,0036_s2.png
+36,A realistic photo of a scene with seven cats.,3,cat,7,11,False,7,True,1,0036_s3.png
+37,A realistic photo of a scene with eight cats.,0,cat,8,8,True,8,True,1,0037_s0.png
+37,A realistic photo of a scene with eight cats.,1,cat,8,9,False,8,True,1,0037_s1.png
+37,A realistic photo of a scene with eight cats.,2,cat,8,7,False,8,True,1,0037_s2.png
+37,A realistic photo of a scene with eight cats.,3,cat,8,11,False,8,True,1,0037_s3.png
+38,A realistic photo of a scene with nine cats.,0,cat,9,7,False,9,True,1,0038_s0.png
+38,A realistic photo of a scene with nine cats.,1,cat,9,12,False,9,True,1,0038_s1.png
+38,A realistic photo of a scene with nine cats.,2,cat,9,12,False,9,True,1,0038_s2.png
+38,A realistic photo of a scene with nine cats.,3,cat,9,11,False,9,True,1,0038_s3.png
+39,A realistic photo of a scene with ten cats.,0,cat,10,9,False,10,True,1,0039_s0.png
+39,A realistic photo of a scene with ten cats.,1,cat,10,12,False,10,True,1,0039_s1.png
+39,A realistic photo of a scene with ten cats.,2,cat,10,14,False,10,True,1,0039_s2.png
+39,A realistic photo of a scene with ten cats.,3,cat,10,12,False,10,True,1,0039_s3.png
+40,A realistic photo of a scene with one dog.,0,dog,1,1,True,1,True,1,0040_s0.png
+40,A realistic photo of a scene with one dog.,1,dog,1,1,True,1,True,1,0040_s1.png
+40,A realistic photo of a scene with one dog.,2,dog,1,1,True,1,True,1,0040_s2.png
+40,A realistic photo of a scene with one dog.,3,dog,1,1,True,1,True,1,0040_s3.png
+41,A realistic photo of a scene with two dogs.,0,dog,2,2,True,2,True,1,0041_s0.png
+41,A realistic photo of a scene with two dogs.,1,dog,2,2,True,2,True,1,0041_s1.png
+41,A realistic photo of a scene with two dogs.,2,dog,2,2,True,2,True,1,0041_s2.png
+41,A realistic photo of a scene with two dogs.,3,dog,2,2,True,2,True,1,0041_s3.png
+42,A realistic photo of a scene with three dogs.,0,dog,3,3,True,3,True,1,0042_s0.png
+42,A realistic photo of a scene with three dogs.,1,dog,3,4,False,3,True,1,0042_s1.png
+42,A realistic photo of a scene with three dogs.,2,dog,3,2,False,3,True,1,0042_s2.png
+42,A realistic photo of a scene with three dogs.,3,dog,3,4,False,3,True,1,0042_s3.png
+43,A realistic photo of a scene with four dogs.,0,dog,4,5,False,4,True,1,0043_s0.png
+43,A realistic photo of a scene with four dogs.,1,dog,4,4,True,4,True,1,0043_s1.png
+43,A realistic photo of a scene with four dogs.,2,dog,4,4,True,4,True,1,0043_s2.png
+43,A realistic photo of a scene with four dogs.,3,dog,4,3,False,4,True,1,0043_s3.png
+44,A realistic photo of a scene with five dogs.,0,dog,5,5,True,5,True,1,0044_s0.png
+44,A realistic photo of a scene with five dogs.,1,dog,5,4,False,5,True,1,0044_s1.png
+44,A realistic photo of a scene with five dogs.,2,dog,5,4,False,5,True,1,0044_s2.png
+44,A realistic photo of a scene with five dogs.,3,dog,5,4,False,5,True,1,0044_s3.png
+45,A realistic photo of a scene with six dogs.,0,dog,6,5,False,6,True,1,0045_s0.png
+45,A realistic photo of a scene with six dogs.,1,dog,6,8,False,6,True,1,0045_s1.png
+45,A realistic photo of a scene with six dogs.,2,dog,6,6,True,6,True,1,0045_s2.png
+45,A realistic photo of a scene with six dogs.,3,dog,6,4,False,6,True,1,0045_s3.png
+46,A realistic photo of a scene with seven dogs.,0,dog,7,6,False,7,True,1,0046_s0.png
+46,A realistic photo of a scene with seven dogs.,1,dog,7,8,False,7,True,1,0046_s1.png
+46,A realistic photo of a scene with seven dogs.,2,dog,7,7,True,7,True,1,0046_s2.png
+46,A realistic photo of a scene with seven dogs.,3,dog,7,8,False,7,True,1,0046_s3.png
+47,A realistic photo of a scene with eight dogs.,0,dog,8,7,False,8,True,1,0047_s0.png
+47,A realistic photo of a scene with eight dogs.,1,dog,8,8,True,8,True,1,0047_s1.png
+47,A realistic photo of a scene with eight dogs.,2,dog,8,7,False,8,True,1,0047_s2.png
+47,A realistic photo of a scene with eight dogs.,3,dog,8,9,False,8,True,1,0047_s3.png
+48,A realistic photo of a scene with nine dogs.,0,dog,9,9,True,9,True,1,0048_s0.png
+48,A realistic photo of a scene with nine dogs.,1,dog,9,9,True,9,True,1,0048_s1.png
+48,A realistic photo of a scene with nine dogs.,2,dog,9,10,False,9,True,1,0048_s2.png
+48,A realistic photo of a scene with nine dogs.,3,dog,9,12,False,9,True,1,0048_s3.png
+49,A realistic photo of a scene with ten dogs.,0,dog,10,11,False,10,True,1,0049_s0.png
+49,A realistic photo of a scene with ten dogs.,1,dog,10,11,False,10,True,1,0049_s1.png
+49,A realistic photo of a scene with ten dogs.,2,dog,10,16,False,10,True,1,0049_s2.png
+49,A realistic photo of a scene with ten dogs.,3,dog,10,14,False,10,True,1,0049_s3.png
+50,A realistic photo of a scene with one horse.,0,horse,1,1,True,1,True,1,0050_s0.png
+50,A realistic photo of a scene with one horse.,1,horse,1,1,True,1,True,1,0050_s1.png
+50,A realistic photo of a scene with one horse.,2,horse,1,1,True,1,True,1,0050_s2.png
+50,A realistic photo of a scene with one horse.,3,horse,1,1,True,1,True,1,0050_s3.png
+51,A realistic photo of a scene with two horses.,0,horse,2,2,True,2,True,1,0051_s0.png
+51,A realistic photo of a scene with two horses.,1,horse,2,2,True,2,True,1,0051_s1.png
+51,A realistic photo of a scene with two horses.,2,horse,2,3,False,2,True,1,0051_s2.png
+51,A realistic photo of a scene with two horses.,3,horse,2,2,True,2,True,1,0051_s3.png
+52,A realistic photo of a scene with three horses.,0,horse,3,2,False,3,True,1,0052_s0.png
+52,A realistic photo of a scene with three horses.,1,horse,3,2,False,3,True,1,0052_s1.png
+52,A realistic photo of a scene with three horses.,2,horse,3,3,True,3,True,1,0052_s2.png
+52,A realistic photo of a scene with three horses.,3,horse,3,3,True,3,True,1,0052_s3.png
+53,A realistic photo of a scene with four horses.,0,horse,4,3,False,4,True,1,0053_s0.png
+53,A realistic photo of a scene with four horses.,1,horse,4,4,True,4,True,1,0053_s1.png
+53,A realistic photo of a scene with four horses.,2,horse,4,3,False,4,True,1,0053_s2.png
+53,A realistic photo of a scene with four horses.,3,horse,4,3,False,4,True,1,0053_s3.png
+54,A realistic photo of a scene with five horses.,0,horse,5,5,True,5,True,1,0054_s0.png
+54,A realistic photo of a scene with five horses.,1,horse,5,4,False,5,True,1,0054_s1.png
+54,A realistic photo of a scene with five horses.,2,horse,5,5,True,5,True,1,0054_s2.png
+54,A realistic photo of a scene with five horses.,3,horse,5,5,True,5,True,1,0054_s3.png
+55,A realistic photo of a scene with six horses.,0,horse,6,5,False,6,True,1,0055_s0.png
+55,A realistic photo of a scene with six horses.,1,horse,6,4,False,6,True,1,0055_s1.png
+55,A realistic photo of a scene with six horses.,2,horse,6,5,False,6,True,1,0055_s2.png
+55,A realistic photo of a scene with six horses.,3,horse,6,4,False,6,True,1,0055_s3.png
+56,A realistic photo of a scene with seven horses.,0,horse,7,7,True,7,True,1,0056_s0.png
+56,A realistic photo of a scene with seven horses.,1,horse,7,5,False,7,True,1,0056_s1.png
+56,A realistic photo of a scene with seven horses.,2,horse,7,7,True,7,True,1,0056_s2.png
+56,A realistic photo of a scene with seven horses.,3,horse,7,5,False,7,True,1,0056_s3.png
+57,A realistic photo of a scene with eight horses.,0,horse,8,6,False,8,True,1,0057_s0.png
+57,A realistic photo of a scene with eight horses.,1,horse,8,5,False,8,True,1,0057_s1.png
+57,A realistic photo of a scene with eight horses.,2,horse,8,6,False,8,True,1,0057_s2.png
+57,A realistic photo of a scene with eight horses.,3,horse,8,5,False,8,True,1,0057_s3.png
+58,A realistic photo of a scene with nine horses.,0,horse,9,6,False,9,True,1,0058_s0.png
+58,A realistic photo of a scene with nine horses.,1,horse,9,7,False,9,True,1,0058_s1.png
+58,A realistic photo of a scene with nine horses.,2,horse,9,10,False,9,True,1,0058_s2.png
+58,A realistic photo of a scene with nine horses.,3,horse,9,5,False,9,True,1,0058_s3.png
+59,A realistic photo of a scene with ten horses.,0,horse,10,6,False,10,True,1,0059_s0.png
+59,A realistic photo of a scene with ten horses.,1,horse,10,6,False,10,True,1,0059_s1.png
+59,A realistic photo of a scene with ten horses.,2,horse,10,9,False,10,True,1,0059_s2.png
+59,A realistic photo of a scene with ten horses.,3,horse,10,6,False,10,True,1,0059_s3.png
+60,A realistic photo of a scene with one sheep.,0,sheep,1,4,False,1,True,1,0060_s0.png
+60,A realistic photo of a scene with one sheep.,1,sheep,1,2,False,1,True,1,0060_s1.png
+60,A realistic photo of a scene with one sheep.,2,sheep,1,1,True,1,True,1,0060_s2.png
+60,A realistic photo of a scene with one sheep.,3,sheep,1,1,True,1,True,1,0060_s3.png
+61,A realistic photo of a scene with two sheep.,0,sheep,2,4,False,2,True,1,0061_s0.png
+61,A realistic photo of a scene with two sheep.,1,sheep,2,2,True,2,True,1,0061_s1.png
+61,A realistic photo of a scene with two sheep.,2,sheep,2,2,True,2,True,1,0061_s2.png
+61,A realistic photo of a scene with two sheep.,3,sheep,2,2,True,2,True,1,0061_s3.png
+62,A realistic photo of a scene with three sheep.,0,sheep,3,4,False,3,True,1,0062_s0.png
+62,A realistic photo of a scene with three sheep.,1,sheep,3,3,True,3,True,1,0062_s1.png
+62,A realistic photo of a scene with three sheep.,2,sheep,3,6,False,3,True,1,0062_s2.png
+62,A realistic photo of a scene with three sheep.,3,sheep,3,3,True,3,True,1,0062_s3.png
+63,A realistic photo of a scene with four sheep.,0,sheep,4,4,True,4,True,1,0063_s0.png
+63,A realistic photo of a scene with four sheep.,1,sheep,4,5,False,4,True,1,0063_s1.png
+63,A realistic photo of a scene with four sheep.,2,sheep,4,4,True,4,True,1,0063_s2.png
+63,A realistic photo of a scene with four sheep.,3,sheep,4,3,False,4,True,1,0063_s3.png
+64,A realistic photo of a scene with five sheep.,0,sheep,5,5,True,5,True,1,0064_s0.png
+64,A realistic photo of a scene with five sheep.,1,sheep,5,7,False,5,True,1,0064_s1.png
+64,A realistic photo of a scene with five sheep.,2,sheep,5,7,False,5,True,1,0064_s2.png
+64,A realistic photo of a scene with five sheep.,3,sheep,5,4,False,5,True,1,0064_s3.png
+65,A realistic photo of a scene with six sheep.,0,sheep,6,5,False,6,True,1,0065_s0.png
+65,A realistic photo of a scene with six sheep.,1,sheep,6,7,False,6,True,1,0065_s1.png
+65,A realistic photo of a scene with six sheep.,2,sheep,6,9,False,6,True,1,0065_s2.png
+65,A realistic photo of a scene with six sheep.,3,sheep,6,8,False,6,True,1,0065_s3.png
+66,A realistic photo of a scene with seven sheep.,0,sheep,7,8,False,7,True,1,0066_s0.png
+66,A realistic photo of a scene with seven sheep.,1,sheep,7,11,False,7,True,1,0066_s1.png
+66,A realistic photo of a scene with seven sheep.,2,sheep,7,7,True,7,True,1,0066_s2.png
+66,A realistic photo of a scene with seven sheep.,3,sheep,7,8,False,7,True,1,0066_s3.png
+67,A realistic photo of a scene with eight sheep.,0,sheep,8,10,False,8,True,1,0067_s0.png
+67,A realistic photo of a scene with eight sheep.,1,sheep,8,9,False,8,True,1,0067_s1.png
+67,A realistic photo of a scene with eight sheep.,2,sheep,8,11,False,8,True,1,0067_s2.png
+67,A realistic photo of a scene with eight sheep.,3,sheep,8,6,False,8,True,1,0067_s3.png
+68,A realistic photo of a scene with nine sheep.,0,sheep,9,9,True,9,True,1,0068_s0.png
+68,A realistic photo of a scene with nine sheep.,1,sheep,9,12,False,9,True,1,0068_s1.png
+68,A realistic photo of a scene with nine sheep.,2,sheep,9,10,False,9,True,1,0068_s2.png
+68,A realistic photo of a scene with nine sheep.,3,sheep,9,6,False,9,True,1,0068_s3.png
+69,A realistic photo of a scene with ten sheep.,0,sheep,10,10,True,10,True,1,0069_s0.png
+69,A realistic photo of a scene with ten sheep.,1,sheep,10,11,False,10,True,1,0069_s1.png
+69,A realistic photo of a scene with ten sheep.,2,sheep,10,7,False,10,True,1,0069_s2.png
+69,A realistic photo of a scene with ten sheep.,3,sheep,10,5,False,10,True,1,0069_s3.png
+70,A realistic photo of a scene with one cow.,0,cow,1,1,True,1,True,1,0070_s0.png
+70,A realistic photo of a scene with one cow.,1,cow,1,1,True,1,True,1,0070_s1.png
+70,A realistic photo of a scene with one cow.,2,cow,1,1,True,1,True,1,0070_s2.png
+70,A realistic photo of a scene with one cow.,3,cow,1,1,True,1,True,1,0070_s3.png
+71,A realistic photo of a scene with two cows.,0,cow,2,2,True,2,True,1,0071_s0.png
+71,A realistic photo of a scene with two cows.,1,cow,2,3,False,2,True,1,0071_s1.png
+71,A realistic photo of a scene with two cows.,2,cow,2,2,True,2,True,1,0071_s2.png
+71,A realistic photo of a scene with two cows.,3,cow,2,2,True,2,True,1,0071_s3.png
+72,A realistic photo of a scene with three cows.,0,cow,3,6,False,3,True,1,0072_s0.png
+72,A realistic photo of a scene with three cows.,1,cow,3,4,False,3,True,1,0072_s1.png
+72,A realistic photo of a scene with three cows.,2,cow,3,4,False,3,True,1,0072_s2.png
+72,A realistic photo of a scene with three cows.,3,cow,3,5,False,3,True,1,0072_s3.png
+73,A realistic photo of a scene with four cows.,0,cow,4,6,False,4,True,1,0073_s0.png
+73,A realistic photo of a scene with four cows.,1,cow,4,6,False,4,True,1,0073_s1.png
+73,A realistic photo of a scene with four cows.,2,cow,4,6,False,4,True,1,0073_s2.png
+73,A realistic photo of a scene with four cows.,3,cow,4,4,True,4,True,1,0073_s3.png
+74,A realistic photo of a scene with five cows.,0,cow,5,3,False,5,True,1,0074_s0.png
+74,A realistic photo of a scene with five cows.,1,cow,5,7,False,5,True,1,0074_s1.png
+74,A realistic photo of a scene with five cows.,2,cow,5,9,False,5,True,1,0074_s2.png
+74,A realistic photo of a scene with five cows.,3,cow,5,7,False,5,True,1,0074_s3.png
+75,A realistic photo of a scene with six cows.,0,cow,6,5,False,6,True,1,0075_s0.png
+75,A realistic photo of a scene with six cows.,1,cow,6,8,False,6,True,1,0075_s1.png
+75,A realistic photo of a scene with six cows.,2,cow,6,10,False,6,True,1,0075_s2.png
+75,A realistic photo of a scene with six cows.,3,cow,6,5,False,6,True,1,0075_s3.png
+76,A realistic photo of a scene with seven cows.,0,cow,7,5,False,7,True,1,0076_s0.png
+76,A realistic photo of a scene with seven cows.,1,cow,7,8,False,7,True,1,0076_s1.png
+76,A realistic photo of a scene with seven cows.,2,cow,7,4,False,7,True,1,0076_s2.png
+76,A realistic photo of a scene with seven cows.,3,cow,7,7,True,7,True,1,0076_s3.png
+77,A realistic photo of a scene with eight cows.,0,cow,8,9,False,8,True,1,0077_s0.png
+77,A realistic photo of a scene with eight cows.,1,cow,8,7,False,8,True,1,0077_s1.png
+77,A realistic photo of a scene with eight cows.,2,cow,8,9,False,8,True,1,0077_s2.png
+77,A realistic photo of a scene with eight cows.,3,cow,8,9,False,8,True,1,0077_s3.png
+78,A realistic photo of a scene with nine cows.,0,cow,9,11,False,9,True,1,0078_s0.png
+78,A realistic photo of a scene with nine cows.,1,cow,9,5,False,9,True,1,0078_s1.png
+78,A realistic photo of a scene with nine cows.,2,cow,9,11,False,9,True,1,0078_s2.png
+78,A realistic photo of a scene with nine cows.,3,cow,9,7,False,9,True,1,0078_s3.png
+79,A realistic photo of a scene with ten cows.,0,cow,10,13,False,10,True,1,0079_s0.png
+79,A realistic photo of a scene with ten cows.,1,cow,10,6,False,10,True,1,0079_s1.png
+79,A realistic photo of a scene with ten cows.,2,cow,10,13,False,10,True,1,0079_s2.png
+79,A realistic photo of a scene with ten cows.,3,cow,10,7,False,10,True,1,0079_s3.png
+80,A realistic photo of a scene with one elephant.,0,elephant,1,1,True,1,True,1,0080_s0.png
+80,A realistic photo of a scene with one elephant.,1,elephant,1,1,True,1,True,1,0080_s1.png
+80,A realistic photo of a scene with one elephant.,2,elephant,1,1,True,1,True,1,0080_s2.png
+80,A realistic photo of a scene with one elephant.,3,elephant,1,1,True,1,True,1,0080_s3.png
+81,A realistic photo of a scene with two elephants.,0,elephant,2,2,True,2,True,1,0081_s0.png
+81,A realistic photo of a scene with two elephants.,1,elephant,2,2,True,2,True,1,0081_s1.png
+81,A realistic photo of a scene with two elephants.,2,elephant,2,2,True,2,True,1,0081_s2.png
+81,A realistic photo of a scene with two elephants.,3,elephant,2,2,True,2,True,1,0081_s3.png
+82,A realistic photo of a scene with three elephants.,0,elephant,3,2,False,3,True,1,0082_s0.png
+82,A realistic photo of a scene with three elephants.,1,elephant,3,3,True,3,True,1,0082_s1.png
+82,A realistic photo of a scene with three elephants.,2,elephant,3,3,True,3,True,1,0082_s2.png
+82,A realistic photo of a scene with three elephants.,3,elephant,3,3,True,3,True,1,0082_s3.png
+83,A realistic photo of a scene with four elephants.,0,elephant,4,3,False,4,True,1,0083_s0.png
+83,A realistic photo of a scene with four elephants.,1,elephant,4,4,True,4,True,1,0083_s1.png
+83,A realistic photo of a scene with four elephants.,2,elephant,4,3,False,4,True,1,0083_s2.png
+83,A realistic photo of a scene with four elephants.,3,elephant,4,4,True,4,True,1,0083_s3.png
+84,A realistic photo of a scene with five elephants.,0,elephant,5,3,False,5,True,1,0084_s0.png
+84,A realistic photo of a scene with five elephants.,1,elephant,5,5,True,5,True,1,0084_s1.png
+84,A realistic photo of a scene with five elephants.,2,elephant,5,4,False,5,True,1,0084_s2.png
+84,A realistic photo of a scene with five elephants.,3,elephant,5,4,False,5,True,1,0084_s3.png
+85,A realistic photo of a scene with six elephants.,0,elephant,6,3,False,6,True,1,0085_s0.png
+85,A realistic photo of a scene with six elephants.,1,elephant,6,5,False,6,True,1,0085_s1.png
+85,A realistic photo of a scene with six elephants.,2,elephant,6,4,False,6,True,1,0085_s2.png
+85,A realistic photo of a scene with six elephants.,3,elephant,6,4,False,6,True,1,0085_s3.png
+86,A realistic photo of a scene with seven elephants.,0,elephant,7,3,False,7,True,1,0086_s0.png
+86,A realistic photo of a scene with seven elephants.,1,elephant,7,6,False,7,True,1,0086_s1.png
+86,A realistic photo of a scene with seven elephants.,2,elephant,7,5,False,7,True,1,0086_s2.png
+86,A realistic photo of a scene with seven elephants.,3,elephant,7,6,False,7,True,1,0086_s3.png
+87,A realistic photo of a scene with eight elephants.,0,elephant,8,6,False,8,True,1,0087_s0.png
+87,A realistic photo of a scene with eight elephants.,1,elephant,8,6,False,8,True,1,0087_s1.png
+87,A realistic photo of a scene with eight elephants.,2,elephant,8,4,False,8,True,1,0087_s2.png
+87,A realistic photo of a scene with eight elephants.,3,elephant,8,7,False,8,True,1,0087_s3.png
+88,A realistic photo of a scene with nine elephants.,0,elephant,9,5,False,9,True,1,0088_s0.png
+88,A realistic photo of a scene with nine elephants.,1,elephant,9,5,False,9,True,1,0088_s1.png
+88,A realistic photo of a scene with nine elephants.,2,elephant,9,5,False,9,True,1,0088_s2.png
+88,A realistic photo of a scene with nine elephants.,3,elephant,9,8,False,9,True,1,0088_s3.png
+89,A realistic photo of a scene with ten elephants.,0,elephant,10,5,False,10,True,1,0089_s0.png
+89,A realistic photo of a scene with ten elephants.,1,elephant,10,6,False,10,True,1,0089_s1.png
+89,A realistic photo of a scene with ten elephants.,2,elephant,10,6,False,10,True,1,0089_s2.png
+89,A realistic photo of a scene with ten elephants.,3,elephant,10,10,True,10,True,1,0089_s3.png
+90,A realistic photo of a scene with one bear.,0,bear,1,1,True,1,True,1,0090_s0.png
+90,A realistic photo of a scene with one bear.,1,bear,1,1,True,1,True,1,0090_s1.png
+90,A realistic photo of a scene with one bear.,2,bear,1,1,True,1,True,1,0090_s2.png
+90,A realistic photo of a scene with one bear.,3,bear,1,1,True,1,True,1,0090_s3.png
+91,A realistic photo of a scene with two bears.,0,bear,2,2,True,2,True,1,0091_s0.png
+91,A realistic photo of a scene with two bears.,1,bear,2,2,True,2,True,1,0091_s1.png
+91,A realistic photo of a scene with two bears.,2,bear,2,2,True,2,True,1,0091_s2.png
+91,A realistic photo of a scene with two bears.,3,bear,2,2,True,2,True,1,0091_s3.png
+92,A realistic photo of a scene with three bears.,0,bear,3,3,True,3,True,1,0092_s0.png
+92,A realistic photo of a scene with three bears.,1,bear,3,0,False,3,True,1,0092_s1.png
+92,A realistic photo of a scene with three bears.,2,bear,3,4,False,3,True,1,0092_s2.png
+92,A realistic photo of a scene with three bears.,3,bear,3,3,True,3,True,1,0092_s3.png
+93,A realistic photo of a scene with four bears.,0,bear,4,3,False,4,True,1,0093_s0.png
+93,A realistic photo of a scene with four bears.,1,bear,4,3,False,4,True,1,0093_s1.png
+93,A realistic photo of a scene with four bears.,2,bear,4,4,True,4,True,1,0093_s2.png
+93,A realistic photo of a scene with four bears.,3,bear,4,3,False,4,True,1,0093_s3.png
+94,A realistic photo of a scene with five bears.,0,bear,5,3,False,5,True,1,0094_s0.png
+94,A realistic photo of a scene with five bears.,1,bear,5,3,False,5,True,1,0094_s1.png
+94,A realistic photo of a scene with five bears.,2,bear,5,1,False,5,True,1,0094_s2.png
+94,A realistic photo of a scene with five bears.,3,bear,5,2,False,5,True,1,0094_s3.png
+95,A realistic photo of a scene with six bears.,0,bear,6,4,False,6,True,1,0095_s0.png
+95,A realistic photo of a scene with six bears.,1,bear,6,0,False,6,True,1,0095_s1.png
+95,A realistic photo of a scene with six bears.,2,bear,6,1,False,6,True,1,0095_s2.png
+95,A realistic photo of a scene with six bears.,3,bear,6,3,False,6,True,1,0095_s3.png
+96,A realistic photo of a scene with seven bears.,0,bear,7,3,False,7,True,1,0096_s0.png
+96,A realistic photo of a scene with seven bears.,1,bear,7,0,False,7,True,1,0096_s1.png
+96,A realistic photo of a scene with seven bears.,2,bear,7,4,False,7,True,1,0096_s2.png
+96,A realistic photo of a scene with seven bears.,3,bear,7,0,False,7,True,1,0096_s3.png
+97,A realistic photo of a scene with eight bears.,0,bear,8,3,False,8,True,1,0097_s0.png
+97,A realistic photo of a scene with eight bears.,1,bear,8,3,False,8,True,1,0097_s1.png
+97,A realistic photo of a scene with eight bears.,2,bear,8,2,False,8,True,1,0097_s2.png
+97,A realistic photo of a scene with eight bears.,3,bear,8,4,False,8,True,1,0097_s3.png
+98,A realistic photo of a scene with nine bears.,0,bear,9,3,False,9,True,1,0098_s0.png
+98,A realistic photo of a scene with nine bears.,1,bear,9,5,False,9,True,1,0098_s1.png
+98,A realistic photo of a scene with nine bears.,2,bear,9,3,False,9,True,1,0098_s2.png
+98,A realistic photo of a scene with nine bears.,3,bear,9,2,False,9,True,1,0098_s3.png
+99,A realistic photo of a scene with ten bears.,0,bear,10,3,False,10,True,1,0099_s0.png
+99,A realistic photo of a scene with ten bears.,1,bear,10,0,False,10,True,1,0099_s1.png
+99,A realistic photo of a scene with ten bears.,2,bear,10,0,False,10,True,1,0099_s2.png
+99,A realistic photo of a scene with ten bears.,3,bear,10,0,False,10,True,1,0099_s3.png
+100,A realistic photo of a scene with one backpack.,0,backpack,1,2,False,1,True,1,0100_s0.png
+100,A realistic photo of a scene with one backpack.,1,backpack,1,1,True,1,True,1,0100_s1.png
+100,A realistic photo of a scene with one backpack.,2,backpack,1,1,True,1,True,1,0100_s2.png
+100,A realistic photo of a scene with one backpack.,3,backpack,1,1,True,1,True,1,0100_s3.png
+101,A realistic photo of a scene with two backpacks.,0,backpack,2,2,True,2,True,1,0101_s0.png
+101,A realistic photo of a scene with two backpacks.,1,backpack,2,2,True,2,True,1,0101_s1.png
+101,A realistic photo of a scene with two backpacks.,2,backpack,2,2,True,2,True,1,0101_s2.png
+101,A realistic photo of a scene with two backpacks.,3,backpack,2,2,True,2,True,1,0101_s3.png
+102,A realistic photo of a scene with three backpacks.,0,backpack,3,3,True,3,True,1,0102_s0.png
+102,A realistic photo of a scene with three backpacks.,1,backpack,3,5,False,3,True,1,0102_s1.png
+102,A realistic photo of a scene with three backpacks.,2,backpack,3,3,True,3,True,1,0102_s2.png
+102,A realistic photo of a scene with three backpacks.,3,backpack,3,2,False,3,True,1,0102_s3.png
+103,A realistic photo of a scene with four backpacks.,0,backpack,4,3,False,4,True,1,0103_s0.png
+103,A realistic photo of a scene with four backpacks.,1,backpack,4,4,True,4,True,1,0103_s1.png
+103,A realistic photo of a scene with four backpacks.,2,backpack,4,5,False,4,True,1,0103_s2.png
+103,A realistic photo of a scene with four backpacks.,3,backpack,4,4,True,4,True,1,0103_s3.png
+104,A realistic photo of a scene with five backpacks.,0,backpack,5,5,True,5,True,1,0104_s0.png
+104,A realistic photo of a scene with five backpacks.,1,backpack,5,6,False,5,True,1,0104_s1.png
+104,A realistic photo of a scene with five backpacks.,2,backpack,5,6,False,5,True,1,0104_s2.png
+104,A realistic photo of a scene with five backpacks.,3,backpack,5,5,True,5,True,1,0104_s3.png
+105,A realistic photo of a scene with six backpacks.,0,backpack,6,8,False,6,True,1,0105_s0.png
+105,A realistic photo of a scene with six backpacks.,1,backpack,6,7,False,6,True,1,0105_s1.png
+105,A realistic photo of a scene with six backpacks.,2,backpack,6,7,False,6,True,1,0105_s2.png
+105,A realistic photo of a scene with six backpacks.,3,backpack,6,8,False,6,True,1,0105_s3.png
+106,A realistic photo of a scene with seven backpacks.,0,backpack,7,10,False,7,True,1,0106_s0.png
+106,A realistic photo of a scene with seven backpacks.,1,backpack,7,9,False,7,True,1,0106_s1.png
+106,A realistic photo of a scene with seven backpacks.,2,backpack,7,11,False,7,True,1,0106_s2.png
+106,A realistic photo of a scene with seven backpacks.,3,backpack,7,9,False,7,True,1,0106_s3.png
+107,A realistic photo of a scene with eight backpacks.,0,backpack,8,11,False,8,True,1,0107_s0.png
+107,A realistic photo of a scene with eight backpacks.,1,backpack,8,11,False,8,True,1,0107_s1.png
+107,A realistic photo of a scene with eight backpacks.,2,backpack,8,11,False,8,True,1,0107_s2.png
+107,A realistic photo of a scene with eight backpacks.,3,backpack,8,12,False,8,True,1,0107_s3.png
+108,A realistic photo of a scene with nine backpacks.,0,backpack,9,11,False,9,True,1,0108_s0.png
+108,A realistic photo of a scene with nine backpacks.,1,backpack,9,14,False,9,True,1,0108_s1.png
+108,A realistic photo of a scene with nine backpacks.,2,backpack,9,16,False,9,True,1,0108_s2.png
+108,A realistic photo of a scene with nine backpacks.,3,backpack,9,13,False,9,True,1,0108_s3.png
+109,A realistic photo of a scene with ten backpacks.,0,backpack,10,14,False,10,True,1,0109_s0.png
+109,A realistic photo of a scene with ten backpacks.,1,backpack,10,18,False,10,True,1,0109_s1.png
+109,A realistic photo of a scene with ten backpacks.,2,backpack,10,19,False,10,True,1,0109_s2.png
+109,A realistic photo of a scene with ten backpacks.,3,backpack,10,16,False,10,True,1,0109_s3.png
+110,A realistic photo of a scene with one tie.,0,tie,1,1,True,1,True,1,0110_s0.png
+110,A realistic photo of a scene with one tie.,1,tie,1,1,True,1,True,1,0110_s1.png
+110,A realistic photo of a scene with one tie.,2,tie,1,3,False,1,True,1,0110_s2.png
+110,A realistic photo of a scene with one tie.,3,tie,1,1,True,1,True,1,0110_s3.png
+111,A realistic photo of a scene with two ties.,0,tie,2,2,True,2,True,1,0111_s0.png
+111,A realistic photo of a scene with two ties.,1,tie,2,3,False,2,True,1,0111_s1.png
+111,A realistic photo of a scene with two ties.,2,tie,2,2,True,2,True,1,0111_s2.png
+111,A realistic photo of a scene with two ties.,3,tie,2,3,False,2,True,1,0111_s3.png
+112,A realistic photo of a scene with three ties.,0,tie,3,5,False,3,True,1,0112_s0.png
+112,A realistic photo of a scene with three ties.,1,tie,3,3,True,3,True,1,0112_s1.png
+112,A realistic photo of a scene with three ties.,2,tie,3,3,True,3,True,1,0112_s2.png
+112,A realistic photo of a scene with three ties.,3,tie,3,5,False,3,True,1,0112_s3.png
+113,A realistic photo of a scene with four ties.,0,tie,4,5,False,4,True,1,0113_s0.png
+113,A realistic photo of a scene with four ties.,1,tie,4,5,False,4,True,1,0113_s1.png
+113,A realistic photo of a scene with four ties.,2,tie,4,6,False,4,True,1,0113_s2.png
+113,A realistic photo of a scene with four ties.,3,tie,4,5,False,4,True,1,0113_s3.png
+114,A realistic photo of a scene with five ties.,0,tie,5,5,True,5,True,1,0114_s0.png
+114,A realistic photo of a scene with five ties.,1,tie,5,5,True,5,True,1,0114_s1.png
+114,A realistic photo of a scene with five ties.,2,tie,5,6,False,5,True,1,0114_s2.png
+114,A realistic photo of a scene with five ties.,3,tie,5,5,True,5,True,1,0114_s3.png
+115,A realistic photo of a scene with six ties.,0,tie,6,6,True,6,True,1,0115_s0.png
+115,A realistic photo of a scene with six ties.,1,tie,6,8,False,6,True,1,0115_s1.png
+115,A realistic photo of a scene with six ties.,2,tie,6,7,False,6,True,1,0115_s2.png
+115,A realistic photo of a scene with six ties.,3,tie,6,5,False,6,True,1,0115_s3.png
+116,A realistic photo of a scene with seven ties.,0,tie,7,6,False,7,True,1,0116_s0.png
+116,A realistic photo of a scene with seven ties.,1,tie,7,8,False,7,True,1,0116_s1.png
+116,A realistic photo of a scene with seven ties.,2,tie,7,7,True,7,True,1,0116_s2.png
+116,A realistic photo of a scene with seven ties.,3,tie,7,8,False,7,True,1,0116_s3.png
+117,A realistic photo of a scene with eight ties.,0,tie,8,6,False,8,True,1,0117_s0.png
+117,A realistic photo of a scene with eight ties.,1,tie,8,8,True,8,True,1,0117_s1.png
+117,A realistic photo of a scene with eight ties.,2,tie,8,7,False,8,True,1,0117_s2.png
+117,A realistic photo of a scene with eight ties.,3,tie,8,8,True,8,True,1,0117_s3.png
+118,A realistic photo of a scene with nine ties.,0,tie,9,6,False,9,True,1,0118_s0.png
+118,A realistic photo of a scene with nine ties.,1,tie,9,10,False,9,True,1,0118_s1.png
+118,A realistic photo of a scene with nine ties.,2,tie,9,7,False,9,True,1,0118_s2.png
+118,A realistic photo of a scene with nine ties.,3,tie,9,10,False,9,True,1,0118_s3.png
+119,A realistic photo of a scene with ten ties.,0,tie,10,8,False,10,True,1,0119_s0.png
+119,A realistic photo of a scene with ten ties.,1,tie,10,12,False,10,True,1,0119_s1.png
+119,A realistic photo of a scene with ten ties.,2,tie,10,8,False,10,True,1,0119_s2.png
+119,A realistic photo of a scene with ten ties.,3,tie,10,11,False,10,True,1,0119_s3.png
+120,A realistic photo of a scene with one sports ball.,0,sports ball,1,2,False,1,True,1,0120_s0.png
+120,A realistic photo of a scene with one sports ball.,1,sports ball,1,0,False,1,True,1,0120_s1.png
+120,A realistic photo of a scene with one sports ball.,2,sports ball,1,0,False,1,True,1,0120_s2.png
+120,A realistic photo of a scene with one sports ball.,3,sports ball,1,2,False,1,True,1,0120_s3.png
+121,A realistic photo of a scene with two sports balls.,0,sports ball,2,3,False,2,True,1,0121_s0.png
+121,A realistic photo of a scene with two sports balls.,1,sports ball,2,5,False,2,True,1,0121_s1.png
+121,A realistic photo of a scene with two sports balls.,2,sports ball,2,7,False,2,True,1,0121_s2.png
+121,A realistic photo of a scene with two sports balls.,3,sports ball,2,6,False,2,True,1,0121_s3.png
+122,A realistic photo of a scene with three sports balls.,0,sports ball,3,9,False,3,True,1,0122_s0.png
+122,A realistic photo of a scene with three sports balls.,1,sports ball,3,8,False,3,True,1,0122_s1.png
+122,A realistic photo of a scene with three sports balls.,2,sports ball,3,9,False,3,True,1,0122_s2.png
+122,A realistic photo of a scene with three sports balls.,3,sports ball,3,8,False,3,True,1,0122_s3.png
+123,A realistic photo of a scene with four sports balls.,0,sports ball,4,11,False,4,True,1,0123_s0.png
+123,A realistic photo of a scene with four sports balls.,1,sports ball,4,9,False,4,True,1,0123_s1.png
+123,A realistic photo of a scene with four sports balls.,2,sports ball,4,7,False,4,True,1,0123_s2.png
+123,A realistic photo of a scene with four sports balls.,3,sports ball,4,8,False,4,True,1,0123_s3.png
+124,A realistic photo of a scene with five sports balls.,0,sports ball,5,12,False,5,True,1,0124_s0.png
+124,A realistic photo of a scene with five sports balls.,1,sports ball,5,10,False,5,True,1,0124_s1.png
+124,A realistic photo of a scene with five sports balls.,2,sports ball,5,11,False,5,True,1,0124_s2.png
+124,A realistic photo of a scene with five sports balls.,3,sports ball,5,14,False,5,True,1,0124_s3.png
+125,A realistic photo of a scene with six sports balls.,0,sports ball,6,14,False,6,True,1,0125_s0.png
+125,A realistic photo of a scene with six sports balls.,1,sports ball,6,10,False,6,True,1,0125_s1.png
+125,A realistic photo of a scene with six sports balls.,2,sports ball,6,10,False,6,True,1,0125_s2.png
+125,A realistic photo of a scene with six sports balls.,3,sports ball,6,13,False,6,True,1,0125_s3.png
+126,A realistic photo of a scene with seven sports balls.,0,sports ball,7,17,False,7,True,1,0126_s0.png
+126,A realistic photo of a scene with seven sports balls.,1,sports ball,7,12,False,7,True,1,0126_s1.png
+126,A realistic photo of a scene with seven sports balls.,2,sports ball,7,11,False,7,True,1,0126_s2.png
+126,A realistic photo of a scene with seven sports balls.,3,sports ball,7,14,False,7,True,1,0126_s3.png
+127,A realistic photo of a scene with eight sports balls.,0,sports ball,8,16,False,8,True,1,0127_s0.png
+127,A realistic photo of a scene with eight sports balls.,1,sports ball,8,16,False,8,True,1,0127_s1.png
+127,A realistic photo of a scene with eight sports balls.,2,sports ball,8,12,False,8,True,1,0127_s2.png
+127,A realistic photo of a scene with eight sports balls.,3,sports ball,8,15,False,8,True,1,0127_s3.png
+128,A realistic photo of a scene with nine sports balls.,0,sports ball,9,18,False,9,True,1,0128_s0.png
+128,A realistic photo of a scene with nine sports balls.,1,sports ball,9,14,False,9,True,1,0128_s1.png
+128,A realistic photo of a scene with nine sports balls.,2,sports ball,9,15,False,9,True,1,0128_s2.png
+128,A realistic photo of a scene with nine sports balls.,3,sports ball,9,16,False,9,True,1,0128_s3.png
+129,A realistic photo of a scene with ten sports balls.,0,sports ball,10,18,False,10,True,1,0129_s0.png
+129,A realistic photo of a scene with ten sports balls.,1,sports ball,10,18,False,10,True,1,0129_s1.png
+129,A realistic photo of a scene with ten sports balls.,2,sports ball,10,18,False,10,True,1,0129_s2.png
+129,A realistic photo of a scene with ten sports balls.,3,sports ball,10,19,False,10,True,1,0129_s3.png
+130,A realistic photo of a scene with one baseball glove.,0,baseball glove,1,1,True,1,True,1,0130_s0.png
+130,A realistic photo of a scene with one baseball glove.,1,baseball glove,1,1,True,1,True,1,0130_s1.png
+130,A realistic photo of a scene with one baseball glove.,2,baseball glove,1,1,True,1,True,1,0130_s2.png
+130,A realistic photo of a scene with one baseball glove.,3,baseball glove,1,1,True,1,True,1,0130_s3.png
+131,A realistic photo of a scene with two baseball gloves.,0,baseball glove,2,1,False,2,True,1,0131_s0.png
+131,A realistic photo of a scene with two baseball gloves.,1,baseball glove,2,1,False,2,True,1,0131_s1.png
+131,A realistic photo of a scene with two baseball gloves.,2,baseball glove,2,1,False,2,True,1,0131_s2.png
+131,A realistic photo of a scene with two baseball gloves.,3,baseball glove,2,2,True,2,True,1,0131_s3.png
+132,A realistic photo of a scene with three baseball gloves.,0,baseball glove,3,1,False,3,True,1,0132_s0.png
+132,A realistic photo of a scene with three baseball gloves.,1,baseball glove,3,1,False,3,True,1,0132_s1.png
+132,A realistic photo of a scene with three baseball gloves.,2,baseball glove,3,2,False,3,True,1,0132_s2.png
+132,A realistic photo of a scene with three baseball gloves.,3,baseball glove,3,2,False,3,True,1,0132_s3.png
+133,A realistic photo of a scene with four baseball gloves.,0,baseball glove,4,2,False,4,True,1,0133_s0.png
+133,A realistic photo of a scene with four baseball gloves.,1,baseball glove,4,2,False,4,True,1,0133_s1.png
+133,A realistic photo of a scene with four baseball gloves.,2,baseball glove,4,4,True,4,True,1,0133_s2.png
+133,A realistic photo of a scene with four baseball gloves.,3,baseball glove,4,2,False,4,True,1,0133_s3.png
+134,A realistic photo of a scene with five baseball gloves.,0,baseball glove,5,3,False,5,True,1,0134_s0.png
+134,A realistic photo of a scene with five baseball gloves.,1,baseball glove,5,2,False,5,True,1,0134_s1.png
+134,A realistic photo of a scene with five baseball gloves.,2,baseball glove,5,5,True,5,True,1,0134_s2.png
+134,A realistic photo of a scene with five baseball gloves.,3,baseball glove,5,1,False,5,True,1,0134_s3.png
+135,A realistic photo of a scene with six baseball gloves.,0,baseball glove,6,5,False,6,True,1,0135_s0.png
+135,A realistic photo of a scene with six baseball gloves.,1,baseball glove,6,6,True,6,True,1,0135_s1.png
+135,A realistic photo of a scene with six baseball gloves.,2,baseball glove,6,4,False,6,True,1,0135_s2.png
+135,A realistic photo of a scene with six baseball gloves.,3,baseball glove,6,4,False,6,True,1,0135_s3.png
+136,A realistic photo of a scene with seven baseball gloves.,0,baseball glove,7,2,False,7,True,1,0136_s0.png
+136,A realistic photo of a scene with seven baseball gloves.,1,baseball glove,7,7,True,7,True,1,0136_s1.png
+136,A realistic photo of a scene with seven baseball gloves.,2,baseball glove,7,6,False,7,True,1,0136_s2.png
+136,A realistic photo of a scene with seven baseball gloves.,3,baseball glove,7,4,False,7,True,1,0136_s3.png
+137,A realistic photo of a scene with eight baseball gloves.,0,baseball glove,8,6,False,8,True,1,0137_s0.png
+137,A realistic photo of a scene with eight baseball gloves.,1,baseball glove,8,7,False,8,True,1,0137_s1.png
+137,A realistic photo of a scene with eight baseball gloves.,2,baseball glove,8,5,False,8,True,1,0137_s2.png
+137,A realistic photo of a scene with eight baseball gloves.,3,baseball glove,8,5,False,8,True,1,0137_s3.png
+138,A realistic photo of a scene with nine baseball gloves.,0,baseball glove,9,4,False,9,True,1,0138_s0.png
+138,A realistic photo of a scene with nine baseball gloves.,1,baseball glove,9,8,False,9,True,1,0138_s1.png
+138,A realistic photo of a scene with nine baseball gloves.,2,baseball glove,9,6,False,9,True,1,0138_s2.png
+138,A realistic photo of a scene with nine baseball gloves.,3,baseball glove,9,4,False,9,True,1,0138_s3.png
+139,A realistic photo of a scene with ten baseball gloves.,0,baseball glove,10,6,False,10,True,1,0139_s0.png
+139,A realistic photo of a scene with ten baseball gloves.,1,baseball glove,10,7,False,10,True,1,0139_s1.png
+139,A realistic photo of a scene with ten baseball gloves.,2,baseball glove,10,5,False,10,True,1,0139_s2.png
+139,A realistic photo of a scene with ten baseball gloves.,3,baseball glove,10,3,False,10,True,1,0139_s3.png
+140,A realistic photo of a scene with one cup.,0,cup,1,1,True,1,True,1,0140_s0.png
+140,A realistic photo of a scene with one cup.,1,cup,1,1,True,1,True,1,0140_s1.png
+140,A realistic photo of a scene with one cup.,2,cup,1,1,True,1,True,1,0140_s2.png
+140,A realistic photo of a scene with one cup.,3,cup,1,1,True,1,True,1,0140_s3.png
+141,A realistic photo of a scene with two cups.,0,cup,2,2,True,2,True,1,0141_s0.png
+141,A realistic photo of a scene with two cups.,1,cup,2,2,True,2,True,1,0141_s1.png
+141,A realistic photo of a scene with two cups.,2,cup,2,2,True,2,True,1,0141_s2.png
+141,A realistic photo of a scene with two cups.,3,cup,2,2,True,2,True,1,0141_s3.png
+142,A realistic photo of a scene with three cups.,0,cup,3,3,True,3,True,1,0142_s0.png
+142,A realistic photo of a scene with three cups.,1,cup,3,3,True,3,True,1,0142_s1.png
+142,A realistic photo of a scene with three cups.,2,cup,3,3,True,3,True,1,0142_s2.png
+142,A realistic photo of a scene with three cups.,3,cup,3,2,False,3,True,1,0142_s3.png
+143,A realistic photo of a scene with four cups.,0,cup,4,4,True,4,True,1,0143_s0.png
+143,A realistic photo of a scene with four cups.,1,cup,4,4,True,4,True,1,0143_s1.png
+143,A realistic photo of a scene with four cups.,2,cup,4,4,True,4,True,1,0143_s2.png
+143,A realistic photo of a scene with four cups.,3,cup,4,3,False,4,True,1,0143_s3.png
+144,A realistic photo of a scene with five cups.,0,cup,5,6,False,5,True,1,0144_s0.png
+144,A realistic photo of a scene with five cups.,1,cup,5,5,True,5,True,1,0144_s1.png
+144,A realistic photo of a scene with five cups.,2,cup,5,6,False,5,True,1,0144_s2.png
+144,A realistic photo of a scene with five cups.,3,cup,5,4,False,5,True,1,0144_s3.png
+145,A realistic photo of a scene with six cups.,0,cup,6,6,True,6,True,1,0145_s0.png
+145,A realistic photo of a scene with six cups.,1,cup,6,6,True,6,True,1,0145_s1.png
+145,A realistic photo of a scene with six cups.,2,cup,6,6,True,6,True,1,0145_s2.png
+145,A realistic photo of a scene with six cups.,3,cup,6,5,False,6,True,1,0145_s3.png
+146,A realistic photo of a scene with seven cups.,0,cup,7,7,True,7,True,1,0146_s0.png
+146,A realistic photo of a scene with seven cups.,1,cup,7,7,True,7,True,1,0146_s1.png
+146,A realistic photo of a scene with seven cups.,2,cup,7,6,False,7,True,1,0146_s2.png
+146,A realistic photo of a scene with seven cups.,3,cup,7,5,False,7,True,1,0146_s3.png
+147,A realistic photo of a scene with eight cups.,0,cup,8,8,True,8,True,1,0147_s0.png
+147,A realistic photo of a scene with eight cups.,1,cup,8,7,False,8,True,1,0147_s1.png
+147,A realistic photo of a scene with eight cups.,2,cup,8,9,False,8,True,1,0147_s2.png
+147,A realistic photo of a scene with eight cups.,3,cup,8,6,False,8,True,1,0147_s3.png
+148,A realistic photo of a scene with nine cups.,0,cup,9,13,False,9,True,1,0148_s0.png
+148,A realistic photo of a scene with nine cups.,1,cup,9,8,False,9,True,1,0148_s1.png
+148,A realistic photo of a scene with nine cups.,2,cup,9,11,False,9,True,1,0148_s2.png
+148,A realistic photo of a scene with nine cups.,3,cup,9,7,False,9,True,1,0148_s3.png
+149,A realistic photo of a scene with ten cups.,0,cup,10,13,False,10,True,1,0149_s0.png
+149,A realistic photo of a scene with ten cups.,1,cup,10,12,False,10,True,1,0149_s1.png
+149,A realistic photo of a scene with ten cups.,2,cup,10,13,False,10,True,1,0149_s2.png
+149,A realistic photo of a scene with ten cups.,3,cup,10,12,False,10,True,1,0149_s3.png
+150,A realistic photo of a scene with one bowl.,0,bowl,1,1,True,1,True,1,0150_s0.png
+150,A realistic photo of a scene with one bowl.,1,bowl,1,1,True,1,True,1,0150_s1.png
+150,A realistic photo of a scene with one bowl.,2,bowl,1,1,True,1,True,1,0150_s2.png
+150,A realistic photo of a scene with one bowl.,3,bowl,1,1,True,1,True,1,0150_s3.png
+151,A realistic photo of a scene with two bowls.,0,bowl,2,2,True,2,True,1,0151_s0.png
+151,A realistic photo of a scene with two bowls.,1,bowl,2,2,True,2,True,1,0151_s1.png
+151,A realistic photo of a scene with two bowls.,2,bowl,2,2,True,2,True,1,0151_s2.png
+151,A realistic photo of a scene with two bowls.,3,bowl,2,2,True,2,True,1,0151_s3.png
+152,A realistic photo of a scene with three bowls.,0,bowl,3,3,True,3,True,1,0152_s0.png
+152,A realistic photo of a scene with three bowls.,1,bowl,3,3,True,3,True,1,0152_s1.png
+152,A realistic photo of a scene with three bowls.,2,bowl,3,4,False,3,True,1,0152_s2.png
+152,A realistic photo of a scene with three bowls.,3,bowl,3,3,True,3,True,1,0152_s3.png
+153,A realistic photo of a scene with four bowls.,0,bowl,4,5,False,4,True,1,0153_s0.png
+153,A realistic photo of a scene with four bowls.,1,bowl,4,4,True,4,True,1,0153_s1.png
+153,A realistic photo of a scene with four bowls.,2,bowl,4,4,True,4,True,1,0153_s2.png
+153,A realistic photo of a scene with four bowls.,3,bowl,4,6,False,4,True,1,0153_s3.png
+154,A realistic photo of a scene with five bowls.,0,bowl,5,6,False,5,True,1,0154_s0.png
+154,A realistic photo of a scene with five bowls.,1,bowl,5,6,False,5,True,1,0154_s1.png
+154,A realistic photo of a scene with five bowls.,2,bowl,5,6,False,5,True,1,0154_s2.png
+154,A realistic photo of a scene with five bowls.,3,bowl,5,6,False,5,True,1,0154_s3.png
+155,A realistic photo of a scene with six bowls.,0,bowl,6,6,True,6,True,1,0155_s0.png
+155,A realistic photo of a scene with six bowls.,1,bowl,6,7,False,6,True,1,0155_s1.png
+155,A realistic photo of a scene with six bowls.,2,bowl,6,6,True,6,True,1,0155_s2.png
+155,A realistic photo of a scene with six bowls.,3,bowl,6,6,True,6,True,1,0155_s3.png
+156,A realistic photo of a scene with seven bowls.,0,bowl,7,8,False,7,True,1,0156_s0.png
+156,A realistic photo of a scene with seven bowls.,1,bowl,7,7,True,7,True,1,0156_s1.png
+156,A realistic photo of a scene with seven bowls.,2,bowl,7,9,False,7,True,1,0156_s2.png
+156,A realistic photo of a scene with seven bowls.,3,bowl,7,6,False,7,True,1,0156_s3.png
+157,A realistic photo of a scene with eight bowls.,0,bowl,8,9,False,8,True,1,0157_s0.png
+157,A realistic photo of a scene with eight bowls.,1,bowl,8,8,True,8,True,1,0157_s1.png
+157,A realistic photo of a scene with eight bowls.,2,bowl,8,11,False,8,True,1,0157_s2.png
+157,A realistic photo of a scene with eight bowls.,3,bowl,8,8,True,8,True,1,0157_s3.png
+158,A realistic photo of a scene with nine bowls.,0,bowl,9,16,False,9,True,1,0158_s0.png
+158,A realistic photo of a scene with nine bowls.,1,bowl,9,10,False,9,True,1,0158_s1.png
+158,A realistic photo of a scene with nine bowls.,2,bowl,9,12,False,9,True,1,0158_s2.png
+158,A realistic photo of a scene with nine bowls.,3,bowl,9,9,True,9,True,1,0158_s3.png
+159,A realistic photo of a scene with ten bowls.,0,bowl,10,19,False,10,True,1,0159_s0.png
+159,A realistic photo of a scene with ten bowls.,1,bowl,10,12,False,10,True,1,0159_s1.png
+159,A realistic photo of a scene with ten bowls.,2,bowl,10,15,False,10,True,1,0159_s2.png
+159,A realistic photo of a scene with ten bowls.,3,bowl,10,11,False,10,True,1,0159_s3.png
+160,A realistic photo of a scene with one apple.,0,apple,1,0,False,1,True,1,0160_s0.png
+160,A realistic photo of a scene with one apple.,1,apple,1,0,False,1,True,1,0160_s1.png
+160,A realistic photo of a scene with one apple.,2,apple,1,0,False,1,True,1,0160_s2.png
+160,A realistic photo of a scene with one apple.,3,apple,1,0,False,1,True,1,0160_s3.png
+161,A realistic photo of a scene with two apples.,0,apple,2,2,True,2,True,1,0161_s0.png
+161,A realistic photo of a scene with two apples.,1,apple,2,2,True,2,True,1,0161_s1.png
+161,A realistic photo of a scene with two apples.,2,apple,2,3,False,2,True,1,0161_s2.png
+161,A realistic photo of a scene with two apples.,3,apple,2,3,False,2,True,1,0161_s3.png
+162,A realistic photo of a scene with three apples.,0,apple,3,5,False,3,True,1,0162_s0.png
+162,A realistic photo of a scene with three apples.,1,apple,3,3,True,3,True,1,0162_s1.png
+162,A realistic photo of a scene with three apples.,2,apple,3,5,False,3,True,1,0162_s2.png
+162,A realistic photo of a scene with three apples.,3,apple,3,5,False,3,True,1,0162_s3.png
+163,A realistic photo of a scene with four apples.,0,apple,4,5,False,4,True,1,0163_s0.png
+163,A realistic photo of a scene with four apples.,1,apple,4,6,False,4,True,1,0163_s1.png
+163,A realistic photo of a scene with four apples.,2,apple,4,5,False,4,True,1,0163_s2.png
+163,A realistic photo of a scene with four apples.,3,apple,4,7,False,4,True,1,0163_s3.png
+164,A realistic photo of a scene with five apples.,0,apple,5,5,True,5,True,1,0164_s0.png
+164,A realistic photo of a scene with five apples.,1,apple,5,6,False,5,True,1,0164_s1.png
+164,A realistic photo of a scene with five apples.,2,apple,5,5,True,5,True,1,0164_s2.png
+164,A realistic photo of a scene with five apples.,3,apple,5,6,False,5,True,1,0164_s3.png
+165,A realistic photo of a scene with six apples.,0,apple,6,6,True,6,True,1,0165_s0.png
+165,A realistic photo of a scene with six apples.,1,apple,6,5,False,6,True,1,0165_s1.png
+165,A realistic photo of a scene with six apples.,2,apple,6,5,False,6,True,1,0165_s2.png
+165,A realistic photo of a scene with six apples.,3,apple,6,8,False,6,True,1,0165_s3.png
+166,A realistic photo of a scene with seven apples.,0,apple,7,9,False,7,True,1,0166_s0.png
+166,A realistic photo of a scene with seven apples.,1,apple,7,6,False,7,True,1,0166_s1.png
+166,A realistic photo of a scene with seven apples.,2,apple,7,6,False,7,True,1,0166_s2.png
+166,A realistic photo of a scene with seven apples.,3,apple,7,8,False,7,True,1,0166_s3.png
+167,A realistic photo of a scene with eight apples.,0,apple,8,10,False,8,True,1,0167_s0.png
+167,A realistic photo of a scene with eight apples.,1,apple,8,8,True,8,True,1,0167_s1.png
+167,A realistic photo of a scene with eight apples.,2,apple,8,6,False,8,True,1,0167_s2.png
+167,A realistic photo of a scene with eight apples.,3,apple,8,8,True,8,True,1,0167_s3.png
+168,A realistic photo of a scene with nine apples.,0,apple,9,11,False,9,True,1,0168_s0.png
+168,A realistic photo of a scene with nine apples.,1,apple,9,7,False,9,True,1,0168_s1.png
+168,A realistic photo of a scene with nine apples.,2,apple,9,6,False,9,True,1,0168_s2.png
+168,A realistic photo of a scene with nine apples.,3,apple,9,7,False,9,True,1,0168_s3.png
+169,A realistic photo of a scene with ten apples.,0,apple,10,12,False,10,True,1,0169_s0.png
+169,A realistic photo of a scene with ten apples.,1,apple,10,8,False,10,True,1,0169_s1.png
+169,A realistic photo of a scene with ten apples.,2,apple,10,10,True,10,True,1,0169_s2.png
+169,A realistic photo of a scene with ten apples.,3,apple,10,6,False,10,True,1,0169_s3.png
+170,A realistic photo of a scene with one donut.,0,donut,1,2,False,1,True,1,0170_s0.png
+170,A realistic photo of a scene with one donut.,1,donut,1,1,True,1,True,1,0170_s1.png
+170,A realistic photo of a scene with one donut.,2,donut,1,1,True,1,True,1,0170_s2.png
+170,A realistic photo of a scene with one donut.,3,donut,1,4,False,1,True,1,0170_s3.png
+171,A realistic photo of a scene with two donuts.,0,donut,2,4,False,2,True,1,0171_s0.png
+171,A realistic photo of a scene with two donuts.,1,donut,2,2,True,2,True,1,0171_s1.png
+171,A realistic photo of a scene with two donuts.,2,donut,2,4,False,2,True,1,0171_s2.png
+171,A realistic photo of a scene with two donuts.,3,donut,2,3,False,2,True,1,0171_s3.png
+172,A realistic photo of a scene with three donuts.,0,donut,3,4,False,3,True,1,0172_s0.png
+172,A realistic photo of a scene with three donuts.,1,donut,3,4,False,3,True,1,0172_s1.png
+172,A realistic photo of a scene with three donuts.,2,donut,3,5,False,3,True,1,0172_s2.png
+172,A realistic photo of a scene with three donuts.,3,donut,3,4,False,3,True,1,0172_s3.png
+173,A realistic photo of a scene with four donuts.,0,donut,4,4,True,4,True,1,0173_s0.png
+173,A realistic photo of a scene with four donuts.,1,donut,4,7,False,4,True,1,0173_s1.png
+173,A realistic photo of a scene with four donuts.,2,donut,4,6,False,4,True,1,0173_s2.png
+173,A realistic photo of a scene with four donuts.,3,donut,4,5,False,4,True,1,0173_s3.png
+174,A realistic photo of a scene with five donuts.,0,donut,5,7,False,5,True,1,0174_s0.png
+174,A realistic photo of a scene with five donuts.,1,donut,5,7,False,5,True,1,0174_s1.png
+174,A realistic photo of a scene with five donuts.,2,donut,5,7,False,5,True,1,0174_s2.png
+174,A realistic photo of a scene with five donuts.,3,donut,5,6,False,5,True,1,0174_s3.png
+175,A realistic photo of a scene with six donuts.,0,donut,6,8,False,6,True,1,0175_s0.png
+175,A realistic photo of a scene with six donuts.,1,donut,6,7,False,6,True,1,0175_s1.png
+175,A realistic photo of a scene with six donuts.,2,donut,6,8,False,6,True,1,0175_s2.png
+175,A realistic photo of a scene with six donuts.,3,donut,6,7,False,6,True,1,0175_s3.png
+176,A realistic photo of a scene with seven donuts.,0,donut,7,10,False,7,True,1,0176_s0.png
+176,A realistic photo of a scene with seven donuts.,1,donut,7,8,False,7,True,1,0176_s1.png
+176,A realistic photo of a scene with seven donuts.,2,donut,7,9,False,7,True,1,0176_s2.png
+176,A realistic photo of a scene with seven donuts.,3,donut,7,10,False,7,True,1,0176_s3.png
+177,A realistic photo of a scene with eight donuts.,0,donut,8,9,False,8,True,1,0177_s0.png
+177,A realistic photo of a scene with eight donuts.,1,donut,8,8,True,8,True,1,0177_s1.png
+177,A realistic photo of a scene with eight donuts.,2,donut,8,8,True,8,True,1,0177_s2.png
+177,A realistic photo of a scene with eight donuts.,3,donut,8,11,False,8,True,1,0177_s3.png
+178,A realistic photo of a scene with nine donuts.,0,donut,9,13,False,9,True,1,0178_s0.png
+178,A realistic photo of a scene with nine donuts.,1,donut,9,8,False,9,True,1,0178_s1.png
+178,A realistic photo of a scene with nine donuts.,2,donut,9,10,False,9,True,1,0178_s2.png
+178,A realistic photo of a scene with nine donuts.,3,donut,9,10,False,9,True,1,0178_s3.png
+179,A realistic photo of a scene with ten donuts.,0,donut,10,13,False,10,True,1,0179_s0.png
+179,A realistic photo of a scene with ten donuts.,1,donut,10,10,True,10,True,1,0179_s1.png
+179,A realistic photo of a scene with ten donuts.,2,donut,10,12,False,10,True,1,0179_s2.png
+179,A realistic photo of a scene with ten donuts.,3,donut,10,13,False,10,True,1,0179_s3.png
+180,A realistic photo of a scene with one cell phone.,0,cell phone,1,1,True,1,True,1,0180_s0.png
+180,A realistic photo of a scene with one cell phone.,1,cell phone,1,2,False,1,True,1,0180_s1.png
+180,A realistic photo of a scene with one cell phone.,2,cell phone,1,1,True,1,True,1,0180_s2.png
+180,A realistic photo of a scene with one cell phone.,3,cell phone,1,1,True,1,True,1,0180_s3.png
+181,A realistic photo of a scene with two cell phones.,0,cell phone,2,2,True,2,True,1,0181_s0.png
+181,A realistic photo of a scene with two cell phones.,1,cell phone,2,2,True,2,True,1,0181_s1.png
+181,A realistic photo of a scene with two cell phones.,2,cell phone,2,2,True,2,True,1,0181_s2.png
+181,A realistic photo of a scene with two cell phones.,3,cell phone,2,2,True,2,True,1,0181_s3.png
+182,A realistic photo of a scene with three cell phones.,0,cell phone,3,4,False,3,True,1,0182_s0.png
+182,A realistic photo of a scene with three cell phones.,1,cell phone,3,3,True,3,True,1,0182_s1.png
+182,A realistic photo of a scene with three cell phones.,2,cell phone,3,2,False,3,True,1,0182_s2.png
+182,A realistic photo of a scene with three cell phones.,3,cell phone,3,3,True,3,True,1,0182_s3.png
+183,A realistic photo of a scene with four cell phones.,0,cell phone,4,6,False,4,True,1,0183_s0.png
+183,A realistic photo of a scene with four cell phones.,1,cell phone,4,4,True,4,True,1,0183_s1.png
+183,A realistic photo of a scene with four cell phones.,2,cell phone,4,7,False,4,True,1,0183_s2.png
+183,A realistic photo of a scene with four cell phones.,3,cell phone,4,4,True,4,True,1,0183_s3.png
+184,A realistic photo of a scene with five cell phones.,0,cell phone,5,6,False,5,True,1,0184_s0.png
+184,A realistic photo of a scene with five cell phones.,1,cell phone,5,5,True,5,True,1,0184_s1.png
+184,A realistic photo of a scene with five cell phones.,2,cell phone,5,6,False,5,True,1,0184_s2.png
+184,A realistic photo of a scene with five cell phones.,3,cell phone,5,5,True,5,True,1,0184_s3.png
+185,A realistic photo of a scene with six cell phones.,0,cell phone,6,9,False,6,True,1,0185_s0.png
+185,A realistic photo of a scene with six cell phones.,1,cell phone,6,7,False,6,True,1,0185_s1.png
+185,A realistic photo of a scene with six cell phones.,2,cell phone,6,10,False,6,True,1,0185_s2.png
+185,A realistic photo of a scene with six cell phones.,3,cell phone,6,7,False,6,True,1,0185_s3.png
+186,A realistic photo of a scene with seven cell phones.,0,cell phone,7,10,False,7,True,1,0186_s0.png
+186,A realistic photo of a scene with seven cell phones.,1,cell phone,7,12,False,7,True,1,0186_s1.png
+186,A realistic photo of a scene with seven cell phones.,2,cell phone,7,13,False,7,True,1,0186_s2.png
+186,A realistic photo of a scene with seven cell phones.,3,cell phone,7,10,False,7,True,1,0186_s3.png
+187,A realistic photo of a scene with eight cell phones.,0,cell phone,8,10,False,8,True,1,0187_s0.png
+187,A realistic photo of a scene with eight cell phones.,1,cell phone,8,18,False,8,True,1,0187_s1.png
+187,A realistic photo of a scene with eight cell phones.,2,cell phone,8,17,False,8,True,1,0187_s2.png
+187,A realistic photo of a scene with eight cell phones.,3,cell phone,8,15,False,8,True,1,0187_s3.png
+188,A realistic photo of a scene with nine cell phones.,0,cell phone,9,10,False,9,True,1,0188_s0.png
+188,A realistic photo of a scene with nine cell phones.,1,cell phone,9,18,False,9,True,1,0188_s1.png
+188,A realistic photo of a scene with nine cell phones.,2,cell phone,9,17,False,9,True,1,0188_s2.png
+188,A realistic photo of a scene with nine cell phones.,3,cell phone,9,18,False,9,True,1,0188_s3.png
+189,A realistic photo of a scene with ten cell phones.,0,cell phone,10,19,False,10,True,1,0189_s0.png
+189,A realistic photo of a scene with ten cell phones.,1,cell phone,10,23,False,10,True,1,0189_s1.png
+189,A realistic photo of a scene with ten cell phones.,2,cell phone,10,20,False,10,True,1,0189_s2.png
+189,A realistic photo of a scene with ten cell phones.,3,cell phone,10,20,False,10,True,1,0189_s3.png
+190,A realistic photo of a scene with one clock.,0,clock,1,3,False,1,True,1,0190_s0.png
+190,A realistic photo of a scene with one clock.,1,clock,1,1,True,1,True,1,0190_s1.png
+190,A realistic photo of a scene with one clock.,2,clock,1,1,True,1,True,1,0190_s2.png
+190,A realistic photo of a scene with one clock.,3,clock,1,1,True,1,True,1,0190_s3.png
+191,A realistic photo of a scene with two clocks.,0,clock,2,4,False,2,True,1,0191_s0.png
+191,A realistic photo of a scene with two clocks.,1,clock,2,3,False,2,True,1,0191_s1.png
+191,A realistic photo of a scene with two clocks.,2,clock,2,4,False,2,True,1,0191_s2.png
+191,A realistic photo of a scene with two clocks.,3,clock,2,2,True,2,True,1,0191_s3.png
+192,A realistic photo of a scene with three clocks.,0,clock,3,5,False,3,True,1,0192_s0.png
+192,A realistic photo of a scene with three clocks.,1,clock,3,3,True,3,True,1,0192_s1.png
+192,A realistic photo of a scene with three clocks.,2,clock,3,5,False,3,True,1,0192_s2.png
+192,A realistic photo of a scene with three clocks.,3,clock,3,8,False,3,True,1,0192_s3.png
+193,A realistic photo of a scene with four clocks.,0,clock,4,6,False,4,True,1,0193_s0.png
+193,A realistic photo of a scene with four clocks.,1,clock,4,7,False,4,True,1,0193_s1.png
+193,A realistic photo of a scene with four clocks.,2,clock,4,6,False,4,True,1,0193_s2.png
+193,A realistic photo of a scene with four clocks.,3,clock,4,6,False,4,True,1,0193_s3.png
+194,A realistic photo of a scene with five clocks.,0,clock,5,8,False,5,True,1,0194_s0.png
+194,A realistic photo of a scene with five clocks.,1,clock,5,7,False,5,True,1,0194_s1.png
+194,A realistic photo of a scene with five clocks.,2,clock,5,11,False,5,True,1,0194_s2.png
+194,A realistic photo of a scene with five clocks.,3,clock,5,10,False,5,True,1,0194_s3.png
+195,A realistic photo of a scene with six clocks.,0,clock,6,14,False,6,True,1,0195_s0.png
+195,A realistic photo of a scene with six clocks.,1,clock,6,12,False,6,True,1,0195_s1.png
+195,A realistic photo of a scene with six clocks.,2,clock,6,10,False,6,True,1,0195_s2.png
+195,A realistic photo of a scene with six clocks.,3,clock,6,7,False,6,True,1,0195_s3.png
+196,A realistic photo of a scene with seven clocks.,0,clock,7,11,False,7,True,1,0196_s0.png
+196,A realistic photo of a scene with seven clocks.,1,clock,7,11,False,7,True,1,0196_s1.png
+196,A realistic photo of a scene with seven clocks.,2,clock,7,10,False,7,True,1,0196_s2.png
+196,A realistic photo of a scene with seven clocks.,3,clock,7,10,False,7,True,1,0196_s3.png
+197,A realistic photo of a scene with eight clocks.,0,clock,8,14,False,8,True,1,0197_s0.png
+197,A realistic photo of a scene with eight clocks.,1,clock,8,12,False,8,True,1,0197_s1.png
+197,A realistic photo of a scene with eight clocks.,2,clock,8,12,False,8,True,1,0197_s2.png
+197,A realistic photo of a scene with eight clocks.,3,clock,8,9,False,8,True,1,0197_s3.png
+198,A realistic photo of a scene with nine clocks.,0,clock,9,19,False,9,True,1,0198_s0.png
+198,A realistic photo of a scene with nine clocks.,1,clock,9,9,True,9,True,1,0198_s1.png
+198,A realistic photo of a scene with nine clocks.,2,clock,9,6,False,9,True,1,0198_s2.png
+198,A realistic photo of a scene with nine clocks.,3,clock,9,12,False,9,True,1,0198_s3.png
+199,A realistic photo of a scene with ten clocks.,0,clock,10,16,False,10,True,1,0199_s0.png
+199,A realistic photo of a scene with ten clocks.,1,clock,10,7,False,10,True,1,0199_s1.png
+199,A realistic photo of a scene with ten clocks.,2,clock,10,8,False,10,True,1,0199_s2.png
+199,A realistic photo of a scene with ten clocks.,3,clock,10,12,False,10,True,1,0199_s3.png
+200,A realistic photo of a scene with one bicycle.,0,bicycle,1,1,True,1,True,1,0200_s0.png
+200,A realistic photo of a scene with one bicycle.,1,bicycle,1,1,True,1,True,1,0200_s1.png
+200,A realistic photo of a scene with one bicycle.,2,bicycle,1,1,True,1,True,1,0200_s2.png
+200,A realistic photo of a scene with one bicycle.,3,bicycle,1,1,True,1,True,1,0200_s3.png
+201,A realistic photo of a scene with two bicycles.,0,bicycle,2,1,False,2,True,1,0201_s0.png
+201,A realistic photo of a scene with two bicycles.,1,bicycle,2,2,True,2,True,1,0201_s1.png
+201,A realistic photo of a scene with two bicycles.,2,bicycle,2,2,True,2,True,1,0201_s2.png
+201,A realistic photo of a scene with two bicycles.,3,bicycle,2,1,False,2,True,1,0201_s3.png
+202,A realistic photo of a scene with three bicycles.,0,bicycle,3,2,False,3,True,1,0202_s0.png
+202,A realistic photo of a scene with three bicycles.,1,bicycle,3,2,False,3,True,1,0202_s1.png
+202,A realistic photo of a scene with three bicycles.,2,bicycle,3,2,False,3,True,1,0202_s2.png
+202,A realistic photo of a scene with three bicycles.,3,bicycle,3,2,False,3,True,1,0202_s3.png
+203,A realistic photo of a scene with four bicycles.,0,bicycle,4,4,True,4,True,1,0203_s0.png
+203,A realistic photo of a scene with four bicycles.,1,bicycle,4,3,False,4,True,1,0203_s1.png
+203,A realistic photo of a scene with four bicycles.,2,bicycle,4,4,True,4,True,1,0203_s2.png
+203,A realistic photo of a scene with four bicycles.,3,bicycle,4,3,False,4,True,1,0203_s3.png
+204,A realistic photo of a scene with five bicycles.,0,bicycle,5,3,False,5,True,1,0204_s0.png
+204,A realistic photo of a scene with five bicycles.,1,bicycle,5,4,False,5,True,1,0204_s1.png
+204,A realistic photo of a scene with five bicycles.,2,bicycle,5,4,False,5,True,1,0204_s2.png
+204,A realistic photo of a scene with five bicycles.,3,bicycle,5,4,False,5,True,1,0204_s3.png
+205,A realistic photo of a scene with six bicycles.,0,bicycle,6,4,False,6,True,1,0205_s0.png
+205,A realistic photo of a scene with six bicycles.,1,bicycle,6,5,False,6,True,1,0205_s1.png
+205,A realistic photo of a scene with six bicycles.,2,bicycle,6,4,False,6,True,1,0205_s2.png
+205,A realistic photo of a scene with six bicycles.,3,bicycle,6,3,False,6,True,1,0205_s3.png
+206,A realistic photo of a scene with seven bicycles.,0,bicycle,7,4,False,7,True,1,0206_s0.png
+206,A realistic photo of a scene with seven bicycles.,1,bicycle,7,8,False,7,True,1,0206_s1.png
+206,A realistic photo of a scene with seven bicycles.,2,bicycle,7,3,False,7,True,1,0206_s2.png
+206,A realistic photo of a scene with seven bicycles.,3,bicycle,7,3,False,7,True,1,0206_s3.png
+207,A realistic photo of a scene with eight bicycles.,0,bicycle,8,6,False,8,True,1,0207_s0.png
+207,A realistic photo of a scene with eight bicycles.,1,bicycle,8,8,True,8,True,1,0207_s1.png
+207,A realistic photo of a scene with eight bicycles.,2,bicycle,8,2,False,8,True,1,0207_s2.png
+207,A realistic photo of a scene with eight bicycles.,3,bicycle,8,3,False,8,True,1,0207_s3.png
+208,A realistic photo of a scene with nine bicycles.,0,bicycle,9,8,False,9,True,1,0208_s0.png
+208,A realistic photo of a scene with nine bicycles.,1,bicycle,9,10,False,9,True,1,0208_s1.png
+208,A realistic photo of a scene with nine bicycles.,2,bicycle,9,5,False,9,True,1,0208_s2.png
+208,A realistic photo of a scene with nine bicycles.,3,bicycle,9,6,False,9,True,1,0208_s3.png
+209,A realistic photo of a scene with ten bicycles.,0,bicycle,10,4,False,10,True,1,0209_s0.png
+209,A realistic photo of a scene with ten bicycles.,1,bicycle,10,9,False,10,True,1,0209_s1.png
+209,A realistic photo of a scene with ten bicycles.,2,bicycle,10,1,False,10,True,1,0209_s2.png
+209,A realistic photo of a scene with ten bicycles.,3,bicycle,10,4,False,10,True,1,0209_s3.png
+210,A realistic photo of a scene with one motorcycle.,0,motorcycle,1,1,True,1,True,1,0210_s0.png
+210,A realistic photo of a scene with one motorcycle.,1,motorcycle,1,1,True,1,True,1,0210_s1.png
+210,A realistic photo of a scene with one motorcycle.,2,motorcycle,1,1,True,1,True,1,0210_s2.png
+210,A realistic photo of a scene with one motorcycle.,3,motorcycle,1,1,True,1,True,1,0210_s3.png
+211,A realistic photo of a scene with two motorcycles.,0,motorcycle,2,2,True,2,True,1,0211_s0.png
+211,A realistic photo of a scene with two motorcycles.,1,motorcycle,2,2,True,2,True,1,0211_s1.png
+211,A realistic photo of a scene with two motorcycles.,2,motorcycle,2,1,False,2,True,1,0211_s2.png
+211,A realistic photo of a scene with two motorcycles.,3,motorcycle,2,1,False,2,True,1,0211_s3.png
+212,A realistic photo of a scene with three motorcycles.,0,motorcycle,3,3,True,3,True,1,0212_s0.png
+212,A realistic photo of a scene with three motorcycles.,1,motorcycle,3,2,False,3,True,1,0212_s1.png
+212,A realistic photo of a scene with three motorcycles.,2,motorcycle,3,2,False,3,True,1,0212_s2.png
+212,A realistic photo of a scene with three motorcycles.,3,motorcycle,3,3,True,3,True,1,0212_s3.png
+213,A realistic photo of a scene with four motorcycles.,0,motorcycle,4,3,False,4,True,1,0213_s0.png
+213,A realistic photo of a scene with four motorcycles.,1,motorcycle,4,4,True,4,True,1,0213_s1.png
+213,A realistic photo of a scene with four motorcycles.,2,motorcycle,4,2,False,4,True,1,0213_s2.png
+213,A realistic photo of a scene with four motorcycles.,3,motorcycle,4,3,False,4,True,1,0213_s3.png
+214,A realistic photo of a scene with five motorcycles.,0,motorcycle,5,3,False,5,True,1,0214_s0.png
+214,A realistic photo of a scene with five motorcycles.,1,motorcycle,5,3,False,5,True,1,0214_s1.png
+214,A realistic photo of a scene with five motorcycles.,2,motorcycle,5,3,False,5,True,1,0214_s2.png
+214,A realistic photo of a scene with five motorcycles.,3,motorcycle,5,5,True,5,True,1,0214_s3.png
+215,A realistic photo of a scene with six motorcycles.,0,motorcycle,6,3,False,6,True,1,0215_s0.png
+215,A realistic photo of a scene with six motorcycles.,1,motorcycle,6,6,True,6,True,1,0215_s1.png
+215,A realistic photo of a scene with six motorcycles.,2,motorcycle,6,3,False,6,True,1,0215_s2.png
+215,A realistic photo of a scene with six motorcycles.,3,motorcycle,6,4,False,6,True,1,0215_s3.png
+216,A realistic photo of a scene with seven motorcycles.,0,motorcycle,7,3,False,7,True,1,0216_s0.png
+216,A realistic photo of a scene with seven motorcycles.,1,motorcycle,7,7,True,7,True,1,0216_s1.png
+216,A realistic photo of a scene with seven motorcycles.,2,motorcycle,7,3,False,7,True,1,0216_s2.png
+216,A realistic photo of a scene with seven motorcycles.,3,motorcycle,7,4,False,7,True,1,0216_s3.png
+217,A realistic photo of a scene with eight motorcycles.,0,motorcycle,8,4,False,8,True,1,0217_s0.png
+217,A realistic photo of a scene with eight motorcycles.,1,motorcycle,8,5,False,8,True,1,0217_s1.png
+217,A realistic photo of a scene with eight motorcycles.,2,motorcycle,8,5,False,8,True,1,0217_s2.png
+217,A realistic photo of a scene with eight motorcycles.,3,motorcycle,8,3,False,8,True,1,0217_s3.png
+218,A realistic photo of a scene with nine motorcycles.,0,motorcycle,9,3,False,9,True,1,0218_s0.png
+218,A realistic photo of a scene with nine motorcycles.,1,motorcycle,9,7,False,9,True,1,0218_s1.png
+218,A realistic photo of a scene with nine motorcycles.,2,motorcycle,9,4,False,9,True,1,0218_s2.png
+218,A realistic photo of a scene with nine motorcycles.,3,motorcycle,9,6,False,9,True,1,0218_s3.png
+219,A realistic photo of a scene with ten motorcycles.,0,motorcycle,10,3,False,10,True,1,0219_s0.png
+219,A realistic photo of a scene with ten motorcycles.,1,motorcycle,10,7,False,10,True,1,0219_s1.png
+219,A realistic photo of a scene with ten motorcycles.,2,motorcycle,10,2,False,10,True,1,0219_s2.png
+219,A realistic photo of a scene with ten motorcycles.,3,motorcycle,10,4,False,10,True,1,0219_s3.png
+220,A realistic photo of a scene with one bus.,0,bus,1,1,True,1,True,1,0220_s0.png
+220,A realistic photo of a scene with one bus.,1,bus,1,2,False,1,True,1,0220_s1.png
+220,A realistic photo of a scene with one bus.,2,bus,1,2,False,1,True,1,0220_s2.png
+220,A realistic photo of a scene with one bus.,3,bus,1,1,True,1,True,1,0220_s3.png
+221,A realistic photo of a scene with two buses.,0,bus,2,1,False,2,True,1,0221_s0.png
+221,A realistic photo of a scene with two buses.,1,bus,2,2,True,2,True,1,0221_s1.png
+221,A realistic photo of a scene with two buses.,2,bus,2,1,False,2,True,1,0221_s2.png
+221,A realistic photo of a scene with two buses.,3,bus,2,2,True,2,True,1,0221_s3.png
+222,A realistic photo of a scene with three buses.,0,bus,3,2,False,3,True,1,0222_s0.png
+222,A realistic photo of a scene with three buses.,1,bus,3,2,False,3,True,1,0222_s1.png
+222,A realistic photo of a scene with three buses.,2,bus,3,2,False,3,True,1,0222_s2.png
+222,A realistic photo of a scene with three buses.,3,bus,3,4,False,3,True,1,0222_s3.png
+223,A realistic photo of a scene with four buses.,0,bus,4,2,False,4,True,1,0223_s0.png
+223,A realistic photo of a scene with four buses.,1,bus,4,2,False,4,True,1,0223_s1.png
+223,A realistic photo of a scene with four buses.,2,bus,4,3,False,4,True,1,0223_s2.png
+223,A realistic photo of a scene with four buses.,3,bus,4,4,True,4,True,1,0223_s3.png
+224,A realistic photo of a scene with five buses.,0,bus,5,2,False,5,True,1,0224_s0.png
+224,A realistic photo of a scene with five buses.,1,bus,5,2,False,5,True,1,0224_s1.png
+224,A realistic photo of a scene with five buses.,2,bus,5,4,False,5,True,1,0224_s2.png
+224,A realistic photo of a scene with five buses.,3,bus,5,4,False,5,True,1,0224_s3.png
+225,A realistic photo of a scene with six buses.,0,bus,6,3,False,6,True,1,0225_s0.png
+225,A realistic photo of a scene with six buses.,1,bus,6,2,False,6,True,1,0225_s1.png
+225,A realistic photo of a scene with six buses.,2,bus,6,4,False,6,True,1,0225_s2.png
+225,A realistic photo of a scene with six buses.,3,bus,6,3,False,6,True,1,0225_s3.png
+226,A realistic photo of a scene with seven buses.,0,bus,7,3,False,7,True,1,0226_s0.png
+226,A realistic photo of a scene with seven buses.,1,bus,7,2,False,7,True,1,0226_s1.png
+226,A realistic photo of a scene with seven buses.,2,bus,7,4,False,7,True,1,0226_s2.png
+226,A realistic photo of a scene with seven buses.,3,bus,7,3,False,7,True,1,0226_s3.png
+227,A realistic photo of a scene with eight buses.,0,bus,8,5,False,8,True,1,0227_s0.png
+227,A realistic photo of a scene with eight buses.,1,bus,8,2,False,8,True,1,0227_s1.png
+227,A realistic photo of a scene with eight buses.,2,bus,8,3,False,8,True,1,0227_s2.png
+227,A realistic photo of a scene with eight buses.,3,bus,8,5,False,8,True,1,0227_s3.png
+228,A realistic photo of a scene with nine buses.,0,bus,9,13,False,9,True,1,0228_s0.png
+228,A realistic photo of a scene with nine buses.,1,bus,9,2,False,9,True,1,0228_s1.png
+228,A realistic photo of a scene with nine buses.,2,bus,9,4,False,9,True,1,0228_s2.png
+228,A realistic photo of a scene with nine buses.,3,bus,9,4,False,9,True,1,0228_s3.png
+229,A realistic photo of a scene with ten buses.,0,bus,10,7,False,10,True,1,0229_s0.png
+229,A realistic photo of a scene with ten buses.,1,bus,10,2,False,10,True,1,0229_s1.png
+229,A realistic photo of a scene with ten buses.,2,bus,10,6,False,10,True,1,0229_s2.png
+229,A realistic photo of a scene with ten buses.,3,bus,10,4,False,10,True,1,0229_s3.png
+230,A realistic photo of a scene with one truck.,0,truck,1,1,True,1,True,1,0230_s0.png
+230,A realistic photo of a scene with one truck.,1,truck,1,1,True,1,True,1,0230_s1.png
+230,A realistic photo of a scene with one truck.,2,truck,1,1,True,1,True,1,0230_s2.png
+230,A realistic photo of a scene with one truck.,3,truck,1,1,True,1,True,1,0230_s3.png
+231,A realistic photo of a scene with two trucks.,0,truck,2,2,True,2,True,1,0231_s0.png
+231,A realistic photo of a scene with two trucks.,1,truck,2,2,True,2,True,1,0231_s1.png
+231,A realistic photo of a scene with two trucks.,2,truck,2,2,True,2,True,1,0231_s2.png
+231,A realistic photo of a scene with two trucks.,3,truck,2,2,True,2,True,1,0231_s3.png
+232,A realistic photo of a scene with three trucks.,0,truck,3,5,False,3,True,1,0232_s0.png
+232,A realistic photo of a scene with three trucks.,1,truck,3,2,False,3,True,1,0232_s1.png
+232,A realistic photo of a scene with three trucks.,2,truck,3,4,False,3,True,1,0232_s2.png
+232,A realistic photo of a scene with three trucks.,3,truck,3,3,True,3,True,1,0232_s3.png
+233,A realistic photo of a scene with four trucks.,0,truck,4,6,False,4,True,1,0233_s0.png
+233,A realistic photo of a scene with four trucks.,1,truck,4,3,False,4,True,1,0233_s1.png
+233,A realistic photo of a scene with four trucks.,2,truck,4,5,False,4,True,1,0233_s2.png
+233,A realistic photo of a scene with four trucks.,3,truck,4,7,False,4,True,1,0233_s3.png
+234,A realistic photo of a scene with five trucks.,0,truck,5,6,False,5,True,1,0234_s0.png
+234,A realistic photo of a scene with five trucks.,1,truck,5,3,False,5,True,1,0234_s1.png
+234,A realistic photo of a scene with five trucks.,2,truck,5,6,False,5,True,1,0234_s2.png
+234,A realistic photo of a scene with five trucks.,3,truck,5,8,False,5,True,1,0234_s3.png
+235,A realistic photo of a scene with six trucks.,0,truck,6,11,False,6,True,1,0235_s0.png
+235,A realistic photo of a scene with six trucks.,1,truck,6,4,False,6,True,1,0235_s1.png
+235,A realistic photo of a scene with six trucks.,2,truck,6,5,False,6,True,1,0235_s2.png
+235,A realistic photo of a scene with six trucks.,3,truck,6,8,False,6,True,1,0235_s3.png
+236,A realistic photo of a scene with seven trucks.,0,truck,7,9,False,7,True,1,0236_s0.png
+236,A realistic photo of a scene with seven trucks.,1,truck,7,5,False,7,True,1,0236_s1.png
+236,A realistic photo of a scene with seven trucks.,2,truck,7,10,False,7,True,1,0236_s2.png
+236,A realistic photo of a scene with seven trucks.,3,truck,7,6,False,7,True,1,0236_s3.png
+237,A realistic photo of a scene with eight trucks.,0,truck,8,13,False,8,True,1,0237_s0.png
+237,A realistic photo of a scene with eight trucks.,1,truck,8,8,True,8,True,1,0237_s1.png
+237,A realistic photo of a scene with eight trucks.,2,truck,8,8,True,8,True,1,0237_s2.png
+237,A realistic photo of a scene with eight trucks.,3,truck,8,9,False,8,True,1,0237_s3.png
+238,A realistic photo of a scene with nine trucks.,0,truck,9,11,False,9,True,1,0238_s0.png
+238,A realistic photo of a scene with nine trucks.,1,truck,9,7,False,9,True,1,0238_s1.png
+238,A realistic photo of a scene with nine trucks.,2,truck,9,10,False,9,True,1,0238_s2.png
+238,A realistic photo of a scene with nine trucks.,3,truck,9,9,True,9,True,1,0238_s3.png
+239,A realistic photo of a scene with ten trucks.,0,truck,10,12,False,10,True,1,0239_s0.png
+239,A realistic photo of a scene with ten trucks.,1,truck,10,6,False,10,True,1,0239_s1.png
+239,A realistic photo of a scene with ten trucks.,2,truck,10,8,False,10,True,1,0239_s2.png
+239,A realistic photo of a scene with ten trucks.,3,truck,10,11,False,10,True,1,0239_s3.png
+240,A realistic photo of a scene with one boat.,0,boat,1,2,False,1,True,1,0240_s0.png
+240,A realistic photo of a scene with one boat.,1,boat,1,1,True,1,True,1,0240_s1.png
+240,A realistic photo of a scene with one boat.,2,boat,1,1,True,1,True,1,0240_s2.png
+240,A realistic photo of a scene with one boat.,3,boat,1,1,True,1,True,1,0240_s3.png
+241,A realistic photo of a scene with two boats.,0,boat,2,3,False,2,True,1,0241_s0.png
+241,A realistic photo of a scene with two boats.,1,boat,2,2,True,2,True,1,0241_s1.png
+241,A realistic photo of a scene with two boats.,2,boat,2,3,False,2,True,1,0241_s2.png
+241,A realistic photo of a scene with two boats.,3,boat,2,2,True,2,True,1,0241_s3.png
+242,A realistic photo of a scene with three boats.,0,boat,3,5,False,3,True,1,0242_s0.png
+242,A realistic photo of a scene with three boats.,1,boat,3,3,True,3,True,1,0242_s1.png
+242,A realistic photo of a scene with three boats.,2,boat,3,5,False,3,True,1,0242_s2.png
+242,A realistic photo of a scene with three boats.,3,boat,3,3,True,3,True,1,0242_s3.png
+243,A realistic photo of a scene with four boats.,0,boat,4,4,True,4,True,1,0243_s0.png
+243,A realistic photo of a scene with four boats.,1,boat,4,4,True,4,True,1,0243_s1.png
+243,A realistic photo of a scene with four boats.,2,boat,4,5,False,4,True,1,0243_s2.png
+243,A realistic photo of a scene with four boats.,3,boat,4,6,False,4,True,1,0243_s3.png
+244,A realistic photo of a scene with five boats.,0,boat,5,6,False,5,True,1,0244_s0.png
+244,A realistic photo of a scene with five boats.,1,boat,5,5,True,5,True,1,0244_s1.png
+244,A realistic photo of a scene with five boats.,2,boat,5,7,False,5,True,1,0244_s2.png
+244,A realistic photo of a scene with five boats.,3,boat,5,6,False,5,True,1,0244_s3.png
+245,A realistic photo of a scene with six boats.,0,boat,6,5,False,6,True,1,0245_s0.png
+245,A realistic photo of a scene with six boats.,1,boat,6,7,False,6,True,1,0245_s1.png
+245,A realistic photo of a scene with six boats.,2,boat,6,7,False,6,True,1,0245_s2.png
+245,A realistic photo of a scene with six boats.,3,boat,6,6,True,6,True,1,0245_s3.png
+246,A realistic photo of a scene with seven boats.,0,boat,7,7,True,7,True,1,0246_s0.png
+246,A realistic photo of a scene with seven boats.,1,boat,7,7,True,7,True,1,0246_s1.png
+246,A realistic photo of a scene with seven boats.,2,boat,7,3,False,7,True,1,0246_s2.png
+246,A realistic photo of a scene with seven boats.,3,boat,7,4,False,7,True,1,0246_s3.png
+247,A realistic photo of a scene with eight boats.,0,boat,8,7,False,8,True,1,0247_s0.png
+247,A realistic photo of a scene with eight boats.,1,boat,8,6,False,8,True,1,0247_s1.png
+247,A realistic photo of a scene with eight boats.,2,boat,8,5,False,8,True,1,0247_s2.png
+247,A realistic photo of a scene with eight boats.,3,boat,8,7,False,8,True,1,0247_s3.png
+248,A realistic photo of a scene with nine boats.,0,boat,9,9,True,9,True,1,0248_s0.png
+248,A realistic photo of a scene with nine boats.,1,boat,9,7,False,9,True,1,0248_s1.png
+248,A realistic photo of a scene with nine boats.,2,boat,9,8,False,9,True,1,0248_s2.png
+248,A realistic photo of a scene with nine boats.,3,boat,9,4,False,9,True,1,0248_s3.png
+249,A realistic photo of a scene with ten boats.,0,boat,10,9,False,10,True,1,0249_s0.png
+249,A realistic photo of a scene with ten boats.,1,boat,10,5,False,10,True,1,0249_s1.png
+249,A realistic photo of a scene with ten boats.,2,boat,10,7,False,10,True,1,0249_s2.png
+249,A realistic photo of a scene with ten boats.,3,boat,10,7,False,10,True,1,0249_s3.png
+250,A realistic photo of a scene with one traffic light.,0,traffic light,1,4,False,1,True,1,0250_s0.png
+250,A realistic photo of a scene with one traffic light.,1,traffic light,1,5,False,1,True,1,0250_s1.png
+250,A realistic photo of a scene with one traffic light.,2,traffic light,1,7,False,1,True,1,0250_s2.png
+250,A realistic photo of a scene with one traffic light.,3,traffic light,1,1,True,1,True,1,0250_s3.png
+251,A realistic photo of a scene with two traffic lights.,0,traffic light,2,3,False,2,True,1,0251_s0.png
+251,A realistic photo of a scene with two traffic lights.,1,traffic light,2,4,False,2,True,1,0251_s1.png
+251,A realistic photo of a scene with two traffic lights.,2,traffic light,2,7,False,2,True,1,0251_s2.png
+251,A realistic photo of a scene with two traffic lights.,3,traffic light,2,6,False,2,True,1,0251_s3.png
+252,A realistic photo of a scene with three traffic lights.,0,traffic light,3,3,True,3,True,1,0252_s0.png
+252,A realistic photo of a scene with three traffic lights.,1,traffic light,3,4,False,3,True,1,0252_s1.png
+252,A realistic photo of a scene with three traffic lights.,2,traffic light,3,3,True,3,True,1,0252_s2.png
+252,A realistic photo of a scene with three traffic lights.,3,traffic light,3,1,False,3,True,1,0252_s3.png
+253,A realistic photo of a scene with four traffic lights.,0,traffic light,4,2,False,4,True,1,0253_s0.png
+253,A realistic photo of a scene with four traffic lights.,1,traffic light,4,4,True,4,True,1,0253_s1.png
+253,A realistic photo of a scene with four traffic lights.,2,traffic light,4,2,False,4,True,1,0253_s2.png
+253,A realistic photo of a scene with four traffic lights.,3,traffic light,4,1,False,4,True,1,0253_s3.png
+254,A realistic photo of a scene with five traffic lights.,0,traffic light,5,7,False,5,True,1,0254_s0.png
+254,A realistic photo of a scene with five traffic lights.,1,traffic light,5,4,False,5,True,1,0254_s1.png
+254,A realistic photo of a scene with five traffic lights.,2,traffic light,5,4,False,5,True,1,0254_s2.png
+254,A realistic photo of a scene with five traffic lights.,3,traffic light,5,3,False,5,True,1,0254_s3.png
+255,A realistic photo of a scene with six traffic lights.,0,traffic light,6,8,False,6,True,1,0255_s0.png
+255,A realistic photo of a scene with six traffic lights.,1,traffic light,6,3,False,6,True,1,0255_s1.png
+255,A realistic photo of a scene with six traffic lights.,2,traffic light,6,5,False,6,True,1,0255_s2.png
+255,A realistic photo of a scene with six traffic lights.,3,traffic light,6,3,False,6,True,1,0255_s3.png
+256,A realistic photo of a scene with seven traffic lights.,0,traffic light,7,10,False,7,True,1,0256_s0.png
+256,A realistic photo of a scene with seven traffic lights.,1,traffic light,7,5,False,7,True,1,0256_s1.png
+256,A realistic photo of a scene with seven traffic lights.,2,traffic light,7,4,False,7,True,1,0256_s2.png
+256,A realistic photo of a scene with seven traffic lights.,3,traffic light,7,4,False,7,True,1,0256_s3.png
+257,A realistic photo of a scene with eight traffic lights.,0,traffic light,8,5,False,8,True,1,0257_s0.png
+257,A realistic photo of a scene with eight traffic lights.,1,traffic light,8,4,False,8,True,1,0257_s1.png
+257,A realistic photo of a scene with eight traffic lights.,2,traffic light,8,5,False,8,True,1,0257_s2.png
+257,A realistic photo of a scene with eight traffic lights.,3,traffic light,8,4,False,8,True,1,0257_s3.png
+258,A realistic photo of a scene with nine traffic lights.,0,traffic light,9,7,False,9,True,1,0258_s0.png
+258,A realistic photo of a scene with nine traffic lights.,1,traffic light,9,5,False,9,True,1,0258_s1.png
+258,A realistic photo of a scene with nine traffic lights.,2,traffic light,9,4,False,9,True,1,0258_s2.png
+258,A realistic photo of a scene with nine traffic lights.,3,traffic light,9,3,False,9,True,1,0258_s3.png
+259,A realistic photo of a scene with ten traffic lights.,0,traffic light,10,7,False,10,True,1,0259_s0.png
+259,A realistic photo of a scene with ten traffic lights.,1,traffic light,10,6,False,10,True,1,0259_s1.png
+259,A realistic photo of a scene with ten traffic lights.,2,traffic light,10,5,False,10,True,1,0259_s2.png
+259,A realistic photo of a scene with ten traffic lights.,3,traffic light,10,2,False,10,True,1,0259_s3.png
+260,A realistic photo of a scene with one bench.,0,bench,1,1,True,1,True,1,0260_s0.png
+260,A realistic photo of a scene with one bench.,1,bench,1,1,True,1,True,1,0260_s1.png
+260,A realistic photo of a scene with one bench.,2,bench,1,1,True,1,True,1,0260_s2.png
+260,A realistic photo of a scene with one bench.,3,bench,1,1,True,1,True,1,0260_s3.png
+261,A realistic photo of a scene with two benches.,0,bench,2,1,False,2,True,1,0261_s0.png
+261,A realistic photo of a scene with two benches.,1,bench,2,1,False,2,True,1,0261_s1.png
+261,A realistic photo of a scene with two benches.,2,bench,2,1,False,2,True,1,0261_s2.png
+261,A realistic photo of a scene with two benches.,3,bench,2,1,False,2,True,1,0261_s3.png
+262,A realistic photo of a scene with three benches.,0,bench,3,1,False,3,True,1,0262_s0.png
+262,A realistic photo of a scene with three benches.,1,bench,3,1,False,3,True,1,0262_s1.png
+262,A realistic photo of a scene with three benches.,2,bench,3,3,True,3,True,1,0262_s2.png
+262,A realistic photo of a scene with three benches.,3,bench,3,1,False,3,True,1,0262_s3.png
+263,A realistic photo of a scene with four benches.,0,bench,4,1,False,4,True,1,0263_s0.png
+263,A realistic photo of a scene with four benches.,1,bench,4,2,False,4,True,1,0263_s1.png
+263,A realistic photo of a scene with four benches.,2,bench,4,3,False,4,True,1,0263_s2.png
+263,A realistic photo of a scene with four benches.,3,bench,4,2,False,4,True,1,0263_s3.png
+264,A realistic photo of a scene with five benches.,0,bench,5,3,False,5,True,1,0264_s0.png
+264,A realistic photo of a scene with five benches.,1,bench,5,3,False,5,True,1,0264_s1.png
+264,A realistic photo of a scene with five benches.,2,bench,5,3,False,5,True,1,0264_s2.png
+264,A realistic photo of a scene with five benches.,3,bench,5,4,False,5,True,1,0264_s3.png
+265,A realistic photo of a scene with six benches.,0,bench,6,5,False,6,True,1,0265_s0.png
+265,A realistic photo of a scene with six benches.,1,bench,6,3,False,6,True,1,0265_s1.png
+265,A realistic photo of a scene with six benches.,2,bench,6,4,False,6,True,1,0265_s2.png
+265,A realistic photo of a scene with six benches.,3,bench,6,3,False,6,True,1,0265_s3.png
+266,A realistic photo of a scene with seven benches.,0,bench,7,5,False,7,True,1,0266_s0.png
+266,A realistic photo of a scene with seven benches.,1,bench,7,5,False,7,True,1,0266_s1.png
+266,A realistic photo of a scene with seven benches.,2,bench,7,7,True,7,True,1,0266_s2.png
+266,A realistic photo of a scene with seven benches.,3,bench,7,4,False,7,True,1,0266_s3.png
+267,A realistic photo of a scene with eight benches.,0,bench,8,7,False,8,True,1,0267_s0.png
+267,A realistic photo of a scene with eight benches.,1,bench,8,6,False,8,True,1,0267_s1.png
+267,A realistic photo of a scene with eight benches.,2,bench,8,7,False,8,True,1,0267_s2.png
+267,A realistic photo of a scene with eight benches.,3,bench,8,4,False,8,True,1,0267_s3.png
+268,A realistic photo of a scene with nine benches.,0,bench,9,8,False,9,True,1,0268_s0.png
+268,A realistic photo of a scene with nine benches.,1,bench,9,6,False,9,True,1,0268_s1.png
+268,A realistic photo of a scene with nine benches.,2,bench,9,6,False,9,True,1,0268_s2.png
+268,A realistic photo of a scene with nine benches.,3,bench,9,4,False,9,True,1,0268_s3.png
+269,A realistic photo of a scene with ten benches.,0,bench,10,6,False,10,True,1,0269_s0.png
+269,A realistic photo of a scene with ten benches.,1,bench,10,6,False,10,True,1,0269_s1.png
+269,A realistic photo of a scene with ten benches.,2,bench,10,6,False,10,True,1,0269_s2.png
+269,A realistic photo of a scene with ten benches.,3,bench,10,5,False,10,True,1,0269_s3.png
+270,A realistic photo of a scene with one zebra.,0,zebra,1,1,True,1,True,1,0270_s0.png
+270,A realistic photo of a scene with one zebra.,1,zebra,1,1,True,1,True,1,0270_s1.png
+270,A realistic photo of a scene with one zebra.,2,zebra,1,1,True,1,True,1,0270_s2.png
+270,A realistic photo of a scene with one zebra.,3,zebra,1,1,True,1,True,1,0270_s3.png
+271,A realistic photo of a scene with two zebras.,0,zebra,2,2,True,2,True,1,0271_s0.png
+271,A realistic photo of a scene with two zebras.,1,zebra,2,3,False,2,True,1,0271_s1.png
+271,A realistic photo of a scene with two zebras.,2,zebra,2,2,True,2,True,1,0271_s2.png
+271,A realistic photo of a scene with two zebras.,3,zebra,2,2,True,2,True,1,0271_s3.png
+272,A realistic photo of a scene with three zebras.,0,zebra,3,3,True,3,True,1,0272_s0.png
+272,A realistic photo of a scene with three zebras.,1,zebra,3,3,True,3,True,1,0272_s1.png
+272,A realistic photo of a scene with three zebras.,2,zebra,3,2,False,3,True,1,0272_s2.png
+272,A realistic photo of a scene with three zebras.,3,zebra,3,2,False,3,True,1,0272_s3.png
+273,A realistic photo of a scene with four zebras.,0,zebra,4,3,False,4,True,1,0273_s0.png
+273,A realistic photo of a scene with four zebras.,1,zebra,4,5,False,4,True,1,0273_s1.png
+273,A realistic photo of a scene with four zebras.,2,zebra,4,2,False,4,True,1,0273_s2.png
+273,A realistic photo of a scene with four zebras.,3,zebra,4,2,False,4,True,1,0273_s3.png
+274,A realistic photo of a scene with five zebras.,0,zebra,5,3,False,5,True,1,0274_s0.png
+274,A realistic photo of a scene with five zebras.,1,zebra,5,4,False,5,True,1,0274_s1.png
+274,A realistic photo of a scene with five zebras.,2,zebra,5,5,True,5,True,1,0274_s2.png
+274,A realistic photo of a scene with five zebras.,3,zebra,5,3,False,5,True,1,0274_s3.png
+275,A realistic photo of a scene with six zebras.,0,zebra,6,3,False,6,True,1,0275_s0.png
+275,A realistic photo of a scene with six zebras.,1,zebra,6,4,False,6,True,1,0275_s1.png
+275,A realistic photo of a scene with six zebras.,2,zebra,6,4,False,6,True,1,0275_s2.png
+275,A realistic photo of a scene with six zebras.,3,zebra,6,5,False,6,True,1,0275_s3.png
+276,A realistic photo of a scene with seven zebras.,0,zebra,7,5,False,7,True,1,0276_s0.png
+276,A realistic photo of a scene with seven zebras.,1,zebra,7,5,False,7,True,1,0276_s1.png
+276,A realistic photo of a scene with seven zebras.,2,zebra,7,4,False,7,True,1,0276_s2.png
+276,A realistic photo of a scene with seven zebras.,3,zebra,7,4,False,7,True,1,0276_s3.png
+277,A realistic photo of a scene with eight zebras.,0,zebra,8,5,False,8,True,1,0277_s0.png
+277,A realistic photo of a scene with eight zebras.,1,zebra,8,5,False,8,True,1,0277_s1.png
+277,A realistic photo of a scene with eight zebras.,2,zebra,8,4,False,8,True,1,0277_s2.png
+277,A realistic photo of a scene with eight zebras.,3,zebra,8,4,False,8,True,1,0277_s3.png
+278,A realistic photo of a scene with nine zebras.,0,zebra,9,9,True,9,True,1,0278_s0.png
+278,A realistic photo of a scene with nine zebras.,1,zebra,9,7,False,9,True,1,0278_s1.png
+278,A realistic photo of a scene with nine zebras.,2,zebra,9,8,False,9,True,1,0278_s2.png
+278,A realistic photo of a scene with nine zebras.,3,zebra,9,4,False,9,True,1,0278_s3.png
+279,A realistic photo of a scene with ten zebras.,0,zebra,10,14,False,10,True,1,0279_s0.png
+279,A realistic photo of a scene with ten zebras.,1,zebra,10,9,False,10,True,1,0279_s1.png
+279,A realistic photo of a scene with ten zebras.,2,zebra,10,12,False,10,True,1,0279_s2.png
+279,A realistic photo of a scene with ten zebras.,3,zebra,10,5,False,10,True,1,0279_s3.png
+280,A realistic photo of a scene with one giraffe.,0,giraffe,1,2,False,1,True,1,0280_s0.png
+280,A realistic photo of a scene with one giraffe.,1,giraffe,1,2,False,1,True,1,0280_s1.png
+280,A realistic photo of a scene with one giraffe.,2,giraffe,1,2,False,1,True,1,0280_s2.png
+280,A realistic photo of a scene with one giraffe.,3,giraffe,1,1,True,1,True,1,0280_s3.png
+281,A realistic photo of a scene with two giraffes.,0,giraffe,2,2,True,2,True,1,0281_s0.png
+281,A realistic photo of a scene with two giraffes.,1,giraffe,2,3,False,2,True,1,0281_s1.png
+281,A realistic photo of a scene with two giraffes.,2,giraffe,2,2,True,2,True,1,0281_s2.png
+281,A realistic photo of a scene with two giraffes.,3,giraffe,2,2,True,2,True,1,0281_s3.png
+282,A realistic photo of a scene with three giraffes.,0,giraffe,3,2,False,3,True,1,0282_s0.png
+282,A realistic photo of a scene with three giraffes.,1,giraffe,3,3,True,3,True,1,0282_s1.png
+282,A realistic photo of a scene with three giraffes.,2,giraffe,3,2,False,3,True,1,0282_s2.png
+282,A realistic photo of a scene with three giraffes.,3,giraffe,3,3,True,3,True,1,0282_s3.png
+283,A realistic photo of a scene with four giraffes.,0,giraffe,4,2,False,4,True,1,0283_s0.png
+283,A realistic photo of a scene with four giraffes.,1,giraffe,4,3,False,4,True,1,0283_s1.png
+283,A realistic photo of a scene with four giraffes.,2,giraffe,4,4,True,4,True,1,0283_s2.png
+283,A realistic photo of a scene with four giraffes.,3,giraffe,4,5,False,4,True,1,0283_s3.png
+284,A realistic photo of a scene with five giraffes.,0,giraffe,5,5,True,5,True,1,0284_s0.png
+284,A realistic photo of a scene with five giraffes.,1,giraffe,5,4,False,5,True,1,0284_s1.png
+284,A realistic photo of a scene with five giraffes.,2,giraffe,5,3,False,5,True,1,0284_s2.png
+284,A realistic photo of a scene with five giraffes.,3,giraffe,5,6,False,5,True,1,0284_s3.png
+285,A realistic photo of a scene with six giraffes.,0,giraffe,6,4,False,6,True,1,0285_s0.png
+285,A realistic photo of a scene with six giraffes.,1,giraffe,6,4,False,6,True,1,0285_s1.png
+285,A realistic photo of a scene with six giraffes.,2,giraffe,6,4,False,6,True,1,0285_s2.png
+285,A realistic photo of a scene with six giraffes.,3,giraffe,6,6,True,6,True,1,0285_s3.png
+286,A realistic photo of a scene with seven giraffes.,0,giraffe,7,5,False,7,True,1,0286_s0.png
+286,A realistic photo of a scene with seven giraffes.,1,giraffe,7,4,False,7,True,1,0286_s1.png
+286,A realistic photo of a scene with seven giraffes.,2,giraffe,7,5,False,7,True,1,0286_s2.png
+286,A realistic photo of a scene with seven giraffes.,3,giraffe,7,6,False,7,True,1,0286_s3.png
+287,A realistic photo of a scene with eight giraffes.,0,giraffe,8,5,False,8,True,1,0287_s0.png
+287,A realistic photo of a scene with eight giraffes.,1,giraffe,8,4,False,8,True,1,0287_s1.png
+287,A realistic photo of a scene with eight giraffes.,2,giraffe,8,4,False,8,True,1,0287_s2.png
+287,A realistic photo of a scene with eight giraffes.,3,giraffe,8,6,False,8,True,1,0287_s3.png
+288,A realistic photo of a scene with nine giraffes.,0,giraffe,9,5,False,9,True,1,0288_s0.png
+288,A realistic photo of a scene with nine giraffes.,1,giraffe,9,5,False,9,True,1,0288_s1.png
+288,A realistic photo of a scene with nine giraffes.,2,giraffe,9,6,False,9,True,1,0288_s2.png
+288,A realistic photo of a scene with nine giraffes.,3,giraffe,9,7,False,9,True,1,0288_s3.png
+289,A realistic photo of a scene with ten giraffes.,0,giraffe,10,5,False,10,True,1,0289_s0.png
+289,A realistic photo of a scene with ten giraffes.,1,giraffe,10,5,False,10,True,1,0289_s1.png
+289,A realistic photo of a scene with ten giraffes.,2,giraffe,10,4,False,10,True,1,0289_s2.png
+289,A realistic photo of a scene with ten giraffes.,3,giraffe,10,6,False,10,True,1,0289_s3.png
+290,A realistic photo of a scene with one umbrella.,0,umbrella,1,1,True,1,True,1,0290_s0.png
+290,A realistic photo of a scene with one umbrella.,1,umbrella,1,1,True,1,True,1,0290_s1.png
+290,A realistic photo of a scene with one umbrella.,2,umbrella,1,1,True,1,True,1,0290_s2.png
+290,A realistic photo of a scene with one umbrella.,3,umbrella,1,1,True,1,True,1,0290_s3.png
+291,A realistic photo of a scene with two umbrellas.,0,umbrella,2,2,True,2,True,1,0291_s0.png
+291,A realistic photo of a scene with two umbrellas.,1,umbrella,2,3,False,2,True,1,0291_s1.png
+291,A realistic photo of a scene with two umbrellas.,2,umbrella,2,2,True,2,True,1,0291_s2.png
+291,A realistic photo of a scene with two umbrellas.,3,umbrella,2,2,True,2,True,1,0291_s3.png
+292,A realistic photo of a scene with three umbrellas.,0,umbrella,3,5,False,3,True,1,0292_s0.png
+292,A realistic photo of a scene with three umbrellas.,1,umbrella,3,4,False,3,True,1,0292_s1.png
+292,A realistic photo of a scene with three umbrellas.,2,umbrella,3,3,True,3,True,1,0292_s2.png
+292,A realistic photo of a scene with three umbrellas.,3,umbrella,3,4,False,3,True,1,0292_s3.png
+293,A realistic photo of a scene with four umbrellas.,0,umbrella,4,7,False,4,True,1,0293_s0.png
+293,A realistic photo of a scene with four umbrellas.,1,umbrella,4,6,False,4,True,1,0293_s1.png
+293,A realistic photo of a scene with four umbrellas.,2,umbrella,4,6,False,4,True,1,0293_s2.png
+293,A realistic photo of a scene with four umbrellas.,3,umbrella,4,6,False,4,True,1,0293_s3.png
+294,A realistic photo of a scene with five umbrellas.,0,umbrella,5,10,False,5,True,1,0294_s0.png
+294,A realistic photo of a scene with five umbrellas.,1,umbrella,5,7,False,5,True,1,0294_s1.png
+294,A realistic photo of a scene with five umbrellas.,2,umbrella,5,7,False,5,True,1,0294_s2.png
+294,A realistic photo of a scene with five umbrellas.,3,umbrella,5,5,True,5,True,1,0294_s3.png
+295,A realistic photo of a scene with six umbrellas.,0,umbrella,6,13,False,6,True,1,0295_s0.png
+295,A realistic photo of a scene with six umbrellas.,1,umbrella,6,10,False,6,True,1,0295_s1.png
+295,A realistic photo of a scene with six umbrellas.,2,umbrella,6,10,False,6,True,1,0295_s2.png
+295,A realistic photo of a scene with six umbrellas.,3,umbrella,6,5,False,6,True,1,0295_s3.png
+296,A realistic photo of a scene with seven umbrellas.,0,umbrella,7,14,False,7,True,1,0296_s0.png
+296,A realistic photo of a scene with seven umbrellas.,1,umbrella,7,12,False,7,True,1,0296_s1.png
+296,A realistic photo of a scene with seven umbrellas.,2,umbrella,7,10,False,7,True,1,0296_s2.png
+296,A realistic photo of a scene with seven umbrellas.,3,umbrella,7,10,False,7,True,1,0296_s3.png
+297,A realistic photo of a scene with eight umbrellas.,0,umbrella,8,12,False,8,True,1,0297_s0.png
+297,A realistic photo of a scene with eight umbrellas.,1,umbrella,8,13,False,8,True,1,0297_s1.png
+297,A realistic photo of a scene with eight umbrellas.,2,umbrella,8,11,False,8,True,1,0297_s2.png
+297,A realistic photo of a scene with eight umbrellas.,3,umbrella,8,15,False,8,True,1,0297_s3.png
+298,A realistic photo of a scene with nine umbrellas.,0,umbrella,9,12,False,9,True,1,0298_s0.png
+298,A realistic photo of a scene with nine umbrellas.,1,umbrella,9,13,False,9,True,1,0298_s1.png
+298,A realistic photo of a scene with nine umbrellas.,2,umbrella,9,12,False,9,True,1,0298_s2.png
+298,A realistic photo of a scene with nine umbrellas.,3,umbrella,9,12,False,9,True,1,0298_s3.png
+299,A realistic photo of a scene with ten umbrellas.,0,umbrella,10,16,False,10,True,1,0299_s0.png
+299,A realistic photo of a scene with ten umbrellas.,1,umbrella,10,16,False,10,True,1,0299_s1.png
+299,A realistic photo of a scene with ten umbrellas.,2,umbrella,10,20,False,10,True,1,0299_s2.png
+299,A realistic photo of a scene with ten umbrellas.,3,umbrella,10,11,False,10,True,1,0299_s3.png
+300,A realistic photo of a scene with one suitcase.,0,suitcase,1,2,False,1,True,1,0300_s0.png
+300,A realistic photo of a scene with one suitcase.,1,suitcase,1,4,False,1,True,1,0300_s1.png
+300,A realistic photo of a scene with one suitcase.,2,suitcase,1,3,False,1,True,1,0300_s2.png
+300,A realistic photo of a scene with one suitcase.,3,suitcase,1,1,True,1,True,1,0300_s3.png
+301,A realistic photo of a scene with two suitcases.,0,suitcase,2,2,True,2,True,1,0301_s0.png
+301,A realistic photo of a scene with two suitcases.,1,suitcase,2,2,True,2,True,1,0301_s1.png
+301,A realistic photo of a scene with two suitcases.,2,suitcase,2,3,False,2,True,1,0301_s2.png
+301,A realistic photo of a scene with two suitcases.,3,suitcase,2,3,False,2,True,1,0301_s3.png
+302,A realistic photo of a scene with three suitcases.,0,suitcase,3,3,True,3,True,1,0302_s0.png
+302,A realistic photo of a scene with three suitcases.,1,suitcase,3,3,True,3,True,1,0302_s1.png
+302,A realistic photo of a scene with three suitcases.,2,suitcase,3,3,True,3,True,1,0302_s2.png
+302,A realistic photo of a scene with three suitcases.,3,suitcase,3,4,False,3,True,1,0302_s3.png
+303,A realistic photo of a scene with four suitcases.,0,suitcase,4,4,True,4,True,1,0303_s0.png
+303,A realistic photo of a scene with four suitcases.,1,suitcase,4,6,False,4,True,1,0303_s1.png
+303,A realistic photo of a scene with four suitcases.,2,suitcase,4,4,True,4,True,1,0303_s2.png
+303,A realistic photo of a scene with four suitcases.,3,suitcase,4,6,False,4,True,1,0303_s3.png
+304,A realistic photo of a scene with five suitcases.,0,suitcase,5,7,False,5,True,1,0304_s0.png
+304,A realistic photo of a scene with five suitcases.,1,suitcase,5,8,False,5,True,1,0304_s1.png
+304,A realistic photo of a scene with five suitcases.,2,suitcase,5,9,False,5,True,1,0304_s2.png
+304,A realistic photo of a scene with five suitcases.,3,suitcase,5,7,False,5,True,1,0304_s3.png
+305,A realistic photo of a scene with six suitcases.,0,suitcase,6,9,False,6,True,1,0305_s0.png
+305,A realistic photo of a scene with six suitcases.,1,suitcase,6,10,False,6,True,1,0305_s1.png
+305,A realistic photo of a scene with six suitcases.,2,suitcase,6,10,False,6,True,1,0305_s2.png
+305,A realistic photo of a scene with six suitcases.,3,suitcase,6,8,False,6,True,1,0305_s3.png
+306,A realistic photo of a scene with seven suitcases.,0,suitcase,7,9,False,7,True,1,0306_s0.png
+306,A realistic photo of a scene with seven suitcases.,1,suitcase,7,11,False,7,True,1,0306_s1.png
+306,A realistic photo of a scene with seven suitcases.,2,suitcase,7,11,False,7,True,1,0306_s2.png
+306,A realistic photo of a scene with seven suitcases.,3,suitcase,7,8,False,7,True,1,0306_s3.png
+307,A realistic photo of a scene with eight suitcases.,0,suitcase,8,11,False,8,True,1,0307_s0.png
+307,A realistic photo of a scene with eight suitcases.,1,suitcase,8,12,False,8,True,1,0307_s1.png
+307,A realistic photo of a scene with eight suitcases.,2,suitcase,8,11,False,8,True,1,0307_s2.png
+307,A realistic photo of a scene with eight suitcases.,3,suitcase,8,11,False,8,True,1,0307_s3.png
+308,A realistic photo of a scene with nine suitcases.,0,suitcase,9,16,False,9,True,1,0308_s0.png
+308,A realistic photo of a scene with nine suitcases.,1,suitcase,9,13,False,9,True,1,0308_s1.png
+308,A realistic photo of a scene with nine suitcases.,2,suitcase,9,14,False,9,True,1,0308_s2.png
+308,A realistic photo of a scene with nine suitcases.,3,suitcase,9,15,False,9,True,1,0308_s3.png
+309,A realistic photo of a scene with ten suitcases.,0,suitcase,10,18,False,10,True,1,0309_s0.png
+309,A realistic photo of a scene with ten suitcases.,1,suitcase,10,18,False,10,True,1,0309_s1.png
+309,A realistic photo of a scene with ten suitcases.,2,suitcase,10,17,False,10,True,1,0309_s2.png
+309,A realistic photo of a scene with ten suitcases.,3,suitcase,10,20,False,10,True,1,0309_s3.png
+310,A realistic photo of a scene with one kite.,0,kite,1,1,True,1,True,1,0310_s0.png
+310,A realistic photo of a scene with one kite.,1,kite,1,1,True,1,True,1,0310_s1.png
+310,A realistic photo of a scene with one kite.,2,kite,1,1,True,1,True,1,0310_s2.png
+310,A realistic photo of a scene with one kite.,3,kite,1,1,True,1,True,1,0310_s3.png
+311,A realistic photo of a scene with two kites.,0,kite,2,5,False,2,True,1,0311_s0.png
+311,A realistic photo of a scene with two kites.,1,kite,2,3,False,2,True,1,0311_s1.png
+311,A realistic photo of a scene with two kites.,2,kite,2,2,True,2,True,1,0311_s2.png
+311,A realistic photo of a scene with two kites.,3,kite,2,2,True,2,True,1,0311_s3.png
+312,A realistic photo of a scene with three kites.,0,kite,3,4,False,3,True,1,0312_s0.png
+312,A realistic photo of a scene with three kites.,1,kite,3,4,False,3,True,1,0312_s1.png
+312,A realistic photo of a scene with three kites.,2,kite,3,4,False,3,True,1,0312_s2.png
+312,A realistic photo of a scene with three kites.,3,kite,3,3,True,3,True,1,0312_s3.png
+313,A realistic photo of a scene with four kites.,0,kite,4,5,False,4,True,1,0313_s0.png
+313,A realistic photo of a scene with four kites.,1,kite,4,4,True,4,True,1,0313_s1.png
+313,A realistic photo of a scene with four kites.,2,kite,4,7,False,4,True,1,0313_s2.png
+313,A realistic photo of a scene with four kites.,3,kite,4,5,False,4,True,1,0313_s3.png
+314,A realistic photo of a scene with five kites.,0,kite,5,9,False,5,True,1,0314_s0.png
+314,A realistic photo of a scene with five kites.,1,kite,5,5,True,5,True,1,0314_s1.png
+314,A realistic photo of a scene with five kites.,2,kite,5,7,False,5,True,1,0314_s2.png
+314,A realistic photo of a scene with five kites.,3,kite,5,8,False,5,True,1,0314_s3.png
+315,A realistic photo of a scene with six kites.,0,kite,6,16,False,6,True,1,0315_s0.png
+315,A realistic photo of a scene with six kites.,1,kite,6,9,False,6,True,1,0315_s1.png
+315,A realistic photo of a scene with six kites.,2,kite,6,10,False,6,True,1,0315_s2.png
+315,A realistic photo of a scene with six kites.,3,kite,6,8,False,6,True,1,0315_s3.png
+316,A realistic photo of a scene with seven kites.,0,kite,7,15,False,7,True,1,0316_s0.png
+316,A realistic photo of a scene with seven kites.,1,kite,7,13,False,7,True,1,0316_s1.png
+316,A realistic photo of a scene with seven kites.,2,kite,7,12,False,7,True,1,0316_s2.png
+316,A realistic photo of a scene with seven kites.,3,kite,7,11,False,7,True,1,0316_s3.png
+317,A realistic photo of a scene with eight kites.,0,kite,8,16,False,8,True,1,0317_s0.png
+317,A realistic photo of a scene with eight kites.,1,kite,8,15,False,8,True,1,0317_s1.png
+317,A realistic photo of a scene with eight kites.,2,kite,8,12,False,8,True,1,0317_s2.png
+317,A realistic photo of a scene with eight kites.,3,kite,8,14,False,8,True,1,0317_s3.png
+318,A realistic photo of a scene with nine kites.,0,kite,9,19,False,9,True,1,0318_s0.png
+318,A realistic photo of a scene with nine kites.,1,kite,9,15,False,9,True,1,0318_s1.png
+318,A realistic photo of a scene with nine kites.,2,kite,9,15,False,9,True,1,0318_s2.png
+318,A realistic photo of a scene with nine kites.,3,kite,9,20,False,9,True,1,0318_s3.png
+319,A realistic photo of a scene with ten kites.,0,kite,10,12,False,10,True,1,0319_s0.png
+319,A realistic photo of a scene with ten kites.,1,kite,10,15,False,10,True,1,0319_s1.png
+319,A realistic photo of a scene with ten kites.,2,kite,10,17,False,10,True,1,0319_s2.png
+319,A realistic photo of a scene with ten kites.,3,kite,10,15,False,10,True,1,0319_s3.png
+320,A realistic photo of a scene with one bottle.,0,bottle,1,1,True,1,True,1,0320_s0.png
+320,A realistic photo of a scene with one bottle.,1,bottle,1,1,True,1,True,1,0320_s1.png
+320,A realistic photo of a scene with one bottle.,2,bottle,1,1,True,1,True,1,0320_s2.png
+320,A realistic photo of a scene with one bottle.,3,bottle,1,1,True,1,True,1,0320_s3.png
+321,A realistic photo of a scene with two bottles.,0,bottle,2,3,False,2,True,1,0321_s0.png
+321,A realistic photo of a scene with two bottles.,1,bottle,2,3,False,2,True,1,0321_s1.png
+321,A realistic photo of a scene with two bottles.,2,bottle,2,1,False,2,True,1,0321_s2.png
+321,A realistic photo of a scene with two bottles.,3,bottle,2,2,True,2,True,1,0321_s3.png
+322,A realistic photo of a scene with three bottles.,0,bottle,3,4,False,3,True,1,0322_s0.png
+322,A realistic photo of a scene with three bottles.,1,bottle,3,2,False,3,True,1,0322_s1.png
+322,A realistic photo of a scene with three bottles.,2,bottle,3,5,False,3,True,1,0322_s2.png
+322,A realistic photo of a scene with three bottles.,3,bottle,3,4,False,3,True,1,0322_s3.png
+323,A realistic photo of a scene with four bottles.,0,bottle,4,4,True,4,True,1,0323_s0.png
+323,A realistic photo of a scene with four bottles.,1,bottle,4,6,False,4,True,1,0323_s1.png
+323,A realistic photo of a scene with four bottles.,2,bottle,4,5,False,4,True,1,0323_s2.png
+323,A realistic photo of a scene with four bottles.,3,bottle,4,4,True,4,True,1,0323_s3.png
+324,A realistic photo of a scene with five bottles.,0,bottle,5,8,False,5,True,1,0324_s0.png
+324,A realistic photo of a scene with five bottles.,1,bottle,5,7,False,5,True,1,0324_s1.png
+324,A realistic photo of a scene with five bottles.,2,bottle,5,0,False,5,True,1,0324_s2.png
+324,A realistic photo of a scene with five bottles.,3,bottle,5,5,True,5,True,1,0324_s3.png
+325,A realistic photo of a scene with six bottles.,0,bottle,6,6,True,6,True,1,0325_s0.png
+325,A realistic photo of a scene with six bottles.,1,bottle,6,7,False,6,True,1,0325_s1.png
+325,A realistic photo of a scene with six bottles.,2,bottle,6,1,False,6,True,1,0325_s2.png
+325,A realistic photo of a scene with six bottles.,3,bottle,6,5,False,6,True,1,0325_s3.png
+326,A realistic photo of a scene with seven bottles.,0,bottle,7,9,False,7,True,1,0326_s0.png
+326,A realistic photo of a scene with seven bottles.,1,bottle,7,8,False,7,True,1,0326_s1.png
+326,A realistic photo of a scene with seven bottles.,2,bottle,7,9,False,7,True,1,0326_s2.png
+326,A realistic photo of a scene with seven bottles.,3,bottle,7,4,False,7,True,1,0326_s3.png
+327,A realistic photo of a scene with eight bottles.,0,bottle,8,12,False,8,True,1,0327_s0.png
+327,A realistic photo of a scene with eight bottles.,1,bottle,8,8,True,8,True,1,0327_s1.png
+327,A realistic photo of a scene with eight bottles.,2,bottle,8,9,False,8,True,1,0327_s2.png
+327,A realistic photo of a scene with eight bottles.,3,bottle,8,8,True,8,True,1,0327_s3.png
+328,A realistic photo of a scene with nine bottles.,0,bottle,9,11,False,9,True,1,0328_s0.png
+328,A realistic photo of a scene with nine bottles.,1,bottle,9,8,False,9,True,1,0328_s1.png
+328,A realistic photo of a scene with nine bottles.,2,bottle,9,9,True,9,True,1,0328_s2.png
+328,A realistic photo of a scene with nine bottles.,3,bottle,9,10,False,9,True,1,0328_s3.png
+329,A realistic photo of a scene with ten bottles.,0,bottle,10,13,False,10,True,1,0329_s0.png
+329,A realistic photo of a scene with ten bottles.,1,bottle,10,8,False,10,True,1,0329_s1.png
+329,A realistic photo of a scene with ten bottles.,2,bottle,10,11,False,10,True,1,0329_s2.png
+329,A realistic photo of a scene with ten bottles.,3,bottle,10,13,False,10,True,1,0329_s3.png
+330,A realistic photo of a scene with one wine glass.,0,wine glass,1,1,True,1,True,1,0330_s0.png
+330,A realistic photo of a scene with one wine glass.,1,wine glass,1,1,True,1,True,1,0330_s1.png
+330,A realistic photo of a scene with one wine glass.,2,wine glass,1,1,True,1,True,1,0330_s2.png
+330,A realistic photo of a scene with one wine glass.,3,wine glass,1,1,True,1,True,1,0330_s3.png
+331,A realistic photo of a scene with two wine glasses.,0,wine glass,2,2,True,2,True,1,0331_s0.png
+331,A realistic photo of a scene with two wine glasses.,1,wine glass,2,2,True,2,True,1,0331_s1.png
+331,A realistic photo of a scene with two wine glasses.,2,wine glass,2,2,True,2,True,1,0331_s2.png
+331,A realistic photo of a scene with two wine glasses.,3,wine glass,2,2,True,2,True,1,0331_s3.png
+332,A realistic photo of a scene with three wine glasses.,0,wine glass,3,3,True,3,True,1,0332_s0.png
+332,A realistic photo of a scene with three wine glasses.,1,wine glass,3,3,True,3,True,1,0332_s1.png
+332,A realistic photo of a scene with three wine glasses.,2,wine glass,3,3,True,3,True,1,0332_s2.png
+332,A realistic photo of a scene with three wine glasses.,3,wine glass,3,2,False,3,True,1,0332_s3.png
+333,A realistic photo of a scene with four wine glasses.,0,wine glass,4,5,False,4,True,1,0333_s0.png
+333,A realistic photo of a scene with four wine glasses.,1,wine glass,4,4,True,4,True,1,0333_s1.png
+333,A realistic photo of a scene with four wine glasses.,2,wine glass,4,3,False,4,True,1,0333_s2.png
+333,A realistic photo of a scene with four wine glasses.,3,wine glass,4,5,False,4,True,1,0333_s3.png
+334,A realistic photo of a scene with five wine glasses.,0,wine glass,5,4,False,5,True,1,0334_s0.png
+334,A realistic photo of a scene with five wine glasses.,1,wine glass,5,5,True,5,True,1,0334_s1.png
+334,A realistic photo of a scene with five wine glasses.,2,wine glass,5,4,False,5,True,1,0334_s2.png
+334,A realistic photo of a scene with five wine glasses.,3,wine glass,5,4,False,5,True,1,0334_s3.png
+335,A realistic photo of a scene with six wine glasses.,0,wine glass,6,5,False,6,True,1,0335_s0.png
+335,A realistic photo of a scene with six wine glasses.,1,wine glass,6,5,False,6,True,1,0335_s1.png
+335,A realistic photo of a scene with six wine glasses.,2,wine glass,6,4,False,6,True,1,0335_s2.png
+335,A realistic photo of a scene with six wine glasses.,3,wine glass,6,5,False,6,True,1,0335_s3.png
+336,A realistic photo of a scene with seven wine glasses.,0,wine glass,7,6,False,7,True,1,0336_s0.png
+336,A realistic photo of a scene with seven wine glasses.,1,wine glass,7,5,False,7,True,1,0336_s1.png
+336,A realistic photo of a scene with seven wine glasses.,2,wine glass,7,6,False,7,True,1,0336_s2.png
+336,A realistic photo of a scene with seven wine glasses.,3,wine glass,7,7,True,7,True,1,0336_s3.png
+337,A realistic photo of a scene with eight wine glasses.,0,wine glass,8,8,True,8,True,1,0337_s0.png
+337,A realistic photo of a scene with eight wine glasses.,1,wine glass,8,8,True,8,True,1,0337_s1.png
+337,A realistic photo of a scene with eight wine glasses.,2,wine glass,8,10,False,8,True,1,0337_s2.png
+337,A realistic photo of a scene with eight wine glasses.,3,wine glass,8,8,True,8,True,1,0337_s3.png
+338,A realistic photo of a scene with nine wine glasses.,0,wine glass,9,6,False,9,True,1,0338_s0.png
+338,A realistic photo of a scene with nine wine glasses.,1,wine glass,9,9,True,9,True,1,0338_s1.png
+338,A realistic photo of a scene with nine wine glasses.,2,wine glass,9,11,False,9,True,1,0338_s2.png
+338,A realistic photo of a scene with nine wine glasses.,3,wine glass,9,6,False,9,True,1,0338_s3.png
+339,A realistic photo of a scene with ten wine glasses.,0,wine glass,10,14,False,10,True,1,0339_s0.png
+339,A realistic photo of a scene with ten wine glasses.,1,wine glass,10,10,True,10,True,1,0339_s1.png
+339,A realistic photo of a scene with ten wine glasses.,2,wine glass,10,10,True,10,True,1,0339_s2.png
+339,A realistic photo of a scene with ten wine glasses.,3,wine glass,10,8,False,10,True,1,0339_s3.png
+340,A realistic photo of a scene with one banana.,0,banana,1,1,True,1,True,1,0340_s0.png
+340,A realistic photo of a scene with one banana.,1,banana,1,1,True,1,True,1,0340_s1.png
+340,A realistic photo of a scene with one banana.,2,banana,1,3,False,1,True,1,0340_s2.png
+340,A realistic photo of a scene with one banana.,3,banana,1,2,False,1,True,1,0340_s3.png
+341,A realistic photo of a scene with two bananas.,0,banana,2,1,False,2,True,1,0341_s0.png
+341,A realistic photo of a scene with two bananas.,1,banana,2,1,False,2,True,1,0341_s1.png
+341,A realistic photo of a scene with two bananas.,2,banana,2,1,False,2,True,1,0341_s2.png
+341,A realistic photo of a scene with two bananas.,3,banana,2,2,True,2,True,1,0341_s3.png
+342,A realistic photo of a scene with three bananas.,0,banana,3,1,False,3,True,1,0342_s0.png
+342,A realistic photo of a scene with three bananas.,1,banana,3,1,False,3,True,1,0342_s1.png
+342,A realistic photo of a scene with three bananas.,2,banana,3,1,False,3,True,1,0342_s2.png
+342,A realistic photo of a scene with three bananas.,3,banana,3,2,False,3,True,1,0342_s3.png
+343,A realistic photo of a scene with four bananas.,0,banana,4,1,False,4,True,1,0343_s0.png
+343,A realistic photo of a scene with four bananas.,1,banana,4,1,False,4,True,1,0343_s1.png
+343,A realistic photo of a scene with four bananas.,2,banana,4,1,False,4,True,1,0343_s2.png
+343,A realistic photo of a scene with four bananas.,3,banana,4,1,False,4,True,1,0343_s3.png
+344,A realistic photo of a scene with five bananas.,0,banana,5,2,False,5,True,1,0344_s0.png
+344,A realistic photo of a scene with five bananas.,1,banana,5,1,False,5,True,1,0344_s1.png
+344,A realistic photo of a scene with five bananas.,2,banana,5,1,False,5,True,1,0344_s2.png
+344,A realistic photo of a scene with five bananas.,3,banana,5,2,False,5,True,1,0344_s3.png
+345,A realistic photo of a scene with six bananas.,0,banana,6,2,False,6,True,1,0345_s0.png
+345,A realistic photo of a scene with six bananas.,1,banana,6,1,False,6,True,1,0345_s1.png
+345,A realistic photo of a scene with six bananas.,2,banana,6,2,False,6,True,1,0345_s2.png
+345,A realistic photo of a scene with six bananas.,3,banana,6,1,False,6,True,1,0345_s3.png
+346,A realistic photo of a scene with seven bananas.,0,banana,7,1,False,7,True,1,0346_s0.png
+346,A realistic photo of a scene with seven bananas.,1,banana,7,1,False,7,True,1,0346_s1.png
+346,A realistic photo of a scene with seven bananas.,2,banana,7,3,False,7,True,1,0346_s2.png
+346,A realistic photo of a scene with seven bananas.,3,banana,7,4,False,7,True,1,0346_s3.png
+347,A realistic photo of a scene with eight bananas.,0,banana,8,1,False,8,True,1,0347_s0.png
+347,A realistic photo of a scene with eight bananas.,1,banana,8,1,False,8,True,1,0347_s1.png
+347,A realistic photo of a scene with eight bananas.,2,banana,8,4,False,8,True,1,0347_s2.png
+347,A realistic photo of a scene with eight bananas.,3,banana,8,6,False,8,True,1,0347_s3.png
+348,A realistic photo of a scene with nine bananas.,0,banana,9,1,False,9,True,1,0348_s0.png
+348,A realistic photo of a scene with nine bananas.,1,banana,9,1,False,9,True,1,0348_s1.png
+348,A realistic photo of a scene with nine bananas.,2,banana,9,1,False,9,True,1,0348_s2.png
+348,A realistic photo of a scene with nine bananas.,3,banana,9,5,False,9,True,1,0348_s3.png
+349,A realistic photo of a scene with ten bananas.,0,banana,10,1,False,10,True,1,0349_s0.png
+349,A realistic photo of a scene with ten bananas.,1,banana,10,1,False,10,True,1,0349_s1.png
+349,A realistic photo of a scene with ten bananas.,2,banana,10,1,False,10,True,1,0349_s2.png
+349,A realistic photo of a scene with ten bananas.,3,banana,10,8,False,10,True,1,0349_s3.png
+350,A realistic photo of a scene with one orange.,0,orange,1,1,True,1,True,1,0350_s0.png
+350,A realistic photo of a scene with one orange.,1,orange,1,1,True,1,True,1,0350_s1.png
+350,A realistic photo of a scene with one orange.,2,orange,1,1,True,1,True,1,0350_s2.png
+350,A realistic photo of a scene with one orange.,3,orange,1,1,True,1,True,1,0350_s3.png
+351,A realistic photo of a scene with two oranges.,0,orange,2,1,False,2,True,1,0351_s0.png
+351,A realistic photo of a scene with two oranges.,1,orange,2,2,True,2,True,1,0351_s1.png
+351,A realistic photo of a scene with two oranges.,2,orange,2,2,True,2,True,1,0351_s2.png
+351,A realistic photo of a scene with two oranges.,3,orange,2,4,False,2,True,1,0351_s3.png
+352,A realistic photo of a scene with three oranges.,0,orange,3,4,False,3,True,1,0352_s0.png
+352,A realistic photo of a scene with three oranges.,1,orange,3,5,False,3,True,1,0352_s1.png
+352,A realistic photo of a scene with three oranges.,2,orange,3,5,False,3,True,1,0352_s2.png
+352,A realistic photo of a scene with three oranges.,3,orange,3,7,False,3,True,1,0352_s3.png
+353,A realistic photo of a scene with four oranges.,0,orange,4,6,False,4,True,1,0353_s0.png
+353,A realistic photo of a scene with four oranges.,1,orange,4,5,False,4,True,1,0353_s1.png
+353,A realistic photo of a scene with four oranges.,2,orange,4,5,False,4,True,1,0353_s2.png
+353,A realistic photo of a scene with four oranges.,3,orange,4,8,False,4,True,1,0353_s3.png
+354,A realistic photo of a scene with five oranges.,0,orange,5,9,False,5,True,1,0354_s0.png
+354,A realistic photo of a scene with five oranges.,1,orange,5,5,True,5,True,1,0354_s1.png
+354,A realistic photo of a scene with five oranges.,2,orange,5,7,False,5,True,1,0354_s2.png
+354,A realistic photo of a scene with five oranges.,3,orange,5,9,False,5,True,1,0354_s3.png
+355,A realistic photo of a scene with six oranges.,0,orange,6,11,False,6,True,1,0355_s0.png
+355,A realistic photo of a scene with six oranges.,1,orange,6,6,True,6,True,1,0355_s1.png
+355,A realistic photo of a scene with six oranges.,2,orange,6,8,False,6,True,1,0355_s2.png
+355,A realistic photo of a scene with six oranges.,3,orange,6,7,False,6,True,1,0355_s3.png
+356,A realistic photo of a scene with seven oranges.,0,orange,7,13,False,7,True,1,0356_s0.png
+356,A realistic photo of a scene with seven oranges.,1,orange,7,8,False,7,True,1,0356_s1.png
+356,A realistic photo of a scene with seven oranges.,2,orange,7,11,False,7,True,1,0356_s2.png
+356,A realistic photo of a scene with seven oranges.,3,orange,7,8,False,7,True,1,0356_s3.png
+357,A realistic photo of a scene with eight oranges.,0,orange,8,12,False,8,True,1,0357_s0.png
+357,A realistic photo of a scene with eight oranges.,1,orange,8,10,False,8,True,1,0357_s1.png
+357,A realistic photo of a scene with eight oranges.,2,orange,8,10,False,8,True,1,0357_s2.png
+357,A realistic photo of a scene with eight oranges.,3,orange,8,11,False,8,True,1,0357_s3.png
+358,A realistic photo of a scene with nine oranges.,0,orange,9,12,False,9,True,1,0358_s0.png
+358,A realistic photo of a scene with nine oranges.,1,orange,9,14,False,9,True,1,0358_s1.png
+358,A realistic photo of a scene with nine oranges.,2,orange,9,12,False,9,True,1,0358_s2.png
+358,A realistic photo of a scene with nine oranges.,3,orange,9,11,False,9,True,1,0358_s3.png
+359,A realistic photo of a scene with ten oranges.,0,orange,10,13,False,10,True,1,0359_s0.png
+359,A realistic photo of a scene with ten oranges.,1,orange,10,14,False,10,True,1,0359_s1.png
+359,A realistic photo of a scene with ten oranges.,2,orange,10,16,False,10,True,1,0359_s2.png
+359,A realistic photo of a scene with ten oranges.,3,orange,10,11,False,10,True,1,0359_s3.png
+360,A realistic photo of a scene with one chair.,0,chair,1,1,True,1,True,1,0360_s0.png
+360,A realistic photo of a scene with one chair.,1,chair,1,1,True,1,True,1,0360_s1.png
+360,A realistic photo of a scene with one chair.,2,chair,1,1,True,1,True,1,0360_s2.png
+360,A realistic photo of a scene with one chair.,3,chair,1,1,True,1,True,1,0360_s3.png
+361,A realistic photo of a scene with two chairs.,0,chair,2,2,True,2,True,1,0361_s0.png
+361,A realistic photo of a scene with two chairs.,1,chair,2,2,True,2,True,1,0361_s1.png
+361,A realistic photo of a scene with two chairs.,2,chair,2,2,True,2,True,1,0361_s2.png
+361,A realistic photo of a scene with two chairs.,3,chair,2,2,True,2,True,1,0361_s3.png
+362,A realistic photo of a scene with three chairs.,0,chair,3,2,False,3,True,1,0362_s0.png
+362,A realistic photo of a scene with three chairs.,1,chair,3,2,False,3,True,1,0362_s1.png
+362,A realistic photo of a scene with three chairs.,2,chair,3,4,False,3,True,1,0362_s2.png
+362,A realistic photo of a scene with three chairs.,3,chair,3,2,False,3,True,1,0362_s3.png
+363,A realistic photo of a scene with four chairs.,0,chair,4,4,True,4,True,1,0363_s0.png
+363,A realistic photo of a scene with four chairs.,1,chair,4,4,True,4,True,1,0363_s1.png
+363,A realistic photo of a scene with four chairs.,2,chair,4,4,True,4,True,1,0363_s2.png
+363,A realistic photo of a scene with four chairs.,3,chair,4,4,True,4,True,1,0363_s3.png
+364,A realistic photo of a scene with five chairs.,0,chair,5,6,False,5,True,1,0364_s0.png
+364,A realistic photo of a scene with five chairs.,1,chair,5,6,False,5,True,1,0364_s1.png
+364,A realistic photo of a scene with five chairs.,2,chair,5,4,False,5,True,1,0364_s2.png
+364,A realistic photo of a scene with five chairs.,3,chair,5,6,False,5,True,1,0364_s3.png
+365,A realistic photo of a scene with six chairs.,0,chair,6,10,False,6,True,1,0365_s0.png
+365,A realistic photo of a scene with six chairs.,1,chair,6,8,False,6,True,1,0365_s1.png
+365,A realistic photo of a scene with six chairs.,2,chair,6,10,False,6,True,1,0365_s2.png
+365,A realistic photo of a scene with six chairs.,3,chair,6,8,False,6,True,1,0365_s3.png
+366,A realistic photo of a scene with seven chairs.,0,chair,7,19,False,7,True,1,0366_s0.png
+366,A realistic photo of a scene with seven chairs.,1,chair,7,10,False,7,True,1,0366_s1.png
+366,A realistic photo of a scene with seven chairs.,2,chair,7,10,False,7,True,1,0366_s2.png
+366,A realistic photo of a scene with seven chairs.,3,chair,7,11,False,7,True,1,0366_s3.png
+367,A realistic photo of a scene with eight chairs.,0,chair,8,23,False,8,True,1,0367_s0.png
+367,A realistic photo of a scene with eight chairs.,1,chair,8,15,False,8,True,1,0367_s1.png
+367,A realistic photo of a scene with eight chairs.,2,chair,8,10,False,8,True,1,0367_s2.png
+367,A realistic photo of a scene with eight chairs.,3,chair,8,15,False,8,True,1,0367_s3.png
+368,A realistic photo of a scene with nine chairs.,0,chair,9,13,False,9,True,1,0368_s0.png
+368,A realistic photo of a scene with nine chairs.,1,chair,9,18,False,9,True,1,0368_s1.png
+368,A realistic photo of a scene with nine chairs.,2,chair,9,12,False,9,True,1,0368_s2.png
+368,A realistic photo of a scene with nine chairs.,3,chair,9,11,False,9,True,1,0368_s3.png
+369,A realistic photo of a scene with ten chairs.,0,chair,10,13,False,10,True,1,0369_s0.png
+369,A realistic photo of a scene with ten chairs.,1,chair,10,23,False,10,True,1,0369_s1.png
+369,A realistic photo of a scene with ten chairs.,2,chair,10,17,False,10,True,1,0369_s2.png
+369,A realistic photo of a scene with ten chairs.,3,chair,10,15,False,10,True,1,0369_s3.png
+370,A realistic photo of a scene with one laptop.,0,laptop,1,2,False,1,True,1,0370_s0.png
+370,A realistic photo of a scene with one laptop.,1,laptop,1,2,False,1,True,1,0370_s1.png
+370,A realistic photo of a scene with one laptop.,2,laptop,1,1,True,1,True,1,0370_s2.png
+370,A realistic photo of a scene with one laptop.,3,laptop,1,2,False,1,True,1,0370_s3.png
+371,A realistic photo of a scene with two laptops.,0,laptop,2,3,False,2,True,1,0371_s0.png
+371,A realistic photo of a scene with two laptops.,1,laptop,2,3,False,2,True,1,0371_s1.png
+371,A realistic photo of a scene with two laptops.,2,laptop,2,3,False,2,True,1,0371_s2.png
+371,A realistic photo of a scene with two laptops.,3,laptop,2,1,False,2,True,1,0371_s3.png
+372,A realistic photo of a scene with three laptops.,0,laptop,3,7,False,3,True,1,0372_s0.png
+372,A realistic photo of a scene with three laptops.,1,laptop,3,2,False,3,True,1,0372_s1.png
+372,A realistic photo of a scene with three laptops.,2,laptop,3,3,True,3,True,1,0372_s2.png
+372,A realistic photo of a scene with three laptops.,3,laptop,3,2,False,3,True,1,0372_s3.png
+373,A realistic photo of a scene with four laptops.,0,laptop,4,6,False,4,True,1,0373_s0.png
+373,A realistic photo of a scene with four laptops.,1,laptop,4,3,False,4,True,1,0373_s1.png
+373,A realistic photo of a scene with four laptops.,2,laptop,4,4,True,4,True,1,0373_s2.png
+373,A realistic photo of a scene with four laptops.,3,laptop,4,5,False,4,True,1,0373_s3.png
+374,A realistic photo of a scene with five laptops.,0,laptop,5,8,False,5,True,1,0374_s0.png
+374,A realistic photo of a scene with five laptops.,1,laptop,5,6,False,5,True,1,0374_s1.png
+374,A realistic photo of a scene with five laptops.,2,laptop,5,4,False,5,True,1,0374_s2.png
+374,A realistic photo of a scene with five laptops.,3,laptop,5,9,False,5,True,1,0374_s3.png
+375,A realistic photo of a scene with six laptops.,0,laptop,6,10,False,6,True,1,0375_s0.png
+375,A realistic photo of a scene with six laptops.,1,laptop,6,9,False,6,True,1,0375_s1.png
+375,A realistic photo of a scene with six laptops.,2,laptop,6,7,False,6,True,1,0375_s2.png
+375,A realistic photo of a scene with six laptops.,3,laptop,6,7,False,6,True,1,0375_s3.png
+376,A realistic photo of a scene with seven laptops.,0,laptop,7,10,False,7,True,1,0376_s0.png
+376,A realistic photo of a scene with seven laptops.,1,laptop,7,11,False,7,True,1,0376_s1.png
+376,A realistic photo of a scene with seven laptops.,2,laptop,7,7,True,7,True,1,0376_s2.png
+376,A realistic photo of a scene with seven laptops.,3,laptop,7,9,False,7,True,1,0376_s3.png
+377,A realistic photo of a scene with eight laptops.,0,laptop,8,16,False,8,True,1,0377_s0.png
+377,A realistic photo of a scene with eight laptops.,1,laptop,8,11,False,8,True,1,0377_s1.png
+377,A realistic photo of a scene with eight laptops.,2,laptop,8,8,True,8,True,1,0377_s2.png
+377,A realistic photo of a scene with eight laptops.,3,laptop,8,11,False,8,True,1,0377_s3.png
+378,A realistic photo of a scene with nine laptops.,0,laptop,9,14,False,9,True,1,0378_s0.png
+378,A realistic photo of a scene with nine laptops.,1,laptop,9,10,False,9,True,1,0378_s1.png
+378,A realistic photo of a scene with nine laptops.,2,laptop,9,16,False,9,True,1,0378_s2.png
+378,A realistic photo of a scene with nine laptops.,3,laptop,9,12,False,9,True,1,0378_s3.png
+379,A realistic photo of a scene with ten laptops.,0,laptop,10,18,False,10,True,1,0379_s0.png
+379,A realistic photo of a scene with ten laptops.,1,laptop,10,12,False,10,True,1,0379_s1.png
+379,A realistic photo of a scene with ten laptops.,2,laptop,10,20,False,10,True,1,0379_s2.png
+379,A realistic photo of a scene with ten laptops.,3,laptop,10,15,False,10,True,1,0379_s3.png
+380,A realistic photo of a scene with one book.,0,book,1,3,False,1,True,1,0380_s0.png
+380,A realistic photo of a scene with one book.,1,book,1,3,False,1,True,1,0380_s1.png
+380,A realistic photo of a scene with one book.,2,book,1,3,False,1,True,1,0380_s2.png
+380,A realistic photo of a scene with one book.,3,book,1,6,False,1,True,1,0380_s3.png
+381,A realistic photo of a scene with two books.,0,book,2,4,False,2,True,1,0381_s0.png
+381,A realistic photo of a scene with two books.,1,book,2,5,False,2,True,1,0381_s1.png
+381,A realistic photo of a scene with two books.,2,book,2,4,False,2,True,1,0381_s2.png
+381,A realistic photo of a scene with two books.,3,book,2,7,False,2,True,1,0381_s3.png
+382,A realistic photo of a scene with three books.,0,book,3,7,False,3,True,1,0382_s0.png
+382,A realistic photo of a scene with three books.,1,book,3,7,False,3,True,1,0382_s1.png
+382,A realistic photo of a scene with three books.,2,book,3,5,False,3,True,1,0382_s2.png
+382,A realistic photo of a scene with three books.,3,book,3,10,False,3,True,1,0382_s3.png
+383,A realistic photo of a scene with four books.,0,book,4,5,False,4,True,1,0383_s0.png
+383,A realistic photo of a scene with four books.,1,book,4,8,False,4,True,1,0383_s1.png
+383,A realistic photo of a scene with four books.,2,book,4,5,False,4,True,1,0383_s2.png
+383,A realistic photo of a scene with four books.,3,book,4,14,False,4,True,1,0383_s3.png
+384,A realistic photo of a scene with five books.,0,book,5,10,False,5,True,1,0384_s0.png
+384,A realistic photo of a scene with five books.,1,book,5,7,False,5,True,1,0384_s1.png
+384,A realistic photo of a scene with five books.,2,book,5,8,False,5,True,1,0384_s2.png
+384,A realistic photo of a scene with five books.,3,book,5,14,False,5,True,1,0384_s3.png
+385,A realistic photo of a scene with six books.,0,book,6,7,False,6,True,1,0385_s0.png
+385,A realistic photo of a scene with six books.,1,book,6,7,False,6,True,1,0385_s1.png
+385,A realistic photo of a scene with six books.,2,book,6,7,False,6,True,1,0385_s2.png
+385,A realistic photo of a scene with six books.,3,book,6,13,False,6,True,1,0385_s3.png
+386,A realistic photo of a scene with seven books.,0,book,7,11,False,7,True,1,0386_s0.png
+386,A realistic photo of a scene with seven books.,1,book,7,8,False,7,True,1,0386_s1.png
+386,A realistic photo of a scene with seven books.,2,book,7,13,False,7,True,1,0386_s2.png
+386,A realistic photo of a scene with seven books.,3,book,7,14,False,7,True,1,0386_s3.png
+387,A realistic photo of a scene with eight books.,0,book,8,21,False,8,True,1,0387_s0.png
+387,A realistic photo of a scene with eight books.,1,book,8,14,False,8,True,1,0387_s1.png
+387,A realistic photo of a scene with eight books.,2,book,8,11,False,8,True,1,0387_s2.png
+387,A realistic photo of a scene with eight books.,3,book,8,15,False,8,True,1,0387_s3.png
+388,A realistic photo of a scene with nine books.,0,book,9,23,False,9,True,1,0388_s0.png
+388,A realistic photo of a scene with nine books.,1,book,9,24,False,9,True,1,0388_s1.png
+388,A realistic photo of a scene with nine books.,2,book,9,15,False,9,True,1,0388_s2.png
+388,A realistic photo of a scene with nine books.,3,book,9,15,False,9,True,1,0388_s3.png
+389,A realistic photo of a scene with ten books.,0,book,10,22,False,10,True,1,0389_s0.png
+389,A realistic photo of a scene with ten books.,1,book,10,28,False,10,True,1,0389_s1.png
+389,A realistic photo of a scene with ten books.,2,book,10,23,False,10,True,1,0389_s2.png
+389,A realistic photo of a scene with ten books.,3,book,10,16,False,10,True,1,0389_s3.png
+390,A realistic photo of a scene with one teddy bear.,0,teddy bear,1,1,True,1,True,1,0390_s0.png
+390,A realistic photo of a scene with one teddy bear.,1,teddy bear,1,1,True,1,True,1,0390_s1.png
+390,A realistic photo of a scene with one teddy bear.,2,teddy bear,1,2,False,1,True,1,0390_s2.png
+390,A realistic photo of a scene with one teddy bear.,3,teddy bear,1,1,True,1,True,1,0390_s3.png
+391,A realistic photo of a scene with two teddy bears.,0,teddy bear,2,2,True,2,True,1,0391_s0.png
+391,A realistic photo of a scene with two teddy bears.,1,teddy bear,2,2,True,2,True,1,0391_s1.png
+391,A realistic photo of a scene with two teddy bears.,2,teddy bear,2,2,True,2,True,1,0391_s2.png
+391,A realistic photo of a scene with two teddy bears.,3,teddy bear,2,2,True,2,True,1,0391_s3.png
+392,A realistic photo of a scene with three teddy bears.,0,teddy bear,3,3,True,3,True,1,0392_s0.png
+392,A realistic photo of a scene with three teddy bears.,1,teddy bear,3,4,False,3,True,1,0392_s1.png
+392,A realistic photo of a scene with three teddy bears.,2,teddy bear,3,4,False,3,True,1,0392_s2.png
+392,A realistic photo of a scene with three teddy bears.,3,teddy bear,3,4,False,3,True,1,0392_s3.png
+393,A realistic photo of a scene with four teddy bears.,0,teddy bear,4,3,False,4,True,1,0393_s0.png
+393,A realistic photo of a scene with four teddy bears.,1,teddy bear,4,4,True,4,True,1,0393_s1.png
+393,A realistic photo of a scene with four teddy bears.,2,teddy bear,4,4,True,4,True,1,0393_s2.png
+393,A realistic photo of a scene with four teddy bears.,3,teddy bear,4,5,False,4,True,1,0393_s3.png
+394,A realistic photo of a scene with five teddy bears.,0,teddy bear,5,3,False,5,True,1,0394_s0.png
+394,A realistic photo of a scene with five teddy bears.,1,teddy bear,5,4,False,5,True,1,0394_s1.png
+394,A realistic photo of a scene with five teddy bears.,2,teddy bear,5,4,False,5,True,1,0394_s2.png
+394,A realistic photo of a scene with five teddy bears.,3,teddy bear,5,5,True,5,True,1,0394_s3.png
+395,A realistic photo of a scene with six teddy bears.,0,teddy bear,6,4,False,6,True,1,0395_s0.png
+395,A realistic photo of a scene with six teddy bears.,1,teddy bear,6,4,False,6,True,1,0395_s1.png
+395,A realistic photo of a scene with six teddy bears.,2,teddy bear,6,4,False,6,True,1,0395_s2.png
+395,A realistic photo of a scene with six teddy bears.,3,teddy bear,6,6,True,6,True,1,0395_s3.png
+396,A realistic photo of a scene with seven teddy bears.,0,teddy bear,7,7,True,7,True,1,0396_s0.png
+396,A realistic photo of a scene with seven teddy bears.,1,teddy bear,7,4,False,7,True,1,0396_s1.png
+396,A realistic photo of a scene with seven teddy bears.,2,teddy bear,7,5,False,7,True,1,0396_s2.png
+396,A realistic photo of a scene with seven teddy bears.,3,teddy bear,7,6,False,7,True,1,0396_s3.png
+397,A realistic photo of a scene with eight teddy bears.,0,teddy bear,8,8,True,8,True,1,0397_s0.png
+397,A realistic photo of a scene with eight teddy bears.,1,teddy bear,8,4,False,8,True,1,0397_s1.png
+397,A realistic photo of a scene with eight teddy bears.,2,teddy bear,8,4,False,8,True,1,0397_s2.png
+397,A realistic photo of a scene with eight teddy bears.,3,teddy bear,8,6,False,8,True,1,0397_s3.png
+398,A realistic photo of a scene with nine teddy bears.,0,teddy bear,9,8,False,9,True,1,0398_s0.png
+398,A realistic photo of a scene with nine teddy bears.,1,teddy bear,9,5,False,9,True,1,0398_s1.png
+398,A realistic photo of a scene with nine teddy bears.,2,teddy bear,9,6,False,9,True,1,0398_s2.png
+398,A realistic photo of a scene with nine teddy bears.,3,teddy bear,9,7,False,9,True,1,0398_s3.png
+399,A realistic photo of a scene with ten teddy bears.,0,teddy bear,10,8,False,10,True,1,0399_s0.png
+399,A realistic photo of a scene with ten teddy bears.,1,teddy bear,10,4,False,10,True,1,0399_s1.png
+399,A realistic photo of a scene with ten teddy bears.,2,teddy bear,10,4,False,10,True,1,0399_s2.png
+399,A realistic photo of a scene with ten teddy bears.,3,teddy bear,10,8,False,10,True,1,0399_s3.png

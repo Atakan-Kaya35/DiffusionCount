@@ -1,0 +1,801 @@
+item,prompt,seed,object,target,counted,image_correct,n_cond,in_train_range,num_objects,image_file
+0,A photo of three ties on the ground,0,tie,3,2,False,3,True,1,0000_s0.png
+0,A photo of three ties on the ground,1,tie,3,4,False,3,True,1,0000_s1.png
+0,A photo of three ties on the ground,2,tie,3,2,False,3,True,1,0000_s2.png
+0,A photo of three ties on the ground,3,tie,3,5,False,3,True,1,0000_s3.png
+1,A photo of ten airplanes,0,airplane,10,12,False,10,True,1,0001_s0.png
+1,A photo of ten airplanes,1,airplane,10,13,False,10,True,1,0001_s1.png
+1,A photo of ten airplanes,2,airplane,10,6,False,10,True,1,0001_s2.png
+1,A photo of ten airplanes,3,airplane,10,8,False,10,True,1,0001_s3.png
+2,A photo of seven birds,0,bird,7,15,False,7,True,1,0002_s0.png
+2,A photo of seven birds,1,bird,7,13,False,7,True,1,0002_s1.png
+2,A photo of seven birds,2,bird,7,10,False,7,True,1,0002_s2.png
+2,A photo of seven birds,3,bird,7,12,False,7,True,1,0002_s3.png
+3,A photo of seven sports balls,0,sports ball,7,11,False,7,True,1,0003_s0.png
+3,A photo of seven sports balls,1,sports ball,7,10,False,7,True,1,0003_s1.png
+3,A photo of seven sports balls,2,sports ball,7,8,False,7,True,1,0003_s2.png
+3,A photo of seven sports balls,3,sports ball,7,11,False,7,True,1,0003_s3.png
+4,A photo of seven dogs,0,dog,7,7,True,7,True,1,0004_s0.png
+4,A photo of seven dogs,1,dog,7,8,False,7,True,1,0004_s1.png
+4,A photo of seven dogs,2,dog,7,7,True,7,True,1,0004_s2.png
+4,A photo of seven dogs,3,dog,7,8,False,7,True,1,0004_s3.png
+5,A photo of two sports balls,0,sports ball,2,3,False,2,True,1,0005_s0.png
+5,A photo of two sports balls,1,sports ball,2,3,False,2,True,1,0005_s1.png
+5,A photo of two sports balls,2,sports ball,2,3,False,2,True,1,0005_s2.png
+5,A photo of two sports balls,3,sports ball,2,3,False,2,True,1,0005_s3.png
+6,A photo of four donuts on the road,0,donut,4,4,True,4,True,1,0006_s0.png
+6,A photo of four donuts on the road,1,donut,4,6,False,4,True,1,0006_s1.png
+6,A photo of four donuts on the road,2,donut,4,4,True,4,True,1,0006_s2.png
+6,A photo of four donuts on the road,3,donut,4,5,False,4,True,1,0006_s3.png
+7,A photo of five cows on the ground,0,cow,5,6,False,5,True,1,0007_s0.png
+7,A photo of five cows on the ground,1,cow,5,7,False,5,True,1,0007_s1.png
+7,A photo of five cows on the ground,2,cow,5,6,False,5,True,1,0007_s2.png
+7,A photo of five cows on the ground,3,cow,5,9,False,5,True,1,0007_s3.png
+8,A photo of ten cell phones on the road,0,cell phone,10,19,False,10,True,1,0008_s0.png
+8,A photo of ten cell phones on the road,1,cell phone,10,23,False,10,True,1,0008_s1.png
+8,A photo of ten cell phones on the road,2,cell phone,10,23,False,10,True,1,0008_s2.png
+8,A photo of ten cell phones on the road,3,cell phone,10,20,False,10,True,1,0008_s3.png
+9,A photo of seven baseball gloves,0,baseball glove,7,7,True,7,True,1,0009_s0.png
+9,A photo of seven baseball gloves,1,baseball glove,7,7,True,7,True,1,0009_s1.png
+9,A photo of seven baseball gloves,2,baseball glove,7,5,False,7,True,1,0009_s2.png
+9,A photo of seven baseball gloves,3,baseball glove,7,6,False,7,True,1,0009_s3.png
+10,A photo of seven sheep on the grass,0,sheep,7,12,False,7,True,1,0010_s0.png
+10,A photo of seven sheep on the grass,1,sheep,7,10,False,7,True,1,0010_s1.png
+10,A photo of seven sheep on the grass,2,sheep,7,7,True,7,True,1,0010_s2.png
+10,A photo of seven sheep on the grass,3,sheep,7,5,False,7,True,1,0010_s3.png
+11,A photo of five backpacks,0,backpack,5,5,True,5,True,1,0011_s0.png
+11,A photo of five backpacks,1,backpack,5,5,True,5,True,1,0011_s1.png
+11,A photo of five backpacks,2,backpack,5,6,False,5,True,1,0011_s2.png
+11,A photo of five backpacks,3,backpack,5,6,False,5,True,1,0011_s3.png
+12,A photo of ten sheep,0,sheep,10,23,False,10,True,1,0012_s0.png
+12,A photo of ten sheep,1,sheep,10,24,False,10,True,1,0012_s1.png
+12,A photo of ten sheep,2,sheep,10,19,False,10,True,1,0012_s2.png
+12,A photo of ten sheep,3,sheep,10,31,False,10,True,1,0012_s3.png
+13,A photo of three elephants on the grass,0,elephant,3,3,True,3,True,1,0013_s0.png
+13,A photo of three elephants on the grass,1,elephant,3,3,True,3,True,1,0013_s1.png
+13,A photo of three elephants on the grass,2,elephant,3,3,True,3,True,1,0013_s2.png
+13,A photo of three elephants on the grass,3,elephant,3,3,True,3,True,1,0013_s3.png
+14,A photo of ten baseball gloves on the ground,0,baseball glove,10,9,False,10,True,1,0014_s0.png
+14,A photo of ten baseball gloves on the ground,1,baseball glove,10,7,False,10,True,1,0014_s1.png
+14,A photo of ten baseball gloves on the ground,2,baseball glove,10,5,False,10,True,1,0014_s2.png
+14,A photo of ten baseball gloves on the ground,3,baseball glove,10,3,False,10,True,1,0014_s3.png
+15,A photo of three elephants,0,elephant,3,3,True,3,True,1,0015_s0.png
+15,A photo of three elephants,1,elephant,3,3,True,3,True,1,0015_s1.png
+15,A photo of three elephants,2,elephant,3,3,True,3,True,1,0015_s2.png
+15,A photo of three elephants,3,elephant,3,3,True,3,True,1,0015_s3.png
+16,A photo of two clocks,0,clock,2,2,True,2,True,1,0016_s0.png
+16,A photo of two clocks,1,clock,2,2,True,2,True,1,0016_s1.png
+16,A photo of two clocks,2,clock,2,6,False,2,True,1,0016_s2.png
+16,A photo of two clocks,3,clock,2,3,False,2,True,1,0016_s3.png
+17,A photo of three clocks,0,clock,3,6,False,3,True,1,0017_s0.png
+17,A photo of three clocks,1,clock,3,6,False,3,True,1,0017_s1.png
+17,A photo of three clocks,2,clock,3,5,False,3,True,1,0017_s2.png
+17,A photo of three clocks,3,clock,3,5,False,3,True,1,0017_s3.png
+18,A photo of seven bears on the ground,0,bear,7,5,False,7,True,1,0018_s0.png
+18,A photo of seven bears on the ground,1,bear,7,8,False,7,True,1,0018_s1.png
+18,A photo of seven bears on the ground,2,bear,7,6,False,7,True,1,0018_s2.png
+18,A photo of seven bears on the ground,3,bear,7,5,False,7,True,1,0018_s3.png
+19,A photo of seven sheep,0,sheep,7,11,False,7,True,1,0019_s0.png
+19,A photo of seven sheep,1,sheep,7,10,False,7,True,1,0019_s1.png
+19,A photo of seven sheep,2,sheep,7,10,False,7,True,1,0019_s2.png
+19,A photo of seven sheep,3,sheep,7,18,False,7,True,1,0019_s3.png
+20,A photo of four bears,0,bear,4,3,False,4,True,1,0020_s0.png
+20,A photo of four bears,1,bear,4,4,True,4,True,1,0020_s1.png
+20,A photo of four bears,2,bear,4,4,True,4,True,1,0020_s2.png
+20,A photo of four bears,3,bear,4,5,False,4,True,1,0020_s3.png
+21,A photo of ten birds on the grass,0,bird,10,21,False,10,True,1,0021_s0.png
+21,A photo of ten birds on the grass,1,bird,10,17,False,10,True,1,0021_s1.png
+21,A photo of ten birds on the grass,2,bird,10,20,False,10,True,1,0021_s2.png
+21,A photo of ten birds on the grass,3,bird,10,11,False,10,True,1,0021_s3.png
+22,A photo of four cups on the grass,0,cup,4,3,False,4,True,1,0022_s0.png
+22,A photo of four cups on the grass,1,cup,4,3,False,4,True,1,0022_s1.png
+22,A photo of four cups on the grass,2,cup,4,5,False,4,True,1,0022_s2.png
+22,A photo of four cups on the grass,3,cup,4,4,True,4,True,1,0022_s3.png
+23,A photo of ten elephants,0,elephant,10,4,False,10,True,1,0023_s0.png
+23,A photo of ten elephants,1,elephant,10,3,False,10,True,1,0023_s1.png
+23,A photo of ten elephants,2,elephant,10,6,False,10,True,1,0023_s2.png
+23,A photo of ten elephants,3,elephant,10,5,False,10,True,1,0023_s3.png
+24,A photo of three baseball gloves,0,baseball glove,3,3,True,3,True,1,0024_s0.png
+24,A photo of three baseball gloves,1,baseball glove,3,5,False,3,True,1,0024_s1.png
+24,A photo of three baseball gloves,2,baseball glove,3,4,False,3,True,1,0024_s2.png
+24,A photo of three baseball gloves,3,baseball glove,3,2,False,3,True,1,0024_s3.png
+25,A photo of four backpacks,0,backpack,4,4,True,4,True,1,0025_s0.png
+25,A photo of four backpacks,1,backpack,4,4,True,4,True,1,0025_s1.png
+25,A photo of four backpacks,2,backpack,4,5,False,4,True,1,0025_s2.png
+25,A photo of four backpacks,3,backpack,4,3,False,4,True,1,0025_s3.png
+26,A photo of ten sheep on the road,0,sheep,10,12,False,10,True,1,0026_s0.png
+26,A photo of ten sheep on the road,1,sheep,10,12,False,10,True,1,0026_s1.png
+26,A photo of ten sheep on the road,2,sheep,10,9,False,10,True,1,0026_s2.png
+26,A photo of ten sheep on the road,3,sheep,10,9,False,10,True,1,0026_s3.png
+27,A photo of two sports balls on the grass,0,sports ball,2,3,False,2,True,1,0027_s0.png
+27,A photo of two sports balls on the grass,1,sports ball,2,3,False,2,True,1,0027_s1.png
+27,A photo of two sports balls on the grass,2,sports ball,2,4,False,2,True,1,0027_s2.png
+27,A photo of two sports balls on the grass,3,sports ball,2,2,True,2,True,1,0027_s3.png
+28,A photo of two donuts on the grass,0,donut,2,2,True,2,True,1,0028_s0.png
+28,A photo of two donuts on the grass,1,donut,2,2,True,2,True,1,0028_s1.png
+28,A photo of two donuts on the grass,2,donut,2,2,True,2,True,1,0028_s2.png
+28,A photo of two donuts on the grass,3,donut,2,2,True,2,True,1,0028_s3.png
+29,A photo of seven sports balls,0,sports ball,7,11,False,7,True,1,0029_s0.png
+29,A photo of seven sports balls,1,sports ball,7,10,False,7,True,1,0029_s1.png
+29,A photo of seven sports balls,2,sports ball,7,8,False,7,True,1,0029_s2.png
+29,A photo of seven sports balls,3,sports ball,7,11,False,7,True,1,0029_s3.png
+30,A photo of two donuts on the road,0,donut,2,2,True,2,True,1,0030_s0.png
+30,A photo of two donuts on the road,1,donut,2,2,True,2,True,1,0030_s1.png
+30,A photo of two donuts on the road,2,donut,2,2,True,2,True,1,0030_s2.png
+30,A photo of two donuts on the road,3,donut,2,2,True,2,True,1,0030_s3.png
+31,A photo of four clocks on the road,0,clock,4,10,False,4,True,1,0031_s0.png
+31,A photo of four clocks on the road,1,clock,4,9,False,4,True,1,0031_s1.png
+31,A photo of four clocks on the road,2,clock,4,4,True,4,True,1,0031_s2.png
+31,A photo of four clocks on the road,3,clock,4,4,True,4,True,1,0031_s3.png
+32,A photo of three sheep on the road,0,sheep,3,3,True,3,True,1,0032_s0.png
+32,A photo of three sheep on the road,1,sheep,3,3,True,3,True,1,0032_s1.png
+32,A photo of three sheep on the road,2,sheep,3,3,True,3,True,1,0032_s2.png
+32,A photo of three sheep on the road,3,sheep,3,3,True,3,True,1,0032_s3.png
+33,A photo of five baseball gloves,0,baseball glove,5,4,False,5,True,1,0033_s0.png
+33,A photo of five baseball gloves,1,baseball glove,5,5,True,5,True,1,0033_s1.png
+33,A photo of five baseball gloves,2,baseball glove,5,4,False,5,True,1,0033_s2.png
+33,A photo of five baseball gloves,3,baseball glove,5,4,False,5,True,1,0033_s3.png
+34,A photo of four cups on the grass,0,cup,4,3,False,4,True,1,0034_s0.png
+34,A photo of four cups on the grass,1,cup,4,3,False,4,True,1,0034_s1.png
+34,A photo of four cups on the grass,2,cup,4,5,False,4,True,1,0034_s2.png
+34,A photo of four cups on the grass,3,cup,4,4,True,4,True,1,0034_s3.png
+35,A photo of seven cell phones,0,cell phone,7,8,False,7,True,1,0035_s0.png
+35,A photo of seven cell phones,1,cell phone,7,10,False,7,True,1,0035_s1.png
+35,A photo of seven cell phones,2,cell phone,7,11,False,7,True,1,0035_s2.png
+35,A photo of seven cell phones,3,cell phone,7,7,True,7,True,1,0035_s3.png
+36,A photo of two bears on the grass,0,bear,2,2,True,2,True,1,0036_s0.png
+36,A photo of two bears on the grass,1,bear,2,2,True,2,True,1,0036_s1.png
+36,A photo of two bears on the grass,2,bear,2,2,True,2,True,1,0036_s2.png
+36,A photo of two bears on the grass,3,bear,2,2,True,2,True,1,0036_s3.png
+37,A photo of ten cows,0,cow,10,25,False,10,True,1,0037_s0.png
+37,A photo of ten cows,1,cow,10,14,False,10,True,1,0037_s1.png
+37,A photo of ten cows,2,cow,10,15,False,10,True,1,0037_s2.png
+37,A photo of ten cows,3,cow,10,23,False,10,True,1,0037_s3.png
+38,A photo of four ties,0,tie,4,6,False,4,True,1,0038_s0.png
+38,A photo of four ties,1,tie,4,5,False,4,True,1,0038_s1.png
+38,A photo of four ties,2,tie,4,6,False,4,True,1,0038_s2.png
+38,A photo of four ties,3,tie,4,4,True,4,True,1,0038_s3.png
+39,A photo of seven airplanes,0,airplane,7,10,False,7,True,1,0039_s0.png
+39,A photo of seven airplanes,1,airplane,7,5,False,7,True,1,0039_s1.png
+39,A photo of seven airplanes,2,airplane,7,6,False,7,True,1,0039_s2.png
+39,A photo of seven airplanes,3,airplane,7,7,True,7,True,1,0039_s3.png
+40,A photo of ten clocks,0,clock,10,21,False,10,True,1,0040_s0.png
+40,A photo of ten clocks,1,clock,10,18,False,10,True,1,0040_s1.png
+40,A photo of ten clocks,2,clock,10,24,False,10,True,1,0040_s2.png
+40,A photo of ten clocks,3,clock,10,20,False,10,True,1,0040_s3.png
+41,A photo of four elephants on the road,0,elephant,4,4,True,4,True,1,0041_s0.png
+41,A photo of four elephants on the road,1,elephant,4,5,False,4,True,1,0041_s1.png
+41,A photo of four elephants on the road,2,elephant,4,3,False,4,True,1,0041_s2.png
+41,A photo of four elephants on the road,3,elephant,4,5,False,4,True,1,0041_s3.png
+42,A photo of three apples on the ground,0,apple,3,4,False,3,True,1,0042_s0.png
+42,A photo of three apples on the ground,1,apple,3,4,False,3,True,1,0042_s1.png
+42,A photo of three apples on the ground,2,apple,3,4,False,3,True,1,0042_s2.png
+42,A photo of three apples on the ground,3,apple,3,3,True,3,True,1,0042_s3.png
+43,A photo of three horses,0,horse,3,3,True,3,True,1,0043_s0.png
+43,A photo of three horses,1,horse,3,3,True,3,True,1,0043_s1.png
+43,A photo of three horses,2,horse,3,3,True,3,True,1,0043_s2.png
+43,A photo of three horses,3,horse,3,4,False,3,True,1,0043_s3.png
+44,A photo of five backpacks on the ground,0,backpack,5,7,False,5,True,1,0044_s0.png
+44,A photo of five backpacks on the ground,1,backpack,5,6,False,5,True,1,0044_s1.png
+44,A photo of five backpacks on the ground,2,backpack,5,7,False,5,True,1,0044_s2.png
+44,A photo of five backpacks on the ground,3,backpack,5,4,False,5,True,1,0044_s3.png
+45,A photo of five clocks on the grass,0,clock,5,9,False,5,True,1,0045_s0.png
+45,A photo of five clocks on the grass,1,clock,5,6,False,5,True,1,0045_s1.png
+45,A photo of five clocks on the grass,2,clock,5,7,False,5,True,1,0045_s2.png
+45,A photo of five clocks on the grass,3,clock,5,4,False,5,True,1,0045_s3.png
+46,A photo of seven cars,0,car,7,0,False,7,True,1,0046_s0.png
+46,A photo of seven cars,1,car,7,0,False,7,True,1,0046_s1.png
+46,A photo of seven cars,2,car,7,5,False,7,True,1,0046_s2.png
+46,A photo of seven cars,3,car,7,2,False,7,True,1,0046_s3.png
+47,A photo of five cows,0,cow,5,6,False,5,True,1,0047_s0.png
+47,A photo of five cows,1,cow,5,6,False,5,True,1,0047_s1.png
+47,A photo of five cows,2,cow,5,6,False,5,True,1,0047_s2.png
+47,A photo of five cows,3,cow,5,7,False,5,True,1,0047_s3.png
+48,A photo of four cars on the road,0,car,4,6,False,4,True,1,0048_s0.png
+48,A photo of four cars on the road,1,car,4,8,False,4,True,1,0048_s1.png
+48,A photo of four cars on the road,2,car,4,9,False,4,True,1,0048_s2.png
+48,A photo of four cars on the road,3,car,4,9,False,4,True,1,0048_s3.png
+49,A photo of ten sheep on the road,0,sheep,10,12,False,10,True,1,0049_s0.png
+49,A photo of ten sheep on the road,1,sheep,10,12,False,10,True,1,0049_s1.png
+49,A photo of ten sheep on the road,2,sheep,10,9,False,10,True,1,0049_s2.png
+49,A photo of ten sheep on the road,3,sheep,10,9,False,10,True,1,0049_s3.png
+50,A photo of five horses on the grass,0,horse,5,4,False,5,True,1,0050_s0.png
+50,A photo of five horses on the grass,1,horse,5,4,False,5,True,1,0050_s1.png
+50,A photo of five horses on the grass,2,horse,5,6,False,5,True,1,0050_s2.png
+50,A photo of five horses on the grass,3,horse,5,5,True,5,True,1,0050_s3.png
+51,A photo of four airplanes on the ground,0,airplane,4,4,True,4,True,1,0051_s0.png
+51,A photo of four airplanes on the ground,1,airplane,4,4,True,4,True,1,0051_s1.png
+51,A photo of four airplanes on the ground,2,airplane,4,4,True,4,True,1,0051_s2.png
+51,A photo of four airplanes on the ground,3,airplane,4,6,False,4,True,1,0051_s3.png
+52,A photo of ten dogs,0,dog,10,8,False,10,True,1,0052_s0.png
+52,A photo of ten dogs,1,dog,10,10,True,10,True,1,0052_s1.png
+52,A photo of ten dogs,2,dog,10,16,False,10,True,1,0052_s2.png
+52,A photo of ten dogs,3,dog,10,14,False,10,True,1,0052_s3.png
+53,A photo of four cats,0,cat,4,3,False,4,True,1,0053_s0.png
+53,A photo of four cats,1,cat,4,4,True,4,True,1,0053_s1.png
+53,A photo of four cats,2,cat,4,5,False,4,True,1,0053_s2.png
+53,A photo of four cats,3,cat,4,5,False,4,True,1,0053_s3.png
+54,A photo of four cell phones,0,cell phone,4,6,False,4,True,1,0054_s0.png
+54,A photo of four cell phones,1,cell phone,4,5,False,4,True,1,0054_s1.png
+54,A photo of four cell phones,2,cell phone,4,7,False,4,True,1,0054_s2.png
+54,A photo of four cell phones,3,cell phone,4,7,False,4,True,1,0054_s3.png
+55,A photo of two dogs on the road,0,dog,2,2,True,2,True,1,0055_s0.png
+55,A photo of two dogs on the road,1,dog,2,2,True,2,True,1,0055_s1.png
+55,A photo of two dogs on the road,2,dog,2,2,True,2,True,1,0055_s2.png
+55,A photo of two dogs on the road,3,dog,2,2,True,2,True,1,0055_s3.png
+56,A photo of three cats,0,cat,3,3,True,3,True,1,0056_s0.png
+56,A photo of three cats,1,cat,3,3,True,3,True,1,0056_s1.png
+56,A photo of three cats,2,cat,3,3,True,3,True,1,0056_s2.png
+56,A photo of three cats,3,cat,3,3,True,3,True,1,0056_s3.png
+57,A photo of four ties,0,tie,4,6,False,4,True,1,0057_s0.png
+57,A photo of four ties,1,tie,4,5,False,4,True,1,0057_s1.png
+57,A photo of four ties,2,tie,4,6,False,4,True,1,0057_s2.png
+57,A photo of four ties,3,tie,4,4,True,4,True,1,0057_s3.png
+58,A photo of three donuts on the grass,0,donut,3,3,True,3,True,1,0058_s0.png
+58,A photo of three donuts on the grass,1,donut,3,3,True,3,True,1,0058_s1.png
+58,A photo of three donuts on the grass,2,donut,3,4,False,3,True,1,0058_s2.png
+58,A photo of three donuts on the grass,3,donut,3,6,False,3,True,1,0058_s3.png
+59,A photo of four birds,0,bird,4,4,True,4,True,1,0059_s0.png
+59,A photo of four birds,1,bird,4,5,False,4,True,1,0059_s1.png
+59,A photo of four birds,2,bird,4,6,False,4,True,1,0059_s2.png
+59,A photo of four birds,3,bird,4,6,False,4,True,1,0059_s3.png
+60,A photo of ten ties,0,tie,10,10,True,10,True,1,0060_s0.png
+60,A photo of ten ties,1,tie,10,8,False,10,True,1,0060_s1.png
+60,A photo of ten ties,2,tie,10,8,False,10,True,1,0060_s2.png
+60,A photo of ten ties,3,tie,10,11,False,10,True,1,0060_s3.png
+61,A photo of ten dogs,0,dog,10,8,False,10,True,1,0061_s0.png
+61,A photo of ten dogs,1,dog,10,10,True,10,True,1,0061_s1.png
+61,A photo of ten dogs,2,dog,10,16,False,10,True,1,0061_s2.png
+61,A photo of ten dogs,3,dog,10,14,False,10,True,1,0061_s3.png
+62,A photo of five bowls,0,bowl,5,6,False,5,True,1,0062_s0.png
+62,A photo of five bowls,1,bowl,5,7,False,5,True,1,0062_s1.png
+62,A photo of five bowls,2,bowl,5,5,True,5,True,1,0062_s2.png
+62,A photo of five bowls,3,bowl,5,5,True,5,True,1,0062_s3.png
+63,A photo of three cups on the ground,0,cup,3,3,True,3,True,1,0063_s0.png
+63,A photo of three cups on the ground,1,cup,3,3,True,3,True,1,0063_s1.png
+63,A photo of three cups on the ground,2,cup,3,4,False,3,True,1,0063_s2.png
+63,A photo of three cups on the ground,3,cup,3,3,True,3,True,1,0063_s3.png
+64,A photo of seven sports balls on the grass,0,sports ball,7,9,False,7,True,1,0064_s0.png
+64,A photo of seven sports balls on the grass,1,sports ball,7,7,True,7,True,1,0064_s1.png
+64,A photo of seven sports balls on the grass,2,sports ball,7,11,False,7,True,1,0064_s2.png
+64,A photo of seven sports balls on the grass,3,sports ball,7,9,False,7,True,1,0064_s3.png
+65,A photo of five cows on the road,0,cow,5,8,False,5,True,1,0065_s0.png
+65,A photo of five cows on the road,1,cow,5,8,False,5,True,1,0065_s1.png
+65,A photo of five cows on the road,2,cow,5,8,False,5,True,1,0065_s2.png
+65,A photo of five cows on the road,3,cow,5,6,False,5,True,1,0065_s3.png
+66,A photo of three cups on the road,0,cup,3,2,False,3,True,1,0066_s0.png
+66,A photo of three cups on the road,1,cup,3,3,True,3,True,1,0066_s1.png
+66,A photo of three cups on the road,2,cup,3,3,True,3,True,1,0066_s2.png
+66,A photo of three cups on the road,3,cup,3,2,False,3,True,1,0066_s3.png
+67,A photo of seven sports balls,0,sports ball,7,11,False,7,True,1,0067_s0.png
+67,A photo of seven sports balls,1,sports ball,7,10,False,7,True,1,0067_s1.png
+67,A photo of seven sports balls,2,sports ball,7,8,False,7,True,1,0067_s2.png
+67,A photo of seven sports balls,3,sports ball,7,11,False,7,True,1,0067_s3.png
+68,A photo of three airplanes on the grass,0,airplane,3,6,False,3,True,1,0068_s0.png
+68,A photo of three airplanes on the grass,1,airplane,3,2,False,3,True,1,0068_s1.png
+68,A photo of three airplanes on the grass,2,airplane,3,4,False,3,True,1,0068_s2.png
+68,A photo of three airplanes on the grass,3,airplane,3,4,False,3,True,1,0068_s3.png
+69,A photo of five cows on the grass,0,cow,5,8,False,5,True,1,0069_s0.png
+69,A photo of five cows on the grass,1,cow,5,8,False,5,True,1,0069_s1.png
+69,A photo of five cows on the grass,2,cow,5,7,False,5,True,1,0069_s2.png
+69,A photo of five cows on the grass,3,cow,5,6,False,5,True,1,0069_s3.png
+70,A photo of four elephants,0,elephant,4,3,False,4,True,1,0070_s0.png
+70,A photo of four elephants,1,elephant,4,3,False,4,True,1,0070_s1.png
+70,A photo of four elephants,2,elephant,4,3,False,4,True,1,0070_s2.png
+70,A photo of four elephants,3,elephant,4,3,False,4,True,1,0070_s3.png
+71,A photo of two apples on the road,0,apple,2,2,True,2,True,1,0071_s0.png
+71,A photo of two apples on the road,1,apple,2,2,True,2,True,1,0071_s1.png
+71,A photo of two apples on the road,2,apple,2,2,True,2,True,1,0071_s2.png
+71,A photo of two apples on the road,3,apple,2,1,False,2,True,1,0071_s3.png
+72,A photo of ten cups,0,cup,10,12,False,10,True,1,0072_s0.png
+72,A photo of ten cups,1,cup,10,8,False,10,True,1,0072_s1.png
+72,A photo of ten cups,2,cup,10,20,False,10,True,1,0072_s2.png
+72,A photo of ten cups,3,cup,10,10,True,10,True,1,0072_s3.png
+73,A photo of two birds on the grass,0,bird,2,2,True,2,True,1,0073_s0.png
+73,A photo of two birds on the grass,1,bird,2,2,True,2,True,1,0073_s1.png
+73,A photo of two birds on the grass,2,bird,2,2,True,2,True,1,0073_s2.png
+73,A photo of two birds on the grass,3,bird,2,2,True,2,True,1,0073_s3.png
+74,A photo of ten sports balls,0,sports ball,10,19,False,10,True,1,0074_s0.png
+74,A photo of ten sports balls,1,sports ball,10,10,True,10,True,1,0074_s1.png
+74,A photo of ten sports balls,2,sports ball,10,13,False,10,True,1,0074_s2.png
+74,A photo of ten sports balls,3,sports ball,10,16,False,10,True,1,0074_s3.png
+75,A photo of three cell phones,0,cell phone,3,4,False,3,True,1,0075_s0.png
+75,A photo of three cell phones,1,cell phone,3,3,True,3,True,1,0075_s1.png
+75,A photo of three cell phones,2,cell phone,3,5,False,3,True,1,0075_s2.png
+75,A photo of three cell phones,3,cell phone,3,4,False,3,True,1,0075_s3.png
+76,A photo of seven birds on the ground,0,bird,7,9,False,7,True,1,0076_s0.png
+76,A photo of seven birds on the ground,1,bird,7,10,False,7,True,1,0076_s1.png
+76,A photo of seven birds on the ground,2,bird,7,10,False,7,True,1,0076_s2.png
+76,A photo of seven birds on the ground,3,bird,7,8,False,7,True,1,0076_s3.png
+77,A photo of seven bears on the ground,0,bear,7,5,False,7,True,1,0077_s0.png
+77,A photo of seven bears on the ground,1,bear,7,8,False,7,True,1,0077_s1.png
+77,A photo of seven bears on the ground,2,bear,7,6,False,7,True,1,0077_s2.png
+77,A photo of seven bears on the ground,3,bear,7,5,False,7,True,1,0077_s3.png
+78,A photo of seven backpacks,0,backpack,7,11,False,7,True,1,0078_s0.png
+78,A photo of seven backpacks,1,backpack,7,8,False,7,True,1,0078_s1.png
+78,A photo of seven backpacks,2,backpack,7,11,False,7,True,1,0078_s2.png
+78,A photo of seven backpacks,3,backpack,7,9,False,7,True,1,0078_s3.png
+79,A photo of ten cups,0,cup,10,12,False,10,True,1,0079_s0.png
+79,A photo of ten cups,1,cup,10,8,False,10,True,1,0079_s1.png
+79,A photo of ten cups,2,cup,10,20,False,10,True,1,0079_s2.png
+79,A photo of ten cups,3,cup,10,10,True,10,True,1,0079_s3.png
+80,A photo of four horses,0,horse,4,4,True,4,True,1,0080_s0.png
+80,A photo of four horses,1,horse,4,4,True,4,True,1,0080_s1.png
+80,A photo of four horses,2,horse,4,5,False,4,True,1,0080_s2.png
+80,A photo of four horses,3,horse,4,4,True,4,True,1,0080_s3.png
+81,A photo of seven airplanes on the ground,0,airplane,7,19,False,7,True,1,0081_s0.png
+81,A photo of seven airplanes on the ground,1,airplane,7,13,False,7,True,1,0081_s1.png
+81,A photo of seven airplanes on the ground,2,airplane,7,8,False,7,True,1,0081_s2.png
+81,A photo of seven airplanes on the ground,3,airplane,7,6,False,7,True,1,0081_s3.png
+82,A photo of seven sports balls,0,sports ball,7,11,False,7,True,1,0082_s0.png
+82,A photo of seven sports balls,1,sports ball,7,10,False,7,True,1,0082_s1.png
+82,A photo of seven sports balls,2,sports ball,7,8,False,7,True,1,0082_s2.png
+82,A photo of seven sports balls,3,sports ball,7,11,False,7,True,1,0082_s3.png
+83,A photo of three horses on the grass,0,horse,3,3,True,3,True,1,0083_s0.png
+83,A photo of three horses on the grass,1,horse,3,3,True,3,True,1,0083_s1.png
+83,A photo of three horses on the grass,2,horse,3,4,False,3,True,1,0083_s2.png
+83,A photo of three horses on the grass,3,horse,3,3,True,3,True,1,0083_s3.png
+84,A photo of four birds on the road,0,bird,4,3,False,4,True,1,0084_s0.png
+84,A photo of four birds on the road,1,bird,4,4,True,4,True,1,0084_s1.png
+84,A photo of four birds on the road,2,bird,4,3,False,4,True,1,0084_s2.png
+84,A photo of four birds on the road,3,bird,4,3,False,4,True,1,0084_s3.png
+85,A photo of three elephants on the road,0,elephant,3,3,True,3,True,1,0085_s0.png
+85,A photo of three elephants on the road,1,elephant,3,3,True,3,True,1,0085_s1.png
+85,A photo of three elephants on the road,2,elephant,3,3,True,3,True,1,0085_s2.png
+85,A photo of three elephants on the road,3,elephant,3,4,False,3,True,1,0085_s3.png
+86,A photo of four cats on the grass,0,cat,4,3,False,4,True,1,0086_s0.png
+86,A photo of four cats on the grass,1,cat,4,4,True,4,True,1,0086_s1.png
+86,A photo of four cats on the grass,2,cat,4,4,True,4,True,1,0086_s2.png
+86,A photo of four cats on the grass,3,cat,4,3,False,4,True,1,0086_s3.png
+87,A photo of four donuts on the grass,0,donut,4,4,True,4,True,1,0087_s0.png
+87,A photo of four donuts on the grass,1,donut,4,5,False,4,True,1,0087_s1.png
+87,A photo of four donuts on the grass,2,donut,4,4,True,4,True,1,0087_s2.png
+87,A photo of four donuts on the grass,3,donut,4,5,False,4,True,1,0087_s3.png
+88,A photo of two donuts,0,donut,2,3,False,2,True,1,0088_s0.png
+88,A photo of two donuts,1,donut,2,2,True,2,True,1,0088_s1.png
+88,A photo of two donuts,2,donut,2,2,True,2,True,1,0088_s2.png
+88,A photo of two donuts,3,donut,2,3,False,2,True,1,0088_s3.png
+89,A photo of three cars on the ground,0,car,3,5,False,3,True,1,0089_s0.png
+89,A photo of three cars on the ground,1,car,3,4,False,3,True,1,0089_s1.png
+89,A photo of three cars on the ground,2,car,3,4,False,3,True,1,0089_s2.png
+89,A photo of three cars on the ground,3,car,3,4,False,3,True,1,0089_s3.png
+90,A photo of ten baseball gloves on the grass,0,baseball glove,10,9,False,10,True,1,0090_s0.png
+90,A photo of ten baseball gloves on the grass,1,baseball glove,10,7,False,10,True,1,0090_s1.png
+90,A photo of ten baseball gloves on the grass,2,baseball glove,10,4,False,10,True,1,0090_s2.png
+90,A photo of ten baseball gloves on the grass,3,baseball glove,10,5,False,10,True,1,0090_s3.png
+91,A photo of seven bowls,0,bowl,7,8,False,7,True,1,0091_s0.png
+91,A photo of seven bowls,1,bowl,7,7,True,7,True,1,0091_s1.png
+91,A photo of seven bowls,2,bowl,7,7,True,7,True,1,0091_s2.png
+91,A photo of seven bowls,3,bowl,7,6,False,7,True,1,0091_s3.png
+92,A photo of ten elephants on the ground,0,elephant,10,3,False,10,True,1,0092_s0.png
+92,A photo of ten elephants on the ground,1,elephant,10,6,False,10,True,1,0092_s1.png
+92,A photo of ten elephants on the ground,2,elephant,10,17,False,10,True,1,0092_s2.png
+92,A photo of ten elephants on the ground,3,elephant,10,11,False,10,True,1,0092_s3.png
+93,A photo of four bowls on the ground,0,bowl,4,4,True,4,True,1,0093_s0.png
+93,A photo of four bowls on the ground,1,bowl,4,5,False,4,True,1,0093_s1.png
+93,A photo of four bowls on the ground,2,bowl,4,4,True,4,True,1,0093_s2.png
+93,A photo of four bowls on the ground,3,bowl,4,6,False,4,True,1,0093_s3.png
+94,A photo of three airplanes on the grass,0,airplane,3,6,False,3,True,1,0094_s0.png
+94,A photo of three airplanes on the grass,1,airplane,3,2,False,3,True,1,0094_s1.png
+94,A photo of three airplanes on the grass,2,airplane,3,4,False,3,True,1,0094_s2.png
+94,A photo of three airplanes on the grass,3,airplane,3,4,False,3,True,1,0094_s3.png
+95,A photo of five clocks,0,clock,5,10,False,5,True,1,0095_s0.png
+95,A photo of five clocks,1,clock,5,7,False,5,True,1,0095_s1.png
+95,A photo of five clocks,2,clock,5,5,True,5,True,1,0095_s2.png
+95,A photo of five clocks,3,clock,5,6,False,5,True,1,0095_s3.png
+96,A photo of ten cats,0,cat,10,8,False,10,True,1,0096_s0.png
+96,A photo of ten cats,1,cat,10,11,False,10,True,1,0096_s1.png
+96,A photo of ten cats,2,cat,10,16,False,10,True,1,0096_s2.png
+96,A photo of ten cats,3,cat,10,15,False,10,True,1,0096_s3.png
+97,A photo of five cows on the road,0,cow,5,8,False,5,True,1,0097_s0.png
+97,A photo of five cows on the road,1,cow,5,8,False,5,True,1,0097_s1.png
+97,A photo of five cows on the road,2,cow,5,8,False,5,True,1,0097_s2.png
+97,A photo of five cows on the road,3,cow,5,6,False,5,True,1,0097_s3.png
+98,A photo of four bears,0,bear,4,3,False,4,True,1,0098_s0.png
+98,A photo of four bears,1,bear,4,4,True,4,True,1,0098_s1.png
+98,A photo of four bears,2,bear,4,4,True,4,True,1,0098_s2.png
+98,A photo of four bears,3,bear,4,5,False,4,True,1,0098_s3.png
+99,A photo of two backpacks,0,backpack,2,2,True,2,True,1,0099_s0.png
+99,A photo of two backpacks,1,backpack,2,2,True,2,True,1,0099_s1.png
+99,A photo of two backpacks,2,backpack,2,2,True,2,True,1,0099_s2.png
+99,A photo of two backpacks,3,backpack,2,2,True,2,True,1,0099_s3.png
+100,A photo of two cows on the road,0,cow,2,3,False,2,True,1,0100_s0.png
+100,A photo of two cows on the road,1,cow,2,2,True,2,True,1,0100_s1.png
+100,A photo of two cows on the road,2,cow,2,5,False,2,True,1,0100_s2.png
+100,A photo of two cows on the road,3,cow,2,2,True,2,True,1,0100_s3.png
+101,A photo of three bears,0,bear,3,3,True,3,True,1,0101_s0.png
+101,A photo of three bears,1,bear,3,3,True,3,True,1,0101_s1.png
+101,A photo of three bears,2,bear,3,4,False,3,True,1,0101_s2.png
+101,A photo of three bears,3,bear,3,3,True,3,True,1,0101_s3.png
+102,A photo of five bears on the road,0,bear,5,4,False,5,True,1,0102_s0.png
+102,A photo of five bears on the road,1,bear,5,4,False,5,True,1,0102_s1.png
+102,A photo of five bears on the road,2,bear,5,4,False,5,True,1,0102_s2.png
+102,A photo of five bears on the road,3,bear,5,5,True,5,True,1,0102_s3.png
+103,A photo of two apples,0,apple,2,2,True,2,True,1,0103_s0.png
+103,A photo of two apples,1,apple,2,4,False,2,True,1,0103_s1.png
+103,A photo of two apples,2,apple,2,2,True,2,True,1,0103_s2.png
+103,A photo of two apples,3,apple,2,2,True,2,True,1,0103_s3.png
+104,A photo of four bowls,0,bowl,4,5,False,4,True,1,0104_s0.png
+104,A photo of four bowls,1,bowl,4,4,True,4,True,1,0104_s1.png
+104,A photo of four bowls,2,bowl,4,4,True,4,True,1,0104_s2.png
+104,A photo of four bowls,3,bowl,4,4,True,4,True,1,0104_s3.png
+105,A photo of two clocks on the road,0,clock,2,8,False,2,True,1,0105_s0.png
+105,A photo of two clocks on the road,1,clock,2,3,False,2,True,1,0105_s1.png
+105,A photo of two clocks on the road,2,clock,2,2,True,2,True,1,0105_s2.png
+105,A photo of two clocks on the road,3,clock,2,4,False,2,True,1,0105_s3.png
+106,A photo of two elephants,0,elephant,2,2,True,2,True,1,0106_s0.png
+106,A photo of two elephants,1,elephant,2,2,True,2,True,1,0106_s1.png
+106,A photo of two elephants,2,elephant,2,2,True,2,True,1,0106_s2.png
+106,A photo of two elephants,3,elephant,2,2,True,2,True,1,0106_s3.png
+107,A photo of five apples on the road,0,apple,5,3,False,5,True,1,0107_s0.png
+107,A photo of five apples on the road,1,apple,5,8,False,5,True,1,0107_s1.png
+107,A photo of five apples on the road,2,apple,5,5,True,5,True,1,0107_s2.png
+107,A photo of five apples on the road,3,apple,5,4,False,5,True,1,0107_s3.png
+108,A photo of two sheep on the grass,0,sheep,2,3,False,2,True,1,0108_s0.png
+108,A photo of two sheep on the grass,1,sheep,2,2,True,2,True,1,0108_s1.png
+108,A photo of two sheep on the grass,2,sheep,2,3,False,2,True,1,0108_s2.png
+108,A photo of two sheep on the grass,3,sheep,2,2,True,2,True,1,0108_s3.png
+109,A photo of ten ties,0,tie,10,10,True,10,True,1,0109_s0.png
+109,A photo of ten ties,1,tie,10,8,False,10,True,1,0109_s1.png
+109,A photo of ten ties,2,tie,10,8,False,10,True,1,0109_s2.png
+109,A photo of ten ties,3,tie,10,11,False,10,True,1,0109_s3.png
+110,A photo of three elephants on the grass,0,elephant,3,3,True,3,True,1,0110_s0.png
+110,A photo of three elephants on the grass,1,elephant,3,3,True,3,True,1,0110_s1.png
+110,A photo of three elephants on the grass,2,elephant,3,3,True,3,True,1,0110_s2.png
+110,A photo of three elephants on the grass,3,elephant,3,3,True,3,True,1,0110_s3.png
+111,A photo of four cars,0,car,4,5,False,4,True,1,0111_s0.png
+111,A photo of four cars,1,car,4,4,True,4,True,1,0111_s1.png
+111,A photo of four cars,2,car,4,5,False,4,True,1,0111_s2.png
+111,A photo of four cars,3,car,4,3,False,4,True,1,0111_s3.png
+112,A photo of five baseball gloves on the ground,0,baseball glove,5,3,False,5,True,1,0112_s0.png
+112,A photo of five baseball gloves on the ground,1,baseball glove,5,3,False,5,True,1,0112_s1.png
+112,A photo of five baseball gloves on the ground,2,baseball glove,5,4,False,5,True,1,0112_s2.png
+112,A photo of five baseball gloves on the ground,3,baseball glove,5,2,False,5,True,1,0112_s3.png
+113,A photo of three baseball gloves on the grass,0,baseball glove,3,3,True,3,True,1,0113_s0.png
+113,A photo of three baseball gloves on the grass,1,baseball glove,3,2,False,3,True,1,0113_s1.png
+113,A photo of three baseball gloves on the grass,2,baseball glove,3,4,False,3,True,1,0113_s2.png
+113,A photo of three baseball gloves on the grass,3,baseball glove,3,2,False,3,True,1,0113_s3.png
+114,A photo of ten cell phones,0,cell phone,10,12,False,10,True,1,0114_s0.png
+114,A photo of ten cell phones,1,cell phone,10,22,False,10,True,1,0114_s1.png
+114,A photo of ten cell phones,2,cell phone,10,20,False,10,True,1,0114_s2.png
+114,A photo of ten cell phones,3,cell phone,10,14,False,10,True,1,0114_s3.png
+115,A photo of four dogs on the road,0,dog,4,4,True,4,True,1,0115_s0.png
+115,A photo of four dogs on the road,1,dog,4,4,True,4,True,1,0115_s1.png
+115,A photo of four dogs on the road,2,dog,4,4,True,4,True,1,0115_s2.png
+115,A photo of four dogs on the road,3,dog,4,5,False,4,True,1,0115_s3.png
+116,A photo of five clocks,0,clock,5,10,False,5,True,1,0116_s0.png
+116,A photo of five clocks,1,clock,5,7,False,5,True,1,0116_s1.png
+116,A photo of five clocks,2,clock,5,5,True,5,True,1,0116_s2.png
+116,A photo of five clocks,3,clock,5,6,False,5,True,1,0116_s3.png
+117,A photo of seven horses,0,horse,7,6,False,7,True,1,0117_s0.png
+117,A photo of seven horses,1,horse,7,6,False,7,True,1,0117_s1.png
+117,A photo of seven horses,2,horse,7,12,False,7,True,1,0117_s2.png
+117,A photo of seven horses,3,horse,7,7,True,7,True,1,0117_s3.png
+118,A photo of five birds on the road,0,bird,5,6,False,5,True,1,0118_s0.png
+118,A photo of five birds on the road,1,bird,5,5,True,5,True,1,0118_s1.png
+118,A photo of five birds on the road,2,bird,5,5,True,5,True,1,0118_s2.png
+118,A photo of five birds on the road,3,bird,5,5,True,5,True,1,0118_s3.png
+119,A photo of seven cows on the ground,0,cow,7,11,False,7,True,1,0119_s0.png
+119,A photo of seven cows on the ground,1,cow,7,12,False,7,True,1,0119_s1.png
+119,A photo of seven cows on the ground,2,cow,7,11,False,7,True,1,0119_s2.png
+119,A photo of seven cows on the ground,3,cow,7,13,False,7,True,1,0119_s3.png
+120,A photo of two donuts,0,donut,2,3,False,2,True,1,0120_s0.png
+120,A photo of two donuts,1,donut,2,2,True,2,True,1,0120_s1.png
+120,A photo of two donuts,2,donut,2,2,True,2,True,1,0120_s2.png
+120,A photo of two donuts,3,donut,2,3,False,2,True,1,0120_s3.png
+121,A photo of ten backpacks on the grass,0,backpack,10,18,False,10,True,1,0121_s0.png
+121,A photo of ten backpacks on the grass,1,backpack,10,15,False,10,True,1,0121_s1.png
+121,A photo of ten backpacks on the grass,2,backpack,10,14,False,10,True,1,0121_s2.png
+121,A photo of ten backpacks on the grass,3,backpack,10,10,True,10,True,1,0121_s3.png
+122,A photo of ten sheep on the grass,0,sheep,10,24,False,10,True,1,0122_s0.png
+122,A photo of ten sheep on the grass,1,sheep,10,17,False,10,True,1,0122_s1.png
+122,A photo of ten sheep on the grass,2,sheep,10,22,False,10,True,1,0122_s2.png
+122,A photo of ten sheep on the grass,3,sheep,10,27,False,10,True,1,0122_s3.png
+123,A photo of seven cars on the grass,0,car,7,18,False,7,True,1,0123_s0.png
+123,A photo of seven cars on the grass,1,car,7,0,False,7,True,1,0123_s1.png
+123,A photo of seven cars on the grass,2,car,7,9,False,7,True,1,0123_s2.png
+123,A photo of seven cars on the grass,3,car,7,9,False,7,True,1,0123_s3.png
+124,A photo of five bears,0,bear,5,5,True,5,True,1,0124_s0.png
+124,A photo of five bears,1,bear,5,4,False,5,True,1,0124_s1.png
+124,A photo of five bears,2,bear,5,5,True,5,True,1,0124_s2.png
+124,A photo of five bears,3,bear,5,7,False,5,True,1,0124_s3.png
+125,A photo of three cell phones,0,cell phone,3,4,False,3,True,1,0125_s0.png
+125,A photo of three cell phones,1,cell phone,3,3,True,3,True,1,0125_s1.png
+125,A photo of three cell phones,2,cell phone,3,5,False,3,True,1,0125_s2.png
+125,A photo of three cell phones,3,cell phone,3,4,False,3,True,1,0125_s3.png
+126,A photo of two apples,0,apple,2,2,True,2,True,1,0126_s0.png
+126,A photo of two apples,1,apple,2,4,False,2,True,1,0126_s1.png
+126,A photo of two apples,2,apple,2,2,True,2,True,1,0126_s2.png
+126,A photo of two apples,3,apple,2,2,True,2,True,1,0126_s3.png
+127,A photo of ten donuts,0,donut,10,14,False,10,True,1,0127_s0.png
+127,A photo of ten donuts,1,donut,10,9,False,10,True,1,0127_s1.png
+127,A photo of ten donuts,2,donut,10,11,False,10,True,1,0127_s2.png
+127,A photo of ten donuts,3,donut,10,15,False,10,True,1,0127_s3.png
+128,A photo of seven airplanes on the ground,0,airplane,7,19,False,7,True,1,0128_s0.png
+128,A photo of seven airplanes on the ground,1,airplane,7,13,False,7,True,1,0128_s1.png
+128,A photo of seven airplanes on the ground,2,airplane,7,8,False,7,True,1,0128_s2.png
+128,A photo of seven airplanes on the ground,3,airplane,7,6,False,7,True,1,0128_s3.png
+129,A photo of ten baseball gloves,0,baseball glove,10,9,False,10,True,1,0129_s0.png
+129,A photo of ten baseball gloves,1,baseball glove,10,9,False,10,True,1,0129_s1.png
+129,A photo of ten baseball gloves,2,baseball glove,10,5,False,10,True,1,0129_s2.png
+129,A photo of ten baseball gloves,3,baseball glove,10,6,False,10,True,1,0129_s3.png
+130,A photo of two dogs,0,dog,2,2,True,2,True,1,0130_s0.png
+130,A photo of two dogs,1,dog,2,2,True,2,True,1,0130_s1.png
+130,A photo of two dogs,2,dog,2,2,True,2,True,1,0130_s2.png
+130,A photo of two dogs,3,dog,2,2,True,2,True,1,0130_s3.png
+131,A photo of five ties,0,tie,5,6,False,5,True,1,0131_s0.png
+131,A photo of five ties,1,tie,5,7,False,5,True,1,0131_s1.png
+131,A photo of five ties,2,tie,5,7,False,5,True,1,0131_s2.png
+131,A photo of five ties,3,tie,5,5,True,5,True,1,0131_s3.png
+132,A photo of seven ties on the grass,0,tie,7,9,False,7,True,1,0132_s0.png
+132,A photo of seven ties on the grass,1,tie,7,9,False,7,True,1,0132_s1.png
+132,A photo of seven ties on the grass,2,tie,7,8,False,7,True,1,0132_s2.png
+132,A photo of seven ties on the grass,3,tie,7,5,False,7,True,1,0132_s3.png
+133,A photo of seven cups,0,cup,7,8,False,7,True,1,0133_s0.png
+133,A photo of seven cups,1,cup,7,7,True,7,True,1,0133_s1.png
+133,A photo of seven cups,2,cup,7,7,True,7,True,1,0133_s2.png
+133,A photo of seven cups,3,cup,7,6,False,7,True,1,0133_s3.png
+134,A photo of two ties,0,tie,2,2,True,2,True,1,0134_s0.png
+134,A photo of two ties,1,tie,2,2,True,2,True,1,0134_s1.png
+134,A photo of two ties,2,tie,2,3,False,2,True,1,0134_s2.png
+134,A photo of two ties,3,tie,2,2,True,2,True,1,0134_s3.png
+135,A photo of two cows,0,cow,2,4,False,2,True,1,0135_s0.png
+135,A photo of two cows,1,cow,2,4,False,2,True,1,0135_s1.png
+135,A photo of two cows,2,cow,2,2,True,2,True,1,0135_s2.png
+135,A photo of two cows,3,cow,2,2,True,2,True,1,0135_s3.png
+136,A photo of two horses on the ground,0,horse,2,3,False,2,True,1,0136_s0.png
+136,A photo of two horses on the ground,1,horse,2,2,True,2,True,1,0136_s1.png
+136,A photo of two horses on the ground,2,horse,2,2,True,2,True,1,0136_s2.png
+136,A photo of two horses on the ground,3,horse,2,1,False,2,True,1,0136_s3.png
+137,A photo of seven cell phones,0,cell phone,7,8,False,7,True,1,0137_s0.png
+137,A photo of seven cell phones,1,cell phone,7,10,False,7,True,1,0137_s1.png
+137,A photo of seven cell phones,2,cell phone,7,11,False,7,True,1,0137_s2.png
+137,A photo of seven cell phones,3,cell phone,7,7,True,7,True,1,0137_s3.png
+138,A photo of five airplanes,0,airplane,5,8,False,5,True,1,0138_s0.png
+138,A photo of five airplanes,1,airplane,5,4,False,5,True,1,0138_s1.png
+138,A photo of five airplanes,2,airplane,5,6,False,5,True,1,0138_s2.png
+138,A photo of five airplanes,3,airplane,5,4,False,5,True,1,0138_s3.png
+139,A photo of two cars on the road,0,car,2,3,False,2,True,1,0139_s0.png
+139,A photo of two cars on the road,1,car,2,3,False,2,True,1,0139_s1.png
+139,A photo of two cars on the road,2,car,2,3,False,2,True,1,0139_s2.png
+139,A photo of two cars on the road,3,car,2,2,True,2,True,1,0139_s3.png
+140,A photo of five bowls,0,bowl,5,6,False,5,True,1,0140_s0.png
+140,A photo of five bowls,1,bowl,5,7,False,5,True,1,0140_s1.png
+140,A photo of five bowls,2,bowl,5,5,True,5,True,1,0140_s2.png
+140,A photo of five bowls,3,bowl,5,5,True,5,True,1,0140_s3.png
+141,A photo of ten cups,0,cup,10,12,False,10,True,1,0141_s0.png
+141,A photo of ten cups,1,cup,10,8,False,10,True,1,0141_s1.png
+141,A photo of ten cups,2,cup,10,20,False,10,True,1,0141_s2.png
+141,A photo of ten cups,3,cup,10,10,True,10,True,1,0141_s3.png
+142,A photo of two clocks,0,clock,2,2,True,2,True,1,0142_s0.png
+142,A photo of two clocks,1,clock,2,2,True,2,True,1,0142_s1.png
+142,A photo of two clocks,2,clock,2,6,False,2,True,1,0142_s2.png
+142,A photo of two clocks,3,clock,2,3,False,2,True,1,0142_s3.png
+143,A photo of four apples,0,apple,4,5,False,4,True,1,0143_s0.png
+143,A photo of four apples,1,apple,4,8,False,4,True,1,0143_s1.png
+143,A photo of four apples,2,apple,4,4,True,4,True,1,0143_s2.png
+143,A photo of four apples,3,apple,4,7,False,4,True,1,0143_s3.png
+144,A photo of four airplanes on the grass,0,airplane,4,6,False,4,True,1,0144_s0.png
+144,A photo of four airplanes on the grass,1,airplane,4,4,True,4,True,1,0144_s1.png
+144,A photo of four airplanes on the grass,2,airplane,4,4,True,4,True,1,0144_s2.png
+144,A photo of four airplanes on the grass,3,airplane,4,4,True,4,True,1,0144_s3.png
+145,A photo of ten apples on the road,0,apple,10,41,False,10,True,1,0145_s0.png
+145,A photo of ten apples on the road,1,apple,10,9,False,10,True,1,0145_s1.png
+145,A photo of ten apples on the road,2,apple,10,18,False,10,True,1,0145_s2.png
+145,A photo of ten apples on the road,3,apple,10,6,False,10,True,1,0145_s3.png
+146,A photo of two horses on the road,0,horse,2,2,True,2,True,1,0146_s0.png
+146,A photo of two horses on the road,1,horse,2,2,True,2,True,1,0146_s1.png
+146,A photo of two horses on the road,2,horse,2,3,False,2,True,1,0146_s2.png
+146,A photo of two horses on the road,3,horse,2,2,True,2,True,1,0146_s3.png
+147,A photo of two elephants,0,elephant,2,2,True,2,True,1,0147_s0.png
+147,A photo of two elephants,1,elephant,2,2,True,2,True,1,0147_s1.png
+147,A photo of two elephants,2,elephant,2,2,True,2,True,1,0147_s2.png
+147,A photo of two elephants,3,elephant,2,2,True,2,True,1,0147_s3.png
+148,A photo of five apples,0,apple,5,5,True,5,True,1,0148_s0.png
+148,A photo of five apples,1,apple,5,8,False,5,True,1,0148_s1.png
+148,A photo of five apples,2,apple,5,5,True,5,True,1,0148_s2.png
+148,A photo of five apples,3,apple,5,9,False,5,True,1,0148_s3.png
+149,A photo of ten cats,0,cat,10,8,False,10,True,1,0149_s0.png
+149,A photo of ten cats,1,cat,10,11,False,10,True,1,0149_s1.png
+149,A photo of ten cats,2,cat,10,16,False,10,True,1,0149_s2.png
+149,A photo of ten cats,3,cat,10,15,False,10,True,1,0149_s3.png
+150,A photo of three birds on the grass,0,bird,3,3,True,3,True,1,0150_s0.png
+150,A photo of three birds on the grass,1,bird,3,4,False,3,True,1,0150_s1.png
+150,A photo of three birds on the grass,2,bird,3,4,False,3,True,1,0150_s2.png
+150,A photo of three birds on the grass,3,bird,3,3,True,3,True,1,0150_s3.png
+151,A photo of seven horses on the road,0,horse,7,10,False,7,True,1,0151_s0.png
+151,A photo of seven horses on the road,1,horse,7,7,True,7,True,1,0151_s1.png
+151,A photo of seven horses on the road,2,horse,7,6,False,7,True,1,0151_s2.png
+151,A photo of seven horses on the road,3,horse,7,8,False,7,True,1,0151_s3.png
+152,A photo of three sheep on the road,0,sheep,3,3,True,3,True,1,0152_s0.png
+152,A photo of three sheep on the road,1,sheep,3,3,True,3,True,1,0152_s1.png
+152,A photo of three sheep on the road,2,sheep,3,3,True,3,True,1,0152_s2.png
+152,A photo of three sheep on the road,3,sheep,3,3,True,3,True,1,0152_s3.png
+153,A photo of three cars,0,car,3,3,True,3,True,1,0153_s0.png
+153,A photo of three cars,1,car,3,3,True,3,True,1,0153_s1.png
+153,A photo of three cars,2,car,3,2,False,3,True,1,0153_s2.png
+153,A photo of three cars,3,car,3,2,False,3,True,1,0153_s3.png
+154,A photo of two birds,0,bird,2,2,True,2,True,1,0154_s0.png
+154,A photo of two birds,1,bird,2,2,True,2,True,1,0154_s1.png
+154,A photo of two birds,2,bird,2,2,True,2,True,1,0154_s2.png
+154,A photo of two birds,3,bird,2,2,True,2,True,1,0154_s3.png
+155,A photo of four cats on the road,0,cat,4,4,True,4,True,1,0155_s0.png
+155,A photo of four cats on the road,1,cat,4,4,True,4,True,1,0155_s1.png
+155,A photo of four cats on the road,2,cat,4,4,True,4,True,1,0155_s2.png
+155,A photo of four cats on the road,3,cat,4,4,True,4,True,1,0155_s3.png
+156,A photo of seven cats on the road,0,cat,7,7,True,7,True,1,0156_s0.png
+156,A photo of seven cats on the road,1,cat,7,8,False,7,True,1,0156_s1.png
+156,A photo of seven cats on the road,2,cat,7,7,True,7,True,1,0156_s2.png
+156,A photo of seven cats on the road,3,cat,7,5,False,7,True,1,0156_s3.png
+157,A photo of two cars on the grass,0,car,2,3,False,2,True,1,0157_s0.png
+157,A photo of two cars on the grass,1,car,2,1,False,2,True,1,0157_s1.png
+157,A photo of two cars on the grass,2,car,2,2,True,2,True,1,0157_s2.png
+157,A photo of two cars on the grass,3,car,2,2,True,2,True,1,0157_s3.png
+158,A photo of five bowls,0,bowl,5,6,False,5,True,1,0158_s0.png
+158,A photo of five bowls,1,bowl,5,7,False,5,True,1,0158_s1.png
+158,A photo of five bowls,2,bowl,5,5,True,5,True,1,0158_s2.png
+158,A photo of five bowls,3,bowl,5,5,True,5,True,1,0158_s3.png
+159,A photo of five bowls on the road,0,bowl,5,6,False,5,True,1,0159_s0.png
+159,A photo of five bowls on the road,1,bowl,5,6,False,5,True,1,0159_s1.png
+159,A photo of five bowls on the road,2,bowl,5,6,False,5,True,1,0159_s2.png
+159,A photo of five bowls on the road,3,bowl,5,5,True,5,True,1,0159_s3.png
+160,A photo of four baseball gloves on the grass,0,baseball glove,4,3,False,4,True,1,0160_s0.png
+160,A photo of four baseball gloves on the grass,1,baseball glove,4,4,True,4,True,1,0160_s1.png
+160,A photo of four baseball gloves on the grass,2,baseball glove,4,4,True,4,True,1,0160_s2.png
+160,A photo of four baseball gloves on the grass,3,baseball glove,4,2,False,4,True,1,0160_s3.png
+161,A photo of three baseball gloves,0,baseball glove,3,3,True,3,True,1,0161_s0.png
+161,A photo of three baseball gloves,1,baseball glove,3,5,False,3,True,1,0161_s1.png
+161,A photo of three baseball gloves,2,baseball glove,3,4,False,3,True,1,0161_s2.png
+161,A photo of three baseball gloves,3,baseball glove,3,2,False,3,True,1,0161_s3.png
+162,A photo of three backpacks,0,backpack,3,3,True,3,True,1,0162_s0.png
+162,A photo of three backpacks,1,backpack,3,3,True,3,True,1,0162_s1.png
+162,A photo of three backpacks,2,backpack,3,2,False,3,True,1,0162_s2.png
+162,A photo of three backpacks,3,backpack,3,2,False,3,True,1,0162_s3.png
+163,A photo of three airplanes,0,airplane,3,7,False,3,True,1,0163_s0.png
+163,A photo of three airplanes,1,airplane,3,4,False,3,True,1,0163_s1.png
+163,A photo of three airplanes,2,airplane,3,4,False,3,True,1,0163_s2.png
+163,A photo of three airplanes,3,airplane,3,5,False,3,True,1,0163_s3.png
+164,A photo of two sports balls on the road,0,sports ball,2,2,True,2,True,1,0164_s0.png
+164,A photo of two sports balls on the road,1,sports ball,2,2,True,2,True,1,0164_s1.png
+164,A photo of two sports balls on the road,2,sports ball,2,2,True,2,True,1,0164_s2.png
+164,A photo of two sports balls on the road,3,sports ball,2,3,False,2,True,1,0164_s3.png
+165,A photo of two cats,0,cat,2,2,True,2,True,1,0165_s0.png
+165,A photo of two cats,1,cat,2,2,True,2,True,1,0165_s1.png
+165,A photo of two cats,2,cat,2,2,True,2,True,1,0165_s2.png
+165,A photo of two cats,3,cat,2,2,True,2,True,1,0165_s3.png
+166,A photo of five apples,0,apple,5,5,True,5,True,1,0166_s0.png
+166,A photo of five apples,1,apple,5,8,False,5,True,1,0166_s1.png
+166,A photo of five apples,2,apple,5,5,True,5,True,1,0166_s2.png
+166,A photo of five apples,3,apple,5,9,False,5,True,1,0166_s3.png
+167,A photo of three cars on the grass,0,car,3,7,False,3,True,1,0167_s0.png
+167,A photo of three cars on the grass,1,car,3,3,True,3,True,1,0167_s1.png
+167,A photo of three cars on the grass,2,car,3,4,False,3,True,1,0167_s2.png
+167,A photo of three cars on the grass,3,car,3,4,False,3,True,1,0167_s3.png
+168,A photo of seven ties,0,tie,7,5,False,7,True,1,0168_s0.png
+168,A photo of seven ties,1,tie,7,7,True,7,True,1,0168_s1.png
+168,A photo of seven ties,2,tie,7,8,False,7,True,1,0168_s2.png
+168,A photo of seven ties,3,tie,7,7,True,7,True,1,0168_s3.png
+169,A photo of ten backpacks on the road,0,backpack,10,29,False,10,True,1,0169_s0.png
+169,A photo of ten backpacks on the road,1,backpack,10,14,False,10,True,1,0169_s1.png
+169,A photo of ten backpacks on the road,2,backpack,10,19,False,10,True,1,0169_s2.png
+169,A photo of ten backpacks on the road,3,backpack,10,14,False,10,True,1,0169_s3.png
+170,A photo of three bowls,0,bowl,3,4,False,3,True,1,0170_s0.png
+170,A photo of three bowls,1,bowl,3,3,True,3,True,1,0170_s1.png
+170,A photo of three bowls,2,bowl,3,3,True,3,True,1,0170_s2.png
+170,A photo of three bowls,3,bowl,3,2,False,3,True,1,0170_s3.png
+171,A photo of ten cats on the grass,0,cat,10,8,False,10,True,1,0171_s0.png
+171,A photo of ten cats on the grass,1,cat,10,10,True,10,True,1,0171_s1.png
+171,A photo of ten cats on the grass,2,cat,10,13,False,10,True,1,0171_s2.png
+171,A photo of ten cats on the grass,3,cat,10,10,True,10,True,1,0171_s3.png
+172,A photo of three cars,0,car,3,3,True,3,True,1,0172_s0.png
+172,A photo of three cars,1,car,3,3,True,3,True,1,0172_s1.png
+172,A photo of three cars,2,car,3,2,False,3,True,1,0172_s2.png
+172,A photo of three cars,3,car,3,2,False,3,True,1,0172_s3.png
+173,A photo of four dogs,0,dog,4,4,True,4,True,1,0173_s0.png
+173,A photo of four dogs,1,dog,4,4,True,4,True,1,0173_s1.png
+173,A photo of four dogs,2,dog,4,4,True,4,True,1,0173_s2.png
+173,A photo of four dogs,3,dog,4,5,False,4,True,1,0173_s3.png
+174,A photo of five cell phones on the ground,0,cell phone,5,7,False,5,True,1,0174_s0.png
+174,A photo of five cell phones on the ground,1,cell phone,5,7,False,5,True,1,0174_s1.png
+174,A photo of five cell phones on the ground,2,cell phone,5,8,False,5,True,1,0174_s2.png
+174,A photo of five cell phones on the ground,3,cell phone,5,7,False,5,True,1,0174_s3.png
+175,A photo of five horses on the road,0,horse,5,4,False,5,True,1,0175_s0.png
+175,A photo of five horses on the road,1,horse,5,4,False,5,True,1,0175_s1.png
+175,A photo of five horses on the road,2,horse,5,6,False,5,True,1,0175_s2.png
+175,A photo of five horses on the road,3,horse,5,6,False,5,True,1,0175_s3.png
+176,A photo of ten clocks on the ground,0,clock,10,17,False,10,True,1,0176_s0.png
+176,A photo of ten clocks on the ground,1,clock,10,29,False,10,True,1,0176_s1.png
+176,A photo of ten clocks on the ground,2,clock,10,33,False,10,True,1,0176_s2.png
+176,A photo of ten clocks on the ground,3,clock,10,21,False,10,True,1,0176_s3.png
+177,A photo of five donuts on the road,0,donut,5,7,False,5,True,1,0177_s0.png
+177,A photo of five donuts on the road,1,donut,5,6,False,5,True,1,0177_s1.png
+177,A photo of five donuts on the road,2,donut,5,6,False,5,True,1,0177_s2.png
+177,A photo of five donuts on the road,3,donut,5,5,True,5,True,1,0177_s3.png
+178,A photo of five cups,0,cup,5,8,False,5,True,1,0178_s0.png
+178,A photo of five cups,1,cup,5,5,True,5,True,1,0178_s1.png
+178,A photo of five cups,2,cup,5,4,False,5,True,1,0178_s2.png
+178,A photo of five cups,3,cup,5,3,False,5,True,1,0178_s3.png
+179,A photo of two apples on the grass,0,apple,2,2,True,2,True,1,0179_s0.png
+179,A photo of two apples on the grass,1,apple,2,3,False,2,True,1,0179_s1.png
+179,A photo of two apples on the grass,2,apple,2,3,False,2,True,1,0179_s2.png
+179,A photo of two apples on the grass,3,apple,2,2,True,2,True,1,0179_s3.png
+180,A photo of five dogs on the road,0,dog,5,5,True,5,True,1,0180_s0.png
+180,A photo of five dogs on the road,1,dog,5,5,True,5,True,1,0180_s1.png
+180,A photo of five dogs on the road,2,dog,5,5,True,5,True,1,0180_s2.png
+180,A photo of five dogs on the road,3,dog,5,5,True,5,True,1,0180_s3.png
+181,A photo of three cell phones on the grass,0,cell phone,3,3,True,3,True,1,0181_s0.png
+181,A photo of three cell phones on the grass,1,cell phone,3,3,True,3,True,1,0181_s1.png
+181,A photo of three cell phones on the grass,2,cell phone,3,4,False,3,True,1,0181_s2.png
+181,A photo of three cell phones on the grass,3,cell phone,3,6,False,3,True,1,0181_s3.png
+182,A photo of seven dogs on the road,0,dog,7,7,True,7,True,1,0182_s0.png
+182,A photo of seven dogs on the road,1,dog,7,7,True,7,True,1,0182_s1.png
+182,A photo of seven dogs on the road,2,dog,7,11,False,7,True,1,0182_s2.png
+182,A photo of seven dogs on the road,3,dog,7,6,False,7,True,1,0182_s3.png
+183,A photo of three horses,0,horse,3,3,True,3,True,1,0183_s0.png
+183,A photo of three horses,1,horse,3,3,True,3,True,1,0183_s1.png
+183,A photo of three horses,2,horse,3,3,True,3,True,1,0183_s2.png
+183,A photo of three horses,3,horse,3,4,False,3,True,1,0183_s3.png
+184,A photo of seven sports balls,0,sports ball,7,11,False,7,True,1,0184_s0.png
+184,A photo of seven sports balls,1,sports ball,7,10,False,7,True,1,0184_s1.png
+184,A photo of seven sports balls,2,sports ball,7,8,False,7,True,1,0184_s2.png
+184,A photo of seven sports balls,3,sports ball,7,11,False,7,True,1,0184_s3.png
+185,A photo of three bowls on the road,0,bowl,3,3,True,3,True,1,0185_s0.png
+185,A photo of three bowls on the road,1,bowl,3,3,True,3,True,1,0185_s1.png
+185,A photo of three bowls on the road,2,bowl,3,4,False,3,True,1,0185_s2.png
+185,A photo of three bowls on the road,3,bowl,3,3,True,3,True,1,0185_s3.png
+186,A photo of four bears on the grass,0,bear,4,3,False,4,True,1,0186_s0.png
+186,A photo of four bears on the grass,1,bear,4,4,True,4,True,1,0186_s1.png
+186,A photo of four bears on the grass,2,bear,4,4,True,4,True,1,0186_s2.png
+186,A photo of four bears on the grass,3,bear,4,4,True,4,True,1,0186_s3.png
+187,A photo of two bowls,0,bowl,2,2,True,2,True,1,0187_s0.png
+187,A photo of two bowls,1,bowl,2,2,True,2,True,1,0187_s1.png
+187,A photo of two bowls,2,bowl,2,2,True,2,True,1,0187_s2.png
+187,A photo of two bowls,3,bowl,2,2,True,2,True,1,0187_s3.png
+188,A photo of two bears,0,bear,2,2,True,2,True,1,0188_s0.png
+188,A photo of two bears,1,bear,2,2,True,2,True,1,0188_s1.png
+188,A photo of two bears,2,bear,2,2,True,2,True,1,0188_s2.png
+188,A photo of two bears,3,bear,2,2,True,2,True,1,0188_s3.png
+189,A photo of five ties on the grass,0,tie,5,5,True,5,True,1,0189_s0.png
+189,A photo of five ties on the grass,1,tie,5,5,True,5,True,1,0189_s1.png
+189,A photo of five ties on the grass,2,tie,5,6,False,5,True,1,0189_s2.png
+189,A photo of five ties on the grass,3,tie,5,4,False,5,True,1,0189_s3.png
+190,A photo of four birds,0,bird,4,4,True,4,True,1,0190_s0.png
+190,A photo of four birds,1,bird,4,5,False,4,True,1,0190_s1.png
+190,A photo of four birds,2,bird,4,6,False,4,True,1,0190_s2.png
+190,A photo of four birds,3,bird,4,6,False,4,True,1,0190_s3.png
+191,A photo of four donuts on the ground,0,donut,4,4,True,4,True,1,0191_s0.png
+191,A photo of four donuts on the ground,1,donut,4,5,False,4,True,1,0191_s1.png
+191,A photo of four donuts on the ground,2,donut,4,4,True,4,True,1,0191_s2.png
+191,A photo of four donuts on the ground,3,donut,4,5,False,4,True,1,0191_s3.png
+192,A photo of ten cats on the grass,0,cat,10,8,False,10,True,1,0192_s0.png
+192,A photo of ten cats on the grass,1,cat,10,10,True,10,True,1,0192_s1.png
+192,A photo of ten cats on the grass,2,cat,10,13,False,10,True,1,0192_s2.png
+192,A photo of ten cats on the grass,3,cat,10,10,True,10,True,1,0192_s3.png
+193,A photo of four dogs on the ground,0,dog,4,4,True,4,True,1,0193_s0.png
+193,A photo of four dogs on the ground,1,dog,4,4,True,4,True,1,0193_s1.png
+193,A photo of four dogs on the ground,2,dog,4,5,False,4,True,1,0193_s2.png
+193,A photo of four dogs on the ground,3,dog,4,4,True,4,True,1,0193_s3.png
+194,A photo of two backpacks,0,backpack,2,2,True,2,True,1,0194_s0.png
+194,A photo of two backpacks,1,backpack,2,2,True,2,True,1,0194_s1.png
+194,A photo of two backpacks,2,backpack,2,2,True,2,True,1,0194_s2.png
+194,A photo of two backpacks,3,backpack,2,2,True,2,True,1,0194_s3.png
+195,A photo of seven sheep,0,sheep,7,11,False,7,True,1,0195_s0.png
+195,A photo of seven sheep,1,sheep,7,10,False,7,True,1,0195_s1.png
+195,A photo of seven sheep,2,sheep,7,10,False,7,True,1,0195_s2.png
+195,A photo of seven sheep,3,sheep,7,18,False,7,True,1,0195_s3.png
+196,A photo of five backpacks on the ground,0,backpack,5,7,False,5,True,1,0196_s0.png
+196,A photo of five backpacks on the ground,1,backpack,5,6,False,5,True,1,0196_s1.png
+196,A photo of five backpacks on the ground,2,backpack,5,7,False,5,True,1,0196_s2.png
+196,A photo of five backpacks on the ground,3,backpack,5,4,False,5,True,1,0196_s3.png
+197,A photo of five cows,0,cow,5,6,False,5,True,1,0197_s0.png
+197,A photo of five cows,1,cow,5,6,False,5,True,1,0197_s1.png
+197,A photo of five cows,2,cow,5,6,False,5,True,1,0197_s2.png
+197,A photo of five cows,3,cow,5,7,False,5,True,1,0197_s3.png
+198,A photo of ten cups,0,cup,10,12,False,10,True,1,0198_s0.png
+198,A photo of ten cups,1,cup,10,8,False,10,True,1,0198_s1.png
+198,A photo of ten cups,2,cup,10,20,False,10,True,1,0198_s2.png
+198,A photo of ten cups,3,cup,10,10,True,10,True,1,0198_s3.png
+199,A photo of seven cell phones on the grass,0,cell phone,7,10,False,7,True,1,0199_s0.png
+199,A photo of seven cell phones on the grass,1,cell phone,7,9,False,7,True,1,0199_s1.png
+199,A photo of seven cell phones on the grass,2,cell phone,7,15,False,7,True,1,0199_s2.png
+199,A photo of seven cell phones on the grass,3,cell phone,7,7,True,7,True,1,0199_s3.png

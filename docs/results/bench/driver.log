@@ -1,0 +1,18 @@
+[12-16 21:59:40] start: ckpt runs/m_long_rmsprop_sdxl/sampler_step001208.pt, benchmarks [cococount d2d_small d2d_multi d2d_large], counters [yolo owlv2], 4 seeds
+[12-16 22:05:59] done cococount baseline yolo in 379 s: exact acc 0.3275
+[12-16 22:08:49] done cococount sampler yolo in 170 s: exact acc 0.3675
+[12-16 22:11:42] done cococount baseline owlv2 in 173 s: exact acc 0.31375
+[12-16 22:14:39] done cococount sampler owlv2 in 177 s: exact acc 0.36625
+[12-16 22:20:15] done d2d_small baseline yolo in 336 s: exact acc 0.28125
+[12-16 22:25:47] done d2d_small sampler yolo in 332 s: exact acc 0.259375
+[12-16 22:31:30] done d2d_small baseline owlv2 in 343 s: exact acc 0.264375
+[12-16 22:37:10] done d2d_small sampler owlv2 in 340 s: exact acc 0.225
+[12-16 22:43:44] done d2d_multi baseline yolo in 394 s: exact acc 0.030625
+[12-16 22:50:23] done d2d_multi sampler yolo in 399 s: exact acc 0.026875
+[12-16 22:58:16] done d2d_multi baseline owlv2 in 473 s: exact acc 0.024375
+[12-16 23:14:16] done d2d_multi sampler owlv2 in 960 s: exact acc 0.024375
+[12-16 23:21:02] done d2d_large baseline yolo in 406 s: exact acc 0.040625
+[12-16 23:27:50] done d2d_large sampler yolo in 408 s: exact acc 0.036875
+[12-16 23:33:49] done d2d_large baseline owlv2 in 359 s: exact acc 0.01875
+[12-16 23:39:37] done d2d_large sampler owlv2 in 348 s: exact acc 0.02875
+[12-16 23:39:37] all done
