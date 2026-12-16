@@ -139,7 +139,17 @@ for color, shape in cells:
 
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
-    for tag in (["prompt"] if args.clipeval else []) + [f"sel{int(BL * 100)}", f"{TAG}_{int(BL * 100)}"]:
+    for tag in ["prompt", f"sel{int(BL * 100)}", f"{TAG}_{int(BL * 100)}"]:
+        # arm cache: an arm's images depend only on its key, so render each one once per cell
+        key = ("prompt" if tag == "prompt" else
+               f"sel{int(BL * 100)}_k{args.k}_p{args.pool}" + ("q" if args.quality else "") if tag.startswith("sel") else tag)
+        cf = f"{d}/armcache/{key}"
+        if os.path.exists(cf + ".json"):
+            cr = json.load(open(cf + ".json"))
+            if not args.clipeval or all(r["clip"] == r["clip"] for r in cr):
+                for r in cr: r["arm"] = tag
+                rows += cr; thumbs.update({f"{tag}_s{s}": v for s, v in enumerate(np.load(cf + ".npz")["t"])})
+                print(f"  {color}/{shape} {tag:>8}: cached ({key})", flush=True); continue
         imgs, picks = {}, {}
         for b in range(0, len(pairs), 8):
             pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
@@ -159,6 +169,9 @@ for color, shape in cells:
             if r["arm"] == tag: r["div"] = div
         for s in range(3):
             thumbs[f"{tag}_s{s}"] = np.stack([imgs[(s, n)][::2, ::2] for n in T])
+        os.makedirs(f"{d}/armcache", exist_ok=True)
+        json.dump([r for r in rows if r["arm"] == tag], open(cf + ".json", "w"))
+        np.savez_compressed(cf + ".npz", t=np.stack([thumbs[f"{tag}_s{s}"] for s in range(3)]))
         sel = [r for r in rows if r["arm"] == tag]
         nref = np.mean([len({r["ref"] for r in sel if r["target"] == n}) for n in T])
         print(f"  {color}/{shape} {tag:>8}: MAE owl {np.mean([abs(r['owl'] - r['target']) for r in sel]):.2f}"
