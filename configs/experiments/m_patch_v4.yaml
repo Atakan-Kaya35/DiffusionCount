@@ -1,0 +1,7 @@
+# Patch transformer v4: tokens from the COARSE band only (what the working conv reads), one coarse cell per
+# token -> 256 tokens of 4 numbers (the 256-token step the user planned). Hypothesis: v1-v3 tokens were 75 %
+# fine texture the sampler cannot edit, burying the coarse signal the edit must respond to.
+# Overlay after m_patch.yaml, m_patch_v2.yaml, m_patch_v3.yaml.
+sampler:
+  input: coarse
+  patch: 4

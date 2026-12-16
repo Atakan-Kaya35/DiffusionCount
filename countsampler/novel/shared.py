@@ -175,7 +175,17 @@ class CountNoiseSampler(nn.Module):
         return eps + self.w * self.delta(eps, n, c_bar)
 
 
-def build_sampler(scfg, latent_channels: int, text_dim: int) -> CountNoiseSampler:
+def build_sampler(scfg, latent_channels: int, text_dim: int) -> nn.Module:
+    """`sampler.type`: "unet" (default, CountNoiseSampler), "lowband" (novel/lowband.py) or "patch"
+    (novel/patch_sampler.py); the last two see only ε and n."""
+    if scfg.get("type", "unet") == "patch":
+        from .patch_sampler import build_patch_sampler
+
+        return build_patch_sampler(scfg, latent_channels)
+    if scfg.get("type", "unet") == "lowband":
+        from .lowband import build_lowband_sampler
+
+        return build_lowband_sampler(scfg, latent_channels)
     return CountNoiseSampler(
         latent_channels=latent_channels,
         text_dim=text_dim,

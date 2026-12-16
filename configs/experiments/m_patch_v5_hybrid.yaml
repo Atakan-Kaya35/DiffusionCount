@@ -1,0 +1,20 @@
+# Patch transformer v5 (hybrid): a 2-layer 3x3 conv stem on the coarse 16x16 band makes one token per coarse
+# cell (256 tokens), then the adaLN/relative-position transformer. Early convolutions give the local inductive
+# bias that made the conv sampler learn; attention adds global reasoning (CvT / "early convolutions help ViTs").
+# Overlay after m_patch.yaml, m_patch_v2.yaml, m_patch_v3.yaml.
+sampler:
+  input: coarse
+  patch: 4
+  stem: conv
+  stem_layers: 2
+
+# Penalties OFF (v4 collapsed: ndiff/shared with a cosine floor reward tiny edits -> edits shrank to ~0,
+# output features gated off, gradient died). Same settings as the v7 ablation.
+method:
+  weights: {rank: 1.0, pair: 0.5, white: 0.1, anc_low: 10.0, ndiff: 0.0, shared: 0.0,
+            det: 0.0, ocnt: 0.0, bnd: 0.0, cnt: 0.0, anc: 0.0, pri: 0.0, ord: 0.0}
+  stages:
+    - {start: 0, terms: [rank, pair, white, anc_low]}
+
+train:
+  reg_grad_clip: 0.5

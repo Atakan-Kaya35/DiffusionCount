@@ -1,0 +1,13 @@
+# True overfit: one prompt ("apples"), one count (n = 5), ONE base noise (seed 2).
+# Previews also show seeds 0 and 6 to see what training on one noise does to the others.
+#   python scripts/train_sampler.py --config configs/method_m.yaml --config configs/method_m_sdxl.yaml --config configs/experiments/m_overfit_apples_n5.yaml --config configs/experiments/m_overfit_apples_n5_seed2.yaml
+experiment:
+  name: m_overfit_apples_n5_seed2_sdxl
+
+train:
+  steps: 1000
+  eps_per_batch: 1
+  fixed_seeds: [2]
+  ckpt_every: 250
+  preview:
+    seeds: [2, 0, 6]

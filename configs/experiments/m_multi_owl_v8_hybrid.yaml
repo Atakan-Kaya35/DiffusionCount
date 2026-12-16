@@ -1,0 +1,19 @@
+# Run 8 (long, seed pool): run 4's training recipe (seed pool, 8 objects, cups/sheep held out, EMA, loss-weighted
+# per-image steps, cosine LR) with the v5 hybrid sampler (conv stem -> 256-token adaLN transformer with count
+# tokens, relative positions, QK-norm; no shortcut penalties). 4500 steps = 1.5x run 4's planned 3000.
+#   --config configs/method_m.yaml --config configs/method_m_sdxl.yaml --config configs/experiments/m_multi_owl_large.yaml
+#   --config configs/experiments/m_multi_owl_v3.yaml --config configs/experiments/m_multi_owl_v4.yaml
+#   --config configs/experiments/m_patch.yaml --config configs/experiments/m_patch_v2.yaml
+#   --config configs/experiments/m_patch_v3.yaml --config configs/experiments/m_patch_v5_hybrid.yaml
+#   --config configs/experiments/m_multi_owl_v8_hybrid.yaml
+experiment:
+  name: m_multi_owl_v8_hybrid_sdxl
+
+train:
+  steps: 4500
+  lr: 2.0e-4
+  lr_schedule: cosine
+  warmup_steps: 100
+  min_lr_ratio: 0.1
+  ema_decay: 0.995
+  ckpt_every: 500

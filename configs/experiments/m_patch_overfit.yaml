@@ -1,0 +1,7 @@
+# Overfit test for the patch sampler: same 8 seeds x "one apple" ... "ten apples" as
+# m_overfit_8seeds_apple.yaml (conv result: 33/80 exact, MAE 0.95; prompt alone 20/80, 2.80).
+#   --config configs/method_m.yaml --config configs/method_m_sdxl.yaml --config configs/experiments/m_multi_owl_large.yaml
+#   --config configs/experiments/m_multi_owl_v3.yaml --config configs/experiments/m_overfit_8seeds_apple.yaml
+#   --config configs/experiments/m_patch.yaml --config configs/experiments/m_patch_overfit.yaml
+experiment:
+  name: m_patch_overfit_8seeds_apple_sdxl

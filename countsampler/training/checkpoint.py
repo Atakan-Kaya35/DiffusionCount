@@ -10,7 +10,8 @@ from ..utils.config import to_dict, wrap
 
 
 def save_sampler_checkpoint(path: str | Path, sampler: CountNoiseSampler, cfg, step: int, *,
-                            latent_channels: int, text_dim: int, optimizer=None, lr_scheduler=None) -> None:
+                            latent_channels: int, text_dim: int, optimizer=None, lr_scheduler=None,
+                            raw_state_dict=None, extra: dict | None = None) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "state_dict": sampler.state_dict(),
@@ -20,10 +21,14 @@ def save_sampler_checkpoint(path: str | Path, sampler: CountNoiseSampler, cfg, s
         "step": int(step),
         "config": to_dict(cfg),
     }
+    if raw_state_dict is not None:
+        payload["raw_state_dict"] = raw_state_dict
     if optimizer is not None:
         payload["optimizer"] = optimizer.state_dict()
     if lr_scheduler is not None:
         payload["lr_scheduler"] = lr_scheduler.state_dict()
+    if extra:
+        payload.update(extra)
     torch.save(payload, path)
 
 

@@ -19,6 +19,11 @@ Configs are YAML files in `configs/`, loaded by `countsampler/utils/config.py`.
 | `configs/counter.yaml` | counter training for Method B (inherits base) |
 | `configs/sdxl_turbo.yaml` | overlay: SDXL-Turbo with its layer names |
 | `configs/gpu_8gb.yaml` | overlay: smaller micro-batches for 8 GB cards |
+| `configs/method_m.yaml` | Method M (MIC count + low-band sampler), SD-Turbo by default |
+| `configs/method_m_sdxl.yaml` | overlay: Method M on SDXL-Turbo (MIC's layer) |
+| `configs/experiments/m_multi_owl_large.yaml` | overlay: 20 objects × counts 1–10, OWLv2 loss, ~1.08 M-parameter sampler, cosine schedule |
+| `configs/experiments/m_multi_owl_v2.yaml` | overlay on `m_multi_owl_large.yaml`: log-ratio count, boundary hinge, pairwise ordering, whiteness, anchor ×10, separate gradient budgets |
+| `configs/experiments/m_overfit_apples_n5.yaml` | overlay: overfit test, "apples" with n = 5 |
 
 **OPEN** marks open choices in spec §9. Set them with the offline scan or by sweeping.
 Keeping this page complete is enforced by `tests/test_docs.py`.
@@ -60,6 +65,15 @@ Keeping this page complete is enforced by `tests/test_docs.py`.
 | `data.templates` | three templates | prompt templates with `{count}`, `{color}`, `{shape}`. The object word is the (pluralised) shape |
 | `data.count_format` | `word` | `word` ("three") or `digit` ("3") |
 | `data.include_count` | true | `false` = §7 ablation: the number is removed from the prompt |
+| `data.prompt_mode` | `shapes` | `shapes` ("three red circles") or `object` (noun only, never a number: "apples"; Method M) |
+| `data.objects_file` | null | JSON with the object list, train/heldout split and counts (e.g. `configs/objects/countable_objects.json`); overrides `data.objects` / `data.heldout_objects` |
+| `data.objects` | (Method M: `[apple]`) | training nouns for `prompt_mode: object` |
+| `data.heldout_objects` | (Method M: `[banana]`) | test nouns for `prompt_mode: object` |
+| `data.counts` | null | allowed counts n for `prompt_mode: object` (null = 1…N_max) |
+| `data.object_template` | `"{object}"` | prompt template for `prompt_mode: object`; `"{count} {object}"` writes the sampler's own n into the prompt ("five apples", singular "one apple"); see `configs/experiments/m_count_prompt.yaml` |
+| `data.object_templates` | null | several prompt formats for `prompt_mode: object`, one drawn per prompt set (each must contain `{count}`); unset = the single `object_template`. Evaluation scripts still use `object_template` |
+| `data.count_weights` | null | sampling weight per entry of `data.counts` (object prompts), e.g. more high-n images |
+| `data.plural` | true | use the plural noun ("apples") for every n |
 
 ## sampler (Δφ, §2.1)
 
@@ -75,6 +89,31 @@ Keeping this page complete is enforced by `tests/test_docs.py`.
 | `sampler.count_embed_max_freq` | 64.0 | highest frequency of that encoding |
 | `sampler.text_embed_dim` | 128 | projection size of c̄ |
 | `sampler.use_text` | true | condition on c̄ as well as n |
+| `sampler.type` | `unet` | `unet` (CountNoiseSampler, §2.1), `lowband` (countsampler/novel/lowband.py) or `patch` (countsampler/novel/patch_sampler.py: transformer over 8×8 noise patches, writes the coarse band only); `lowband` and `patch` see only the noise and n |
+| `sampler.patch` | 8 | patch: latent patch size per token (64×64 latent → 64 tokens) |
+| `sampler.width` | 256 | patch: token width |
+| `sampler.depth` | 6 | patch: number of adaLN-Zero transformer blocks |
+| `sampler.heads` | 4 | patch: attention heads |
+| `sampler.mlp_ratio` | 4.0 | patch: MLP hidden size / width |
+| `sampler.pos` | `rel` | patch: `rel` = relative-offset attention bias (translation-equivariant), `abs` = fixed sin-cos added to tokens (let the head paint one fixed pattern for every noise), `none` |
+| `sampler.qk_norm` | true | patch: RMS-normalise queries and keys in attention |
+| `sampler.cond_tokens` | true | patch: also add the count embedding to every token (n affects the features from step 0; adaLN-Zero alone starts with no n influence) |
+| `sampler.input` | `full` | patch: `full` = tokens are patches of the whole noise; `coarse` = tokens are blocks of the coarse 16×16 band only (what the sampler edits); with `coarse`, `patch: 4` gives one coarse cell per token (256 tokens) and `patch: 8` gives 2×2 cells (64 tokens) |
+| `sampler.stem` | `linear` | patch: `linear` = one Linear per token; `conv` = hybrid conv stem (needs `input: coarse`, `patch` = `pool`) making one token per coarse cell |
+| `sampler.stem_layers` | 2 | patch: number of 3×3 convs in the conv stem |
+| `sampler.head_experts` | 1 | patch: K > 1 = K edit experts in the output head, mixed by softmax(mix(n)/`mix_temp`) — an n-routed mixture-of-experts head |
+| `sampler.mix_temp` | 1.0 | patch: softmax temperature of the expert mix (lower = sharper routing by n) |
+| `sampler.routing` | `learned` | patch expert head: `learned` = softmax(mix(n)/T); `rbf` = fixed overlapping Gaussian bumps over log n (cannot collapse; each expert learns from counts near its centre) |
+| `sampler.pool` | 4 | lowband: edits the k×k block means of the noise (16×16 at 512 px) |
+| `sampler.channels` | 64 | lowband: conv width |
+| `sampler.dilations` | `[1, 2, 4]` | lowband: one FiLM conv block per dilation |
+| `sampler.cond_layers` | 2 | lowband: number of Linear layers in the count MLP (SiLU between them) |
+| `sampler.cond_hidden` | `cond_dim` | lowband: hidden width of the count MLP |
+| `sampler.attn_layers` | 0 | lowband: FiLM-conditioned global attention blocks (relative positions, QK-norm, zero-init gates) after the conv blocks — a hybrid conv + transformer |
+| `sampler.attn_heads` | 4 | lowband: heads in those attention blocks |
+| `sampler.attn_gate_init` | 0.0 | lowband attention blocks: 0 = scalar gates start closed (open very slowly); 1 = gates open with zero-init output projections (branch is 0 at init but trains at the normal rate) |
+| `sampler.count_scale` | 10.0 | lowband: raw count feature n / count_scale |
+| `sampler.moment_match` | true | lowband / patch: each channel of the edited small noise keeps the seed's mean and std |
 
 ## geometry (§2.2)
 
@@ -85,6 +124,12 @@ Keeping this page complete is enforced by `tests/test_docs.py`.
 | `geometry.ord_form` | `regression` | `regression` (Eq. 5) or `rank` (Eq. 6) |
 | `geometry.rank_margin` | 0.05 | μ in Eq. 6 |
 | `geometry.over` | `sampled` | `sampled` (the J sampled counts, §7) or `all_counts` (1…N_max, Eq. 5 literally) |
+| `geometry.band_delta` | 0.5 | Method M: radius of the anchor `anc_low` on the small noise |
+| `geometry.white_lags` | `[1, 2]` | Method M: lags of the neighbour correlations in the whiteness term `white` |
+| `geometry.white_q` | 2.0 | Method M: `white` only penalises correlations beyond q standard deviations of real noise |
+| `geometry.ndiff_margin` | 0.5 | Method M term `ndiff`: the coarse edits for two counts of the same noise are penalised when their cosine exceeds this |
+| `geometry.shared_momentum` | 0.99 | term `shared`: momentum of the running-mean edit per n; an edit lining up with it (one pattern for every noise) is penalised |
+| `geometry.cos_floor` | 0.02 | shortcut terms: edits much smaller than this (d_low units) get ~0 cosine |
 
 ## train (sampler training, §7)
 
@@ -95,17 +140,28 @@ Keeping this page complete is enforced by `tests/test_docs.py`.
 | `train.counts_per_eps` | 4 | J: counts per base noise, label count included. U-Net batch = `eps_per_batch × counts_per_eps` |
 | `train.grad_accum` | 1 | micro-batches per optimiser step |
 | `train.lr` | 1e-4 | AdamW learning rate |
-| `train.weight_decay` | 0.0 | AdamW weight decay |
+| `train.optimizer` | `adamw` | `adamw` or `rmsprop` (no momentum unless `train.momentum` > 0; `train.rms_alpha` 0.99) |
+| `train.weight_decay` | 0.0 | optimiser weight decay (decoupled for AdamW, L2 for RMSprop) |
 | `train.betas` | (unset → [0.9, 0.999]) | optional AdamW betas |
 | `train.warmup_steps` | 100 | linear learning-rate warm-up |
+| `train.lr_schedule` | `constant` | after warm-up: `constant` or `cosine` (decays to `min_lr_ratio` × lr at `train.steps`) |
+| `train.reg_grad` | `joint` | `joint`: one backward on the total loss; `separate`: noise-only terms (anchor, whiteness) get their own gradient, clipped to `reg_grad_clip` and added after the main gradient is clipped |
+| `train.reg_grad_clip` | 1.0 | norm limit of the noise-only gradient with `reg_grad: separate` |
+| `train.per_image_grad` | false | `true`/`unit`: backprop the loss through the generator as one unit-length gradient per image (∂L/∂z_i / ‖∂L/∂z_i‖); `loss`: the same direction scaled by the image's count loss / batch mean, so badly wrong images push harder |
+| `train.ema_decay` | 0 | exponential moving average of the sampler weights (e.g. 0.995); used for previews and saved as the checkpoint's main weights, raw weights kept in `raw_state_dict` for resuming |
+| `train.seed_pool` | null | `{start, initial, grow_every, grow_by}`: base noises are drawn from seeds `start … start+size−1`, size = initial + grow_by·(step // grow_every); noises come back, unlike fresh random noise |
+| `train.min_lr_ratio` | 0.1 | final learning rate of the cosine schedule, as a fraction of `train.lr` |
 | `train.grad_clip` | 1.0 | global gradient-norm clip |
 | `train.log_every` | 10 | log interval (steps) |
 | `train.ckpt_every` | 1000 | checkpoint interval (0 = only the final one) |
-| `train.resume` | null | sampler checkpoint to resume from (restores optimiser, scheduler and step) |
+| `train.resume` | null | sampler checkpoint to resume from (restores optimiser, scheduler, step and the training data stream). To pause a running job, create the empty file `<run>/PAUSE`: it saves `sampler_last.pt` after the current update and exits; resume with `--set train.resume=<run>/sampler_last.pt` and the same configs |
 | `train.preview.every` | 500 | preview-grid interval (0 = off) |
 | `train.preview.seeds` | `[0, 1]` | seeds in preview grids |
 | `train.preview.counts` | `[1, 2, 3, 4, 5, 6, 8, 10]` | columns of preview grids |
 | `train.preview.prompts` | `[[red, circle], [blue, pentagon]]` | (colour, shape) pairs, one grid each |
+| `train.preview.objects` | (Method M: `[apple, banana]`) | nouns, one grid each, for `prompt_mode: object` |
+| `train.fixed_seeds` | null | train on these base noises only (cycled); seed s gives the same ε as preview/eval seed s. For overfit tests |
+| `train.save_train_images_every` | 0 (Method M: 100) | save the decoded training batch (+ MIC cluster maps) to `train_images/` every N steps (0 = off) |
 
 ## method (per method)
 
@@ -169,6 +225,43 @@ Common keys:
 | `method.peak.fps_min_value` | 0.0 | farthest-point candidates need ā ≥ this |
 | `method.peak.eps` | 1e-6 | ε in Eq. 19 |
 | `method.peak.diag_peak_threshold` | 0.3 | threshold of the `C/*` peak diagnostics |
+
+### Method M (`configs/method_m.yaml`)
+
+| Key | Default | Description |
+|---|---|---|
+| `method.mic.mode` | `log` | `log`: MIC count computed without gradient and only logged; `loss`: trainable term `cnt`; `off` |
+| `method.owl.enable` | true | grounded count: frozen OWLv2 on the decoded image, term `det` (countsampler/novel/losses/owl_count.py) |
+| `method.owl.model_id` | `google/owlv2-base-patch16-ensemble` | detector weights |
+| `method.owl.query_noun` | `object` | `object` = the prompt's noun ("a photo of a apple"), or a fixed noun |
+| `method.owl.threshold` | 0.2 | τ on the box score (D2D's value) |
+| `method.owl.margin` | 0.5 | rank-hinge margin in logits: the top n boxes above τ, the rest below |
+| `method.owl.temp` | 0.25 | temperature of the logged soft count |
+| `method.owl.cand_threshold` | 0.05 | boxes below this score are never instances |
+| `method.owl.nms_iou` | 0.5 | duplicate removal by IoU |
+| `method.owl.contain` | 0.8 | duplicate removal by intersection / smaller area (nested boxes) |
+| `method.owl.group_min` | 2 | a box containing this many strong boxes is a group box and is dropped |
+| `method.owl.min_area` | 0.005 | boxes smaller than this fraction of the image are ignored |
+| `method.owl.cnt_c` | 0.5 | c in the log-ratio count loss `ocnt` = Huber(log((k̂ + c)/(n + c))) |
+| `method.owl.cnt_kappa` | 0.5 | Huber κ of `ocnt` |
+| `method.weights.rank` | 0 | weight of the balanced rank hinge `rank` (run 3, `configs/experiments/m_multi_owl_v3.yaml`) |
+| `method.owl.pair_gamma` | 0.5 | `pair`: the larger of two counts of the same noise must give at least γ times the target log-gap |
+| `method.owl.max_rank` | 50 | at most this many instances enter the hinge |
+| `method.owl.gradient_checkpointing` | true | recompute OWLv2 activations in backward |
+| `method.mic.self_layer` | `up_blocks.1.attentions.0.transformer_blocks.0.attn1` (SD-Turbo, 16×16); SDXL overlay: `up_blocks.0.attentions.0.transformer_blocks.2.attn1` (MIC's "up_52") | self-attention layer whose rows are clustered |
+| `method.mic.cross_layers` | `auto` | cross-attention layers for ā; `auto` = every one on the same grid |
+| `method.mic.eps_grid` | `[0.10, 0.20, 0.01]` | DBSCAN ε candidates (np.arange); the best by silhouette is used, as in MIC |
+| `method.mic.min_samples` | 3 | DBSCAN min_samples (MIC: 10 at 32×32, scaled to 16×16) |
+| `method.mic.min_cluster_size` | 4 | clusters smaller than this are dropped (MIC: 15) |
+| `method.mic.min_blob_size` | 3 | a cluster whose connected pieces are all smaller is dropped (MIC: 10) |
+| `method.mic.sim_temp` | 0.02 | soft ε-neighbourhood sharpness |
+| `method.mic.core_temp` | 0.5 | soft core-point sharpness (in neighbours) |
+| `method.mic.tau` | 0.1 | near-zero eigenvalue threshold of the soft count |
+| `method.mic.T` | 0.02 | soft-count temperature |
+| `method.mic.ridge` | 0.2 | absolute degree ridge (in neighbours) |
+| `method.mic.eps_k` | 0.1 | ε_k in log(k̂ + ε_k) |
+| `method.mic.huber_eta` | 0.5 | Huber η |
+| `method.mic.min_foreground` | 8 | samples with a smaller Otsu foreground are left out of the loss |
 
 ## eval (§8, `scripts/evaluate.py`)
 

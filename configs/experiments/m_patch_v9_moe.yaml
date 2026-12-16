@@ -1,0 +1,7 @@
+# v9: the v5 hybrid (conv stem -> 256-token transformer, no penalties) with an n-routed mixture-of-experts head:
+# 8 edit experts mixed by softmax(mix(n)/0.5). v5 learned one edit for every n (similarity 0.99); routing the
+# output through n-selected experts makes the count choose WHICH edit, without forcing arbitrary differences.
+# Overlay after m_patch.yaml, m_patch_v2.yaml, m_patch_v3.yaml, m_patch_v5_hybrid.yaml.
+sampler:
+  head_experts: 8
+  mix_temp: 0.5

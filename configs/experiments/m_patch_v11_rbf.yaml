@@ -1,0 +1,7 @@
+# v11: the v5 hybrid with 5 edit experts routed by FIXED Gaussian bumps over log n (centres n = 1, 1.8, 3.2, 5.6, 10).
+# Every model so far (conv, v6, v9's learned router) split n into two regimes, 1-2 vs 3-10, and never graded
+# within 3-10. Fixed overlapping routing cannot collapse and gives each count range its own expert.
+# Overlay after m_patch.yaml, m_patch_v2.yaml, m_patch_v3.yaml, m_patch_v5_hybrid.yaml.
+sampler:
+  head_experts: 5
+  routing: rbf

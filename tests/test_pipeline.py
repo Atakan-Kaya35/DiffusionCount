@@ -77,6 +77,38 @@ def test_checkpoint_roundtrip_and_resume(tiny_gen, tmp_path):
         assert torch.equal(a, b)
 
 
+
+def test_pause_then_resume_continues_the_run(tiny_gen, tmp_path):
+    """PAUSE file -> clean stop with sampler_last.pt; resuming restores step, optimiser and data stream, so
+    2 + 2 paused steps end where 4 uninterrupted steps do."""
+    over = ["train.preview.every=0", "train.steps=4"]
+    full = SamplerTrainer(tiny_cfg("method_c.yaml", tmp_path, over), generator=tiny_gen, out_dir=tmp_path / "full")
+    full.fit()
+    tiny_gen.unwatch()
+
+    run = tmp_path / "paused"
+    first = SamplerTrainer(tiny_cfg("method_c.yaml", tmp_path, over), generator=tiny_gen, out_dir=run)
+    step = first.train_step
+
+    def step_then_pause():
+        logs = step()
+        if first.step == 2:
+            (run / "PAUSE").touch()
+        return logs
+    first.train_step = step_then_pause
+    first.fit()
+    tiny_gen.unwatch()
+    assert first.step == 2 and (run / "sampler_last.pt").exists() and not (run / "PAUSE").exists()
+
+    second = SamplerTrainer(tiny_cfg("method_c.yaml", tmp_path, over + [f"train.resume={run / 'sampler_last.pt'}"]),
+                            generator=tiny_gen, out_dir=run)
+    assert second.step == 2
+    second.fit()
+    tiny_gen.unwatch()
+    assert second.step == 4
+    for a, b in zip(second.sampler.state_dict().values(), full.sampler.state_dict().values()):
+        assert torch.allclose(a, b, atol=1e-5)
+
 def test_fit_writes_previews_and_checkpoint(tiny_gen, tmp_path):
     cfg = tiny_cfg("method_c.yaml", tmp_path, ["train.preview.every=2", "train.preview.counts=[1,2]",
                                                "train.preview.seeds=[0]", "train.steps=2",

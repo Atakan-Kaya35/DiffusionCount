@@ -1,0 +1,15 @@
+# Patch transformer v3 (after v2: noise-shared edit fixed, but n still ignored -- edits for two counts of one
+# noise had cosine 0.9-1.0 and the ndiff penalty never fired because its floor was too lenient):
+#  - sampler.cond_tokens: n is also added to every token (live from step 0, unlike adaLN-Zero)
+#  - sharper ndiff: floor 0.005, margin 0.3, weight 2
+# Overlay after m_patch.yaml and m_patch_v2.yaml.
+sampler:
+  cond_tokens: true
+
+geometry:
+  ndiff_margin: 0.3
+  cos_floor: 0.005
+
+method:
+  weights: {rank: 1.0, pair: 0.5, white: 0.1, anc_low: 10.0, ndiff: 2.0, shared: 1.0,
+            det: 0.0, ocnt: 0.0, bnd: 0.0, cnt: 0.0, anc: 0.0, pri: 0.0, ord: 0.0}

@@ -1,0 +1,8 @@
+# v10: conv + 2 global attention blocks (as v6) but with the residual branches opened properly: gates start at 1
+# and the attention/MLP output projections start at 0 (v6's scalar gates only reached ~0.01 in 500 steps, so its
+# attention stayed off). Overlay after m_multi_owl_large.yaml.
+sampler:
+  type: lowband
+  attn_layers: 2
+  attn_heads: 4
+  attn_gate_init: 1.0

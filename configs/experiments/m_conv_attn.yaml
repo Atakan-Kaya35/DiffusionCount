@@ -1,0 +1,8 @@
+# Hybrid v6: the conv sampler that learns (run-1 size: 128 ch, dilations 1-2-4-1, count MLP 4x256) plus
+# 2 FiLM-conditioned global self-attention blocks at the coarse 16x16 resolution (256 tokens, relative positions,
+# QK-norm, zero-init gates -> identical to the conv at step 0). Overlay after m_multi_owl_large.yaml (which sets
+# the conv size). Uses the conv's own settings: moment matching, no shortcut penalties.
+sampler:
+  type: lowband
+  attn_layers: 2
+  attn_heads: 4

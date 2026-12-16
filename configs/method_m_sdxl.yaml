@@ -1,0 +1,14 @@
+# Overlay: Method M on SDXL-Turbo. Pass it AFTER configs/method_m.yaml:
+#   python scripts/train_sampler.py --config configs/method_m.yaml --config configs/method_m_sdxl.yaml
+# The self-attention layer is Make It Count's "up_52" (index 52 of unet.attn_processors).
+# MIC ran SDXL at 1024 px (32x32 there); SDXL-Turbo at 512 px puts it on a 16x16 grid.
+experiment:
+  name: method_m_sdxl
+
+generator:
+  model_id: stabilityai/sdxl-turbo
+  family: sdxl
+
+method:
+  mic:
+    self_layer: up_blocks.0.attentions.0.transformer_blocks.2.attn1

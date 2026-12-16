@@ -54,6 +54,9 @@ class CountMethod:
     name: str = "base"
     TERMS: tuple[str, ...] = ()                  # method-specific term names
     SHARED_TERMS: tuple[str, ...] = ("anc", "pri", "ord")
+    EXTRA_TERMS: tuple[str, ...] = ()            # noise-level terms a subclass adds via extra_shared_terms
+    # terms computed on the noise alone (no generator); the trainer can give them their own gradient budget
+    NOISE_TERMS: tuple[str, ...] = ("anc", "pri", "ord")
 
     def __init__(self, cfg, generator: FrozenTurboGenerator):
         self.cfg = cfg
@@ -61,7 +64,7 @@ class CountMethod:
         mcfg = cfg.method
         self.weights = {k: float(v) for k, v in mcfg.weights.items()}
         self.stages = parse_stages(mcfg.stages)
-        known = set(self.TERMS) | set(self.SHARED_TERMS)
+        known = set(self.TERMS) | set(self.SHARED_TERMS) | set(self.EXTRA_TERMS)
         for st in self.stages:
             unknown = set(st.terms) - known
             if unknown:
@@ -87,6 +90,11 @@ class CountMethod:
     def method_terms(self, out: StepOutput, batch: FlatBatch, step: int
                      ) -> tuple[dict[str, torch.Tensor], dict[str, float]]:
         raise NotImplementedError
+
+    def extra_shared_terms(self, z_geom: torch.Tensor, eps: torch.Tensor, counts_geom: torch.Tensor | None = None
+                           ) -> tuple[dict[str, torch.Tensor], dict[str, float]]:
+        """Optional extra noise-level terms (names in EXTRA_TERMS) and logs. Default: none."""
+        return {}, {}
 
     # ------------------------------------------------------------------ shared logic
     def active_terms(self, step: int) -> tuple[str, ...]:
@@ -129,8 +137,14 @@ class CountMethod:
         terms["pri"] = self.geometry.prior_loss(z_geom)
         terms["ord"] = self.geometry.order_loss(z_geom, counts_geom)
         logs.update(self.geometry.diagnostics(z_geom, eps))
+        extra, extra_logs = self.extra_shared_terms(z_geom, eps, counts_geom)
+        terms.update(extra)
+        logs.update(extra_logs)
 
         total = sum(self.weights[k] * terms[k] for k in active)
+        main = [self.weights[k] * terms[k] for k in active if k not in self.NOISE_TERMS]
+        reg = [self.weights[k] * terms[k] for k in active if k in self.NOISE_TERMS]
+        self.last_split = (sum(main) if main else None, sum(reg) if reg else None)   # (through generator, noise only)
         for k, v in terms.items():
             logs[f"loss/{k}"] = float(v.detach())
         logs["loss/total"] = float(total.detach())

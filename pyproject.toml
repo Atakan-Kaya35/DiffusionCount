@@ -18,6 +18,8 @@ dependencies = [
     "pillow",
     "numpy",
     "scipy",
+    "scikit-learn",          # DBSCAN + silhouette for Method M (Make It Count's count)
+    "matplotlib",            # training curves (scripts/plot_curves.py)
     "tqdm",
 ]
 

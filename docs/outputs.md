@@ -9,7 +9,10 @@ runs/
 ├── <experiment.name>/              # scripts/train_sampler.py
 │   ├── config.yaml                 # fully resolved config
 │   ├── log.jsonl                   # one JSON object per logged step
-│   ├── previews/step_<N>_<color>_<shape>.png
+│   ├── curves.png                  # loss/count/noise curves, redrawn at every preview (scripts/plot_curves.py)
+│   ├── per_image.jsonl             # Method M with OWLv2: one line per training image (step, object, n, count, rank/ocnt loss, margins u_n, u_n+1)
+│   ├── previews/step_<N>_<color>_<shape>.png   # Method M: step_<N>_<object>.png
+│   ├── train_images/step_<N>.png, .json        # Method M: training batch + MIC cluster maps
 │   ├── sampler_step<N>.pt          # every train.ckpt_every steps
 │   ├── sampler_last.pt
 │   ├── eval/                       # scripts/evaluate.py --ckpt (default location)
@@ -51,6 +54,15 @@ With multi-step unrolls, method diagnostics get a `@t<timestep>` suffix.
 | `A/k_hat_mean`, `A/k_hat_abs_err`, `A/lambda_next_mean`, `A/n_fg_mean`, `A/valid_frac`, `A/gamma`, `A/T` | Method A, see [method_a_spectral.md](methods/method_a_spectral.md#diagnostics-log-keys) |
 | `B/count_abs_err`, `B/count_exact`, `B/stray_mass` | Method B, see [method_b_density.md](methods/method_b_density.md#diagnostics-log-keys) |
 | `C/frac_peaks_ge_n`, `C/num_peaks_minus_n`, `C/peak_value_mean` | Method C, see [method_c_peak.md](methods/method_c_peak.md#diagnostics-log-keys) |
+| `M/k_soft`, `M/k_hard`, `M/err_soft`, `M/err_hard`, `M/exact_hard`, `M/soft_minus_hard`, `M/eps`, `M/n_fg`, `M/n_core`, `M/valid_frac` | Method M: soft and exact MIC count, their errors vs n, their gap, DBSCAN ε, foreground and core-point sizes |
+| `OWL/pair_acc`, `OWL/pair_tie` | Method M: share of same-noise pairs where the larger n got more (or equally many) objects. A sampler that ignores n scores at most 0.5 |
+| `loss/ocnt`, `loss/bnd`, `loss/pair`, `loss/white` | Method M run 2 terms: log-ratio count, boundary hinge, pairwise ordering, noise whiteness |
+| `loss/rank` | Method M run 3 count term: balanced rank hinge on OWLv2 margins (missing and extra boxes pushed equally) |
+| `loss/ndiff`, `loss/shared`, `shortcut/ndiff_cos`, `shortcut/shared_cos`, `shortcut/edit_size` | shortcut penalties and monitor: cosine between the edits for two counts of the same noise (1.0 = n ignored), cosine to the running-mean edit for that n (1.0 = noise ignored), coarse edit size |
+| `reg_grad_norm`, `geom/white_z_max`, `geom/white_frac_over_q` | noise-only gradient norm before its own clip (`train.reg_grad: separate`); largest whiteness statistic in units of real-noise s.d., and share above q |
+| `zgrad_norm_median`, `zgrad_norm_ratio` | with `train.per_image_grad`: median per-image gradient norm at the noise z before normalising, and the largest / smallest ratio in the micro-batch |
+| `OWL/k_hard`, `OWL/k_soft`, `OWL/err_hard`, `OWL/exact`, `MIC_minus_OWL` | Method M: OWLv2 count of the decoded training image (hard and soft), its error vs n, exact rate, and the gap to the MIC count |
+| `geom/d_low_mean`, `geom/d_low_max`, `geom/low_corr_h`, `geom/low_corr_v`, `geom/low_corr_abs_max` | Method M: distance of the edited small noise from the seed's, and its neighbour correlations (≈ 0 ± 0.065 for real noise) |
 | `skipped` | 1 if the optimiser step was skipped (every micro-batch failed, or the gradient norm was non-finite), else 0 |
 | `skipped_micro` | number of micro-batches dropped (non-finite loss or failed eigendecomposition) |
 | `grad_norm` | gradient norm before clipping |

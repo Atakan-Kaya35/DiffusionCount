@@ -1,0 +1,20 @@
+# Patch-transformer sampler (countsampler/novel/patch_sampler.py): reads the whole noise as 8x8 patches
+# (64 tokens), n enters every block through adaLN-Zero, writes ONLY the coarse 16x16 band, x s(n) strength.
+# Moment matching ON: without it the first patch run learned one constant mean shift for every noise and n
+# (99-100 % of the edit shared, edits for n=1 and n=10 identical) and counts got worse. Overlay on a Method M config.
+sampler:
+  type: patch
+  patch: 8
+  pool: 4
+  width: 256
+  depth: 6
+  heads: 4
+  mlp_ratio: 4.0
+  cond_layers: 4
+  cond_hidden: 256
+  count_embed_dim: 64
+  count_embed_max_freq: 4.0
+  moment_match: true
+
+train:
+  lr: 2.0e-4                   # same as the conv overfit test (1e-4 learned too slowly there)

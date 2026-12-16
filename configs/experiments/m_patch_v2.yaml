@@ -1,0 +1,29 @@
+# Patch transformer v2: closes the two shortcuts the first patch runs took.
+#  - sampler.pos: rel  -> no absolute positions (they let the head paint one fixed pattern for every noise);
+#    relative-offset attention bias per block (Swin-style), QK-norm attention
+#  - ndiff: the edits for the two counts of the same noise must differ (cosine above ndiff_margin is penalised)
+#  - shared: an edit must not line up with the running-mean edit for its n (one pattern for every noise)
+#  - stricter count loss: rank-hinge margin 1.0 (was 0.5)
+#  - shortcut monitor in log.jsonl: shortcut/ndiff_cos (1.0 = n ignored), shortcut/shared_cos (1.0 = noise ignored)
+# Overlay after configs/experiments/m_patch.yaml.
+sampler:
+  pos: rel
+  qk_norm: true
+
+geometry:
+  ndiff_margin: 0.5
+  shared_momentum: 0.99
+  cos_floor: 0.02
+
+method:
+  weights: {rank: 1.0, pair: 0.5, white: 0.1, anc_low: 10.0, ndiff: 1.0, shared: 1.0,
+            det: 0.0, ocnt: 0.0, bnd: 0.0, cnt: 0.0, anc: 0.0, pri: 0.0, ord: 0.0}
+  stages:
+    - {start: 0, terms: [rank, pair, white, anc_low, ndiff, shared]}
+  owl:
+    margin: 1.0
+
+train:
+  reg_grad: separate
+  reg_grad_clip: 1.0             # the shortcut penalties get a budget as large as the count step
+  ema_decay: 0.99

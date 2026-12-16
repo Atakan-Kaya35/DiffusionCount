@@ -1,0 +1,23 @@
+# Diverse long run (drafted 2026-12-14). Same recipe as m_long_rmsprop (RMSprop, 16 images/update, constant LR,
+# no averaging), more varied data:
+#   - the 20 training classes of configs/objects/countable_objects.json; all 20 CoCoCount classes are held out
+#     (incl. apple, dog, cup and sheep, the objects m_long_rmsprop is scored on), so CoCoCount measures transfer
+#   - 6 prompt formats instead of one; evaluation keeps the plain "{count} {object}" format
+# Stack:  --config runs/m_overfit_8seeds_apple_sdxl/config.yaml --config configs/experiments/m_long_rmsprop.yaml \
+#         --config configs/experiments/m_long_diverse.yaml
+experiment:
+  name: m_long_diverse_sdxl
+
+data:
+  objects_file: configs/objects/countable_objects.json
+  object_templates:
+    - "{count} {object}"
+    - "a photo of {count} {object}"
+    - "a picture of {count} {object}"
+    - "an image of {count} {object}"
+    - "a realistic photo of {count} {object}"
+    - "{count} {object}, high quality photo"
+
+train:
+  preview:
+    objects: [banana, chair, apple, sheep]   # 2 trained, 2 held out (CoCoCount)

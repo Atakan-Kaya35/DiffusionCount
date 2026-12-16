@@ -1,0 +1,23 @@
+# Run 2: the proposed objective (log-ratio count + boundary hinge + pairwise ordering + whiteness + anchor x10),
+# with separate gradient budgets for the noise-only terms. Stack it on run 1's overlay:
+#   python scripts/train_sampler.py --config configs/method_m.yaml --config configs/method_m_sdxl.yaml --config configs/experiments/m_multi_owl_large.yaml --config configs/experiments/m_multi_owl_v2.yaml
+experiment:
+  name: m_multi_owl_v2_sdxl
+
+geometry:
+  band_delta: 0.5
+  white_lags: [1, 2]           # neighbour correlations checked at these lags
+  white_q: 3.0                 # penalise only beyond q s.d. of real noise (q=2 fired on plain noise ~5% of the time)
+
+train:
+  reg_grad: separate           # anchor and whiteness get their own gradient budget (not drowned by clipping)
+  reg_grad_clip: 0.5           # noise terms at most half the size of the (clipped) count step
+
+method:
+  weights: {ocnt: 1.0, bnd: 0.25, pair: 1.0, white: 0.1, anc_low: 10.0, det: 0.0, cnt: 0.0, anc: 0.0, pri: 0.0, ord: 0.0}
+  stages:
+    - {start: 0, terms: [ocnt, bnd, pair, white, anc_low]}
+  owl:
+    cnt_c: 0.5                 # c in log((k + c)/(n + c))
+    cnt_kappa: 0.5             # Huber kappa of the log-ratio count loss
+    pair_gamma: 0.5            # required share of the target log-gap between two counts of the same noise

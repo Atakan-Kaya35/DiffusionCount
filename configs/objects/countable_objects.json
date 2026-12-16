@@ -1,0 +1,378 @@
+{
+  "description": "Countable objects for Method M. OWLv2 is open-vocabulary: it has no fixed label set and scores every box against the text query below. 'prompt' is the only text SDXL-Turbo sees (plural noun, never a number); the count n goes only to the sampler. 'coco_class' is the name the YOLOv9 / COCO evaluation counter uses.",
+  "counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "split_note": "train = the 20 extra D2D-style classes; heldout = the 20 CoCoCount classes, so CoCoCount measures transfer to unseen object types.",
+  "objects": [
+    {
+      "name": "car",
+      "plural": "cars",
+      "prompt": "cars",
+      "owl_query": "a photo of a car",
+      "coco_class": "car",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "airplane",
+      "plural": "airplanes",
+      "prompt": "airplanes",
+      "owl_query": "a photo of an airplane",
+      "coco_class": "airplane",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "bird",
+      "plural": "birds",
+      "prompt": "birds",
+      "owl_query": "a photo of a bird",
+      "coco_class": "bird",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "cat",
+      "plural": "cats",
+      "prompt": "cats",
+      "owl_query": "a photo of a cat",
+      "coco_class": "cat",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "dog",
+      "plural": "dogs",
+      "prompt": "dogs",
+      "owl_query": "a photo of a dog",
+      "coco_class": "dog",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "horse",
+      "plural": "horses",
+      "prompt": "horses",
+      "owl_query": "a photo of a horse",
+      "coco_class": "horse",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "sheep",
+      "plural": "sheep",
+      "prompt": "sheep",
+      "owl_query": "a photo of a sheep",
+      "coco_class": "sheep",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "cow",
+      "plural": "cows",
+      "prompt": "cows",
+      "owl_query": "a photo of a cow",
+      "coco_class": "cow",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "elephant",
+      "plural": "elephants",
+      "prompt": "elephants",
+      "owl_query": "a photo of an elephant",
+      "coco_class": "elephant",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "bear",
+      "plural": "bears",
+      "prompt": "bears",
+      "owl_query": "a photo of a bear",
+      "coco_class": "bear",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "backpack",
+      "plural": "backpacks",
+      "prompt": "backpacks",
+      "owl_query": "a photo of a backpack",
+      "coco_class": "backpack",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "tie",
+      "plural": "ties",
+      "prompt": "ties",
+      "owl_query": "a photo of a tie",
+      "coco_class": "tie",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "sports ball",
+      "plural": "sports balls",
+      "prompt": "sports balls",
+      "owl_query": "a photo of a sports ball",
+      "coco_class": "sports ball",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "baseball glove",
+      "plural": "baseball gloves",
+      "prompt": "baseball gloves",
+      "owl_query": "a photo of a baseball glove",
+      "coco_class": "baseball glove",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "cup",
+      "plural": "cups",
+      "prompt": "cups",
+      "owl_query": "a photo of a cup",
+      "coco_class": "cup",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "bowl",
+      "plural": "bowls",
+      "prompt": "bowls",
+      "owl_query": "a photo of a bowl",
+      "coco_class": "bowl",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "apple",
+      "plural": "apples",
+      "prompt": "apples",
+      "owl_query": "a photo of an apple",
+      "coco_class": "apple",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "donut",
+      "plural": "donuts",
+      "prompt": "donuts",
+      "owl_query": "a photo of a donut",
+      "coco_class": "donut",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "cell phone",
+      "plural": "cell phones",
+      "prompt": "cell phones",
+      "owl_query": "a photo of a cell phone",
+      "coco_class": "cell phone",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "clock",
+      "plural": "clocks",
+      "prompt": "clocks",
+      "owl_query": "a photo of a clock",
+      "coco_class": "clock",
+      "split": "heldout",
+      "source": "cococount"
+    },
+    {
+      "name": "bicycle",
+      "plural": "bicycles",
+      "prompt": "bicycles",
+      "owl_query": "a photo of a bicycle",
+      "coco_class": "bicycle",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "motorcycle",
+      "plural": "motorcycles",
+      "prompt": "motorcycles",
+      "owl_query": "a photo of a motorcycle",
+      "coco_class": "motorcycle",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "bus",
+      "plural": "buses",
+      "prompt": "buses",
+      "owl_query": "a photo of a bus",
+      "coco_class": "bus",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "truck",
+      "plural": "trucks",
+      "prompt": "trucks",
+      "owl_query": "a photo of a truck",
+      "coco_class": "truck",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "boat",
+      "plural": "boats",
+      "prompt": "boats",
+      "owl_query": "a photo of a boat",
+      "coco_class": "boat",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "traffic light",
+      "plural": "traffic lights",
+      "prompt": "traffic lights",
+      "owl_query": "a photo of a traffic light",
+      "coco_class": "traffic light",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "bench",
+      "plural": "benches",
+      "prompt": "benches",
+      "owl_query": "a photo of a bench",
+      "coco_class": "bench",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "zebra",
+      "plural": "zebras",
+      "prompt": "zebras",
+      "owl_query": "a photo of a zebra",
+      "coco_class": "zebra",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "giraffe",
+      "plural": "giraffes",
+      "prompt": "giraffes",
+      "owl_query": "a photo of a giraffe",
+      "coco_class": "giraffe",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "umbrella",
+      "plural": "umbrellas",
+      "prompt": "umbrellas",
+      "owl_query": "a photo of an umbrella",
+      "coco_class": "umbrella",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "suitcase",
+      "plural": "suitcases",
+      "prompt": "suitcases",
+      "owl_query": "a photo of a suitcase",
+      "coco_class": "suitcase",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "kite",
+      "plural": "kites",
+      "prompt": "kites",
+      "owl_query": "a photo of a kite",
+      "coco_class": "kite",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "bottle",
+      "plural": "bottles",
+      "prompt": "bottles",
+      "owl_query": "a photo of a bottle",
+      "coco_class": "bottle",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "wine glass",
+      "plural": "wine glasses",
+      "prompt": "wine glasses",
+      "owl_query": "a photo of a wine glass",
+      "coco_class": "wine glass",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "banana",
+      "plural": "bananas",
+      "prompt": "bananas",
+      "owl_query": "a photo of a banana",
+      "coco_class": "banana",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "orange",
+      "plural": "oranges",
+      "prompt": "oranges",
+      "owl_query": "a photo of an orange",
+      "coco_class": "orange",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "chair",
+      "plural": "chairs",
+      "prompt": "chairs",
+      "owl_query": "a photo of a chair",
+      "coco_class": "chair",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "laptop",
+      "plural": "laptops",
+      "prompt": "laptops",
+      "owl_query": "a photo of a laptop",
+      "coco_class": "laptop",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "book",
+      "plural": "books",
+      "prompt": "books",
+      "owl_query": "a photo of a book",
+      "coco_class": "book",
+      "split": "train",
+      "source": "d2d_style_extra"
+    },
+    {
+      "name": "teddy bear",
+      "plural": "teddy bears",
+      "prompt": "teddy bears",
+      "owl_query": "a photo of a teddy bear",
+      "coco_class": "teddy bear",
+      "split": "train",
+      "source": "d2d_style_extra"
+    }
+  ]
+}

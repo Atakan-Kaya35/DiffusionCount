@@ -1,0 +1,18 @@
+# Stabilised overfit test (2026-12-13). The 8-seed conv runs swing a lot inside one run: seed 1 was best at step 300
+# (unseen 31/80, n >= 7 error 1.88) and lost the high-n fix by 600 (19/80, 4.66); seed 0 went the other way. Both ran
+# a constant LR of 2e-4 with no weight averaging. Same model, data, loss and rules as the gate; only the optimisation
+# changes:
+#   - EMA of the weights (what previews, checkpoints and evaluation use; raw weights kept for resuming)
+#   - linear warm-up, then cosine decay to 0.1 x LR
+#   - a checkpoint every 100 steps, so runs are judged over several checkpoints, not the last one
+# Overlay on the gate run's own config:
+#   python scripts/train_sampler.py --config runs/m_overfit_8seeds_apple_sdxl/config.yaml \
+#       --config configs/experiments/m_overfit_stable.yaml --set experiment.seed=0 experiment.name=m_overfit_stable_s0_sdxl
+train:
+  steps: 600
+  lr: 2.0e-4
+  lr_schedule: cosine
+  warmup_steps: 50
+  min_lr_ratio: 0.1
+  ema_decay: 0.995             # half-life ~140 steps
+  ckpt_every: 100

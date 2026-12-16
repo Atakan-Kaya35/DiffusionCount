@@ -1,0 +1,34 @@
+# Run 3: the prompt carries the count ("five apples", always the sampler's n), the balanced rank hinge is
+# the count loss, and every image gets an equal say in the step (per-image unit gradients).
+# Stack on run 1's overlay (sampler size, data, schedule):
+#   python scripts/train_sampler.py --config configs/method_m.yaml --config configs/method_m_sdxl.yaml \
+#       --config configs/experiments/m_multi_owl_large.yaml --config configs/experiments/m_multi_owl_v3.yaml
+# Reachability with the same prompts and loss (scripts/reachability.py): 40 % exact from the prompt alone,
+# 71 % after per-seed coarse-noise editing (OWLv2 count, 48 cases).
+experiment:
+  name: m_multi_owl_v3_sdxl
+
+data:
+  object_template: "{count} {object}"
+  count_format: word
+
+geometry:
+  band_delta: 0.5
+  white_lags: [1, 2]
+  white_q: 3.0
+
+train:
+  counts_per_eps: 2            # 3-4 counts per noise need 14-17 GB at once and spill out of the 16 GB card
+  eps_per_batch: 1
+  grad_accum: 2                # 4 images per optimiser step, as in runs 1 and 2 (11.3 GB, ~4.4 s/step)
+  reg_grad: separate
+  reg_grad_clip: 0.5
+  per_image_grad: true         # unit-length gradient per image at the noise
+
+method:
+  weights: {rank: 1.0, pair: 0.5, white: 0.1, anc_low: 10.0, det: 0.0, ocnt: 0.0, bnd: 0.0, cnt: 0.0, anc: 0.0, pri: 0.0, ord: 0.0}
+  stages:
+    - {start: 0, terms: [rank, pair, white, anc_low]}
+  owl:
+    pair_gamma: 0.5
+    cnt_c: 0.5

@@ -8,5 +8,13 @@ from .counter_data import (
     counter_categories,
     heldout_combos,
 )
-from .prompts import NUMBER_WORDS, PromptSampler, PromptSet, build_prompt, pluralize
+from .prompts import (
+    NUMBER_WORDS,
+    ObjectPromptSampler,
+    PromptSampler,
+    PromptSet,
+    build_prompt,
+    build_prompt_sampler,
+    pluralize,
+)
 from .shapes import COLOR_RGB, SHAPES, Scene, SceneObject, ShapeRenderer, density_target, pil_to_tensor

@@ -1,0 +1,16 @@
+# Overfit test: one prompt ("apples"), one count (n = 5). Previews also show "bananas".
+#   SD-Turbo:   python scripts/train_sampler.py --config configs/method_m.yaml --config configs/experiments/m_overfit_apples_n5.yaml
+#   SDXL-Turbo: python scripts/train_sampler.py --config configs/method_m.yaml --config configs/method_m_sdxl.yaml --config configs/experiments/m_overfit_apples_n5.yaml --set experiment.name=m_overfit_apples_n5_sdxl
+experiment:
+  name: m_overfit_apples_n5
+
+data:
+  objects: [apple]
+  counts: [5]
+
+train:
+  steps: 2000
+  counts_per_eps: 1            # only one count
+  preview:
+    counts: [5]
+    objects: [apple, banana]

@@ -1,0 +1,12 @@
+# Ablation v7: the v4 transformer (coarse-band tokens, 256 tokens, count tokens, relative positions, QK-norm)
+# WITHOUT the ndiff/shared shortcut penalties. v3 showed the penalties can be met with arbitrary n-dependent
+# edits that do not help counts; count tokens + no absolute positions may already block the shortcuts.
+# Overlay after m_patch.yaml, m_patch_v2.yaml, m_patch_v3.yaml, m_patch_v4.yaml.
+method:
+  weights: {rank: 1.0, pair: 0.5, white: 0.1, anc_low: 10.0, ndiff: 0.0, shared: 0.0,
+            det: 0.0, ocnt: 0.0, bnd: 0.0, cnt: 0.0, anc: 0.0, pri: 0.0, ord: 0.0}
+  stages:
+    - {start: 0, terms: [rank, pair, white, anc_low]}
+
+train:
+  reg_grad_clip: 0.5

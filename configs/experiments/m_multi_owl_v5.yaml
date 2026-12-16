@@ -1,0 +1,6 @@
+# Run 5: run 4's training (seed pool, 8 objects, EMA, loss-weighted per-image steps) with the patch sampler.
+#   --config configs/method_m.yaml --config configs/method_m_sdxl.yaml --config configs/experiments/m_multi_owl_large.yaml
+#   --config configs/experiments/m_multi_owl_v3.yaml --config configs/experiments/m_multi_owl_v4.yaml
+#   --config configs/experiments/m_patch.yaml --config configs/experiments/m_multi_owl_v5.yaml
+experiment:
+  name: m_multi_owl_v5_patch_sdxl

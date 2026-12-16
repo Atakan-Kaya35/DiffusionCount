@@ -118,19 +118,31 @@ class FrozenTurboGenerator:
         from diffusers import AutoencoderKL, DDPMScheduler, UNet2DConditionModel
         from transformers import CLIPTextModel, CLIPTextModelWithProjection, CLIPTokenizer
 
-        def load(loader, sub, repo=model_id):
+        import gc
+
+        def load(loader, sub=None, repo=model_id):
+            """Load ONE component directly in its final dtype and move it to the device before the next one is
+            loaded, so host RAM holds at most one component at a time (instead of every component in fp32).
+            The result is identical: __init__ moves every component to (device, dtype) anyway."""
+            dkey = "dtype" if loader.__module__.startswith("transformers") else "torch_dtype"
+            kw = {dkey: dtype, **({"subfolder": sub} if sub else {})}
+            m = None
             if variant:
                 try:
-                    return loader.from_pretrained(repo, subfolder=sub, variant=variant)
+                    m = loader.from_pretrained(repo, variant=variant, **kw)
                 except (OSError, ValueError):
-                    pass
-            return loader.from_pretrained(repo, subfolder=sub)
+                    m = None
+            if m is None:
+                m = loader.from_pretrained(repo, **kw)
+            m = m.to(device=device)
+            gc.collect()
+            return m
 
         if family == "auto":
             family = "sdxl" if "xl" in model_id.lower() else "sd"
         unet = load(UNet2DConditionModel, "unet")
         if vae_id:
-            vae = AutoencoderKL.from_pretrained(vae_id)
+            vae = load(AutoencoderKL, repo=vae_id)
         else:
             vae = load(AutoencoderKL, "vae")
         sched = DDPMScheduler.from_pretrained(model_id, subfolder="scheduler")

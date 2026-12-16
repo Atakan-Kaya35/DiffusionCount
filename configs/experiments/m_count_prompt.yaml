@@ -1,0 +1,5 @@
+# The prompt carries the count too: SDXL-Turbo sees "five apples" for n = 5, and the sampler gets the
+# same n. Overlay on any Method M config; the number in the text is always the sampler's n.
+data:
+  object_template: "{count} {object}"   # "one apple", "five apples"
+  count_format: word                    # word | digit

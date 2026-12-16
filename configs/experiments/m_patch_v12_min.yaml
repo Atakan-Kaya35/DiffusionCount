@@ -1,0 +1,11 @@
+# v12 minimal transformer: only the parts that earned their place -- conv stem (v5 vs v7), n in the tokens + adaLN
+# (v3), moment matching, no penalties, plain head (no experts), and about the conv's size (~1.2 M parameters vs the
+# conv's 1.1 M) so the comparison is fair. Overlay after m_patch.yaml, m_patch_v2.yaml, m_patch_v3.yaml,
+# m_patch_v5_hybrid.yaml.
+sampler:
+  width: 128
+  depth: 3
+  heads: 4
+  cond_layers: 3
+  cond_hidden: 128
+  head_experts: 1

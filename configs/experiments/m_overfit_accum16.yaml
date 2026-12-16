@@ -1,0 +1,17 @@
+# Bigger-batch overfit test (2026-12-14). The 8-seed conv gate sees 4 images per update (grad_accum 2 x 2 counts), so
+# each of the 80 cases comes round about once every 20 updates and drifts in between on a very jagged loss surface.
+# Here every update averages 16 images (grad_accum 8), so each case comes round about every 5 updates. Same model,
+# data, loss and rules as the gate. Constant LR 2e-4 (the decaying LR of m_overfit_stable lost the high-n fix), no
+# weight averaging. 300 updates x 16 images = the same 4800 images as the gate's 600 x 4 (about 1 hour).
+# Checkpoints every 50 updates; the best is chosen on seeds 200-207 and reported on the unseen seeds 100-107.
+# Optimiser: run once with adamw (the default) and once with --set train.optimizer=rmsprop.
+#   python scripts/train_sampler.py --config runs/m_overfit_8seeds_apple_sdxl/config.yaml \
+#       --config configs/experiments/m_overfit_accum16.yaml --set experiment.seed=0 experiment.name=m_overfit_accum16_adamw_sdxl
+train:
+  steps: 300
+  grad_accum: 8
+  lr: 2.0e-4
+  lr_schedule: constant
+  warmup_steps: 25
+  ema_decay: 0.0
+  ckpt_every: 50
