@@ -38,6 +38,9 @@ ap.add_argument("--cells", default="all"); ap.add_argument("--k", type=int, defa
 ap.add_argument("--maxscore", type=float, default=2.0); ap.add_argument("--blend", type=float, default=0.85)
 ap.add_argument("--pool", type=int, default=48); ap.add_argument("--tag", default="")
 ap.add_argument("--steps", type=int, default=4000)
+ap.add_argument("--quality", action="store_true", help="prefer clean references: pool_quality.json CLIP minus border penalty")
+ap.add_argument("--outtag", default="", help="name for output files (default: tag)")
+ap.add_argument("--clipeval", action="store_true", help="CLIP-score every eval image and also render the prompt-only arm")
 ap.add_argument("--pairemb", action="store_true", help="route embedding per (count, reference) pair instead of per reference slot")
 ap.add_argument("--routed", action="store_true", help="feed the nearest-reference index to Δφ as a learned embedding")
 args = ap.parse_args(); STEPS = args.steps
@@ -63,6 +66,9 @@ seed_everything(int(cfg.experiment.seed)); dev = resolve_device(cfg.experiment.g
 gen = FrozenTurboGenerator.from_config(cfg.generator, dev)
 owl = build_hard_counter("owlv2", device=gen.device, threshold=0.1, query_color=False)
 col = build_hard_counter("color"); ps = PromptSampler(cfg.data); c, h, w = gen.latent_shape
+if args.clipeval:
+    from countsampler.evaluation.metrics import ClipScorer
+    clip = ClipScorer(device=dev)
 pool = torch.randn(args.pool, c, h, w, generator=torch.Generator().manual_seed(POOL_SEED))
 eps_ev = torch.randn(SEEDS, c, h, w, generator=torch.Generator().manual_seed(EVAL_SEED))
 scfg = dict(cfg.sampler); scfg["norm_preserve"] = True
@@ -87,6 +93,9 @@ for color, shape in cells:
     refs = {}
     for n in T:
         cand = sorted([r for r in prow if r["n"] == n], key=lambda r: (abs(r["owl"] - n) + abs(r["col"] - n), r["i"]))
+        if args.quality:  # within the count tolerance, cleanest first: exact-ish counts (score<=1) before score 2
+            qd = {(r["i"], r["n"]): r["clip"] - 50 * r["border"] for r in json.load(open(f"{d}/pool_quality.json"))}
+            cand = sorted(cand, key=lambda r: (abs(r["owl"] - n) + abs(r["col"] - n) > 1, -qd[(r["i"], n)]))
         good = [r["i"] for r in cand if abs(r["owl"] - n) + abs(r["col"] - n) <= args.maxscore][:args.k]
         refs[n] = good or [cand[0]["i"]]
     print(f"  {color}/{shape} refs per n: " + " ".join(str(len(refs[n])) for n in T), flush=True)
@@ -130,20 +139,21 @@ for color, shape in cells:
 
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
-    for tag in (f"sel{int(BL * 100)}", f"{TAG}_{int(BL * 100)}"):
+    for tag in (["prompt"] if args.clipeval else []) + [f"sel{int(BL * 100)}", f"{TAG}_{int(BL * 100)}"]:
         imgs, picks = {}, {}
         for b in range(0, len(pairs), 8):
             pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
             j = torch.tensor([n - 1 for _, n in pb], device=dev)
             with torch.no_grad():
                 tg, pk = target(e, j)
-                z = tg if tag.startswith("sel") else run(e, j)
+                z = e if tag == "prompt" else tg if tag.startswith("sel") else run(e, j)
                 u8 = to_uint8_images(gen.decode(gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb]))))
             oc = [float(r.count) for r in count_images(owl, list(u8), color, shape)]
+            cs = clip(u8, [f"a {color} {shape}"] * len(pb)) if args.clipeval else [float("nan")] * len(pb)
             for k, (s, n) in enumerate(pb):
                 imgs[(s, n)] = u8[k]
                 rows.append(dict(color=color, shape=shape, arm=tag, seed=s, target=n, owl=oc[k],
-                                 col=float(col.count(u8[k], color, shape).count), ref=int(pk[k])))
+                                 col=float(col.count(u8[k], color, shape).count), ref=int(pk[k]), clip=float(cs[k])))
         div = float(np.mean([np.stack([imgs[(s, n)].astype(np.float32) for s in range(SEEDS)]).std(axis=0).mean() for n in T]))
         for r in rows:
             if r["arm"] == tag: r["div"] = div
@@ -153,7 +163,8 @@ for color, shape in cells:
         nref = np.mean([len({r["ref"] for r in sel if r["target"] == n}) for n in T])
         print(f"  {color}/{shape} {tag:>8}: MAE owl {np.mean([abs(r['owl'] - r['target']) for r in sel]):.2f}"
               f"  col {np.mean([abs(r['col'] - r['target']) for r in sel]):.2f}"
-              f"  exact {np.mean([r['owl'] == r['target'] for r in sel]):.2f}  div {div:.1f}  refs used/n {nref:.1f}", flush=True)
-    json.dump(rows, open(f"{d}/eval_multi_{TAG}.json", "w"), indent=1)
-    np.savez_compressed(f"{d}/thumbs_multi_{TAG}.npz", **thumbs)
+              f"  exact {np.mean([r['owl'] == r['target'] for r in sel]):.2f}  div {div:.1f}  refs used/n {nref:.1f}"
+              f"  clip {np.mean([r['clip'] for r in sel]):.2f}", flush=True)
+    json.dump(rows, open(f"{d}/eval_multi_{args.outtag or TAG}.json", "w"), indent=1)
+    np.savez_compressed(f"{d}/thumbs_multi_{args.outtag or TAG}.npz", **thumbs)
     print(f"  {color}/{shape} done ({(time.perf_counter() - t0) / 60:.1f} min)\n", flush=True)

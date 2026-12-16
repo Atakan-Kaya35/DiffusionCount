@@ -488,3 +488,21 @@ checked in under [`docs/results/data/`](results/data) and [`docs/figures/`](figu
   and why.
 - [`docs/experiment_log.md`](experiment_log.md) — the chronological log, one entry per run.
 - [`docs/architecture.md`](architecture.md) — the model and training code layout.
+
+### A.6 Clean-shape references (`scripts/spec_quality.py`, `spec_multi.py --quality`)
+
+Every pool image gets three quality scores: CLIP similarity to the count-free text "a {colour} {shape}", the share of shape pixels touching an 8-px border, and the spread of blob sizes. Checked by eye on red/cross, CLIP picks out the clean shapes and the border score picks out shapes cut off at the edge. Blob-size spread mostly picks out single crosses, so it is **not used**. With `--quality`, the references are chosen among pool noises whose count is within 1 of the target, ordered by CLIP − 50·border; noises off by 2 are used only when none are within 1.
+
+The test covers 3 cells (red/cross, red/triangle, green/cross), 240 paired images, with routed K = 6, pair embeddings, 12k steps and a pool of 128:
+
+| arm | MAE | CLIP |
+|---|---|---|
+| number in the prompt | 3.25 | 30.33 |
+| routed, count-only references | 1.14 | 30.30 |
+| **routed, clean references** | 1.23 | **31.03** |
+
+- Clean vs count-only: CLIP **+0.73 [+0.51, +0.94]**, MAE −0.09 [−0.25, +0.08], not significant.
+- Clean vs prompt: MAE +2.03 [+1.63, +2.44] and CLIP +0.71 [+0.42, +0.98].
+- So choosing references by quality raises CLIP measurably and costs no significant counting accuracy. By eye, though, the gain is small: broken triangles and fused crosses are still there, because the frozen generator itself produces them.
+
+![Old vs clean references](figures/specmain_clean_refs.png)
