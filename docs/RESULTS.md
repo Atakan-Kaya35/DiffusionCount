@@ -871,3 +871,25 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 **Reading.**
 - One sampler for every colour and both shapes matches two specialised ones. The pipeline is now a single Δφ plus a count check.
 - The trade between shapes is small: crosses gain and triangles lose. Triangles have only 3 good references at n=10.
+
+### C.14 Bigger black pools (256 noises) for the joint sampler (`spec_multi.py --pool 256 --selonly`, `joint_sil.py --pool 256 --tag joint256`)
+
+**Setup.** Both black pools grow from 128 to 256 pool noises; the new prefix is unchanged. Black triangles now have 6 good references at every count, including n=10 (3 before). The joint sampler is retrained with the same recipe as C.13.
+
+**Stage 1 (OWLv2, with the count check):** black/cross 0.26 (80% exact), black/triangle 0.91 (57%).
+
+**Coloured, 960 pairs:**
+
+| | joint, pool 128 | joint, pool 256 |
+|---|---|---|
+| crosses | 0.29 (76%) | **0.28 (77%)** |
+| triangles | 0.82 (58%) | **0.56 (69%)** |
+| all | 0.56 (67%) | **0.42 (73%)** |
+
+- **Pool 256 over pool 128: +0.14 [+0.07, +0.22].**
+- **Over the prompt (3.98): +3.56 [+3.33, +3.80].**
+- CLIP is 30.7 and diversity 37.8, both unchanged.
+
+**Reading.** The triangle gap was reference scarcity, not a limit of the method. This is the best configuration so far: one silhouette Δφ for every colour and both shapes, plus a 6-try count check.
+
+![Joint sampler, pool 256](figures/joint256_grid.png)
