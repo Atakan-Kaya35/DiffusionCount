@@ -25,6 +25,7 @@ def _bars(m: np.ndarray) -> list[tuple[int, int]]:
     order = np.argsort(-flat, kind="stable")
     parent = np.full(flat.size, -1, dtype=np.int64)  # -1 = not yet added
     birth = np.zeros(flat.size, dtype=np.int64)      # root -> birth pixel
+    rank = np.empty(flat.size, dtype=np.int64); rank[order] = np.arange(flat.size)  # ties: earlier = elder
 
     def find(a: int) -> int:
         while parent[a] != a:
@@ -46,7 +47,7 @@ def _bars(m: np.ndarray) -> list[tuple[int, int]]:
             if a == b:
                 continue
             # elder rule: the component with the lower birth value dies here
-            if flat[birth[a]] < flat[birth[b]]:
+            if rank[birth[a]] > rank[birth[b]]:
                 a, b = b, a
             if birth[b] != p:  # a zero-length bar (p itself) is not recorded
                 bars.append((int(birth[b]), p))

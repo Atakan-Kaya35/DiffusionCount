@@ -21,7 +21,7 @@ def test_loss_pushes_extra_blob_down():
     m = _three_blobs().requires_grad_(True)
     betti0_loss(m[None], torch.tensor([2])).backward()
     assert m.grad[20, 3] > 0  # descent lowers the weakest blob's birth value
-    assert m.grad[2, 2] <= 0  # and raises the kept ones
+    assert m.grad[2, 2] < 0  # and raises the kept ones
 
 
 def test_zero_loss_at_target():
