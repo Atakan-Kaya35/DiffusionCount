@@ -841,5 +841,6 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - Diversity gains only about 1 point.
 
 **Reading.**
-- The diversity gap to the prompt arm (~50) is mostly not about the blend. Stage-1 silhouettes have diversity 45–56. The flat colour-in lowers pixel-std diversity for every arm that uses it, so this metric under-reads diversity for the two-stage pipeline.
-- Blend 0.85 stays the setting.
+- The diversity gap to the prompt arm (~50) does not come from the blend. Stage-1 silhouettes have diversity 45–56, and the colour-in lowers it.
+- The gap is real, not only a pixel-std artefact. CLIP-embedding diversity is 1 − the mean cosine similarity between seeds of the same cell and count, using the 3 stored seeds × 10 counts × 12 cells. It drops about 20%: 0.093 for the prompt, 0.075 for the pipeline. Pixel std drops 26%.
+- Blend 0.85 stays the setting. Diversity remains the pipeline's main cost.
