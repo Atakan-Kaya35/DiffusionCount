@@ -698,4 +698,16 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
   - red/triangle 0.75 / 57%
 - CLIP and diversity are unchanged within noise.
 
+**Ablation: is Δφ needed, or does the count check do all the work?** The `promptv` arm is plain rejection sampling with the same counter and the same budget. It renders the prompt from ε and, if the count is wrong, from up to 5 fresh noises, keeping the first exact one.
+
+| | black/cross | black/triangle | 5 coloured cells |
+|---|---|---|---|
+| prompt + rejection (≤6 tries) | 0.80 | 2.19 | 1.02 (45% exact) |
+| silhouette Δφ, 1 try | 0.72 | 1.04 | 0.80 |
+| silhouette Δφ + count check (≤6 tries) | **0.45** | **0.89** | **0.48** |
+
+- **Δφ + count check beats rejection sampling by +0.54 [+0.38, +0.70]** at the same budget.
+- One Δφ sample is already better than six prompt-only tries.
+- So the two parts work together. Δφ moves each candidate close to the right count, and the check removes the remaining misses. Rejection sampling alone rarely finds an exact count within 6 tries at n ≥ 6, especially for triangles.
+
 ![Count check at sampling](figures/count_check_grid.png)

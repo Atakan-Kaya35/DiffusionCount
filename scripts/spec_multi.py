@@ -225,12 +225,27 @@ for color, shape in cells:
             out.append(best[1]); picks.append(best[2])
         return torch.cat(out), torch.tensor(picks)
 
+    def rejection(e, pb, color, shape, P):
+        out, picks = [], []
+        for i, (s_, n) in enumerate(pb):
+            gr = torch.Generator().manual_seed(1000 * s_ + n); best = None
+            for k in range(K):
+                z = e[i:i + 1] if k == 0 else torch.randn(1, c, h, w, generator=gr).to(dev)
+                lat = gen.generate_latents(z, gen.encode_prompts([P[n]]))
+                cc = float(col.count(to_uint8_images(gen.decode(lat))[0], color, shape).count)
+                if best is None or abs(cc - n) < best[0]:
+                    best = (abs(cc - n), lat, k)
+                if cc == n:
+                    break
+            out.append(best[1]); picks.append(best[2])
+        return torch.cat(out), torch.tensor(picks)
+
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
     arms = ["prompt", f"sel{int(BL * 100)}"] + ([] if args.selonly else [f"{TAG}_{int(BL * 100)}"])
-    for tag in arms + ([f"{TAG}_{int(BL * 100)}v"] if args.verify else []):
+    for tag in arms + ([f"{TAG}_{int(BL * 100)}v", "promptv"] if args.verify else []):
         # arm cache: an arm's images depend only on its key, so render each one once per cell
-        key = ("prompt" if tag == "prompt" else
+        key = (tag if tag in ("prompt", "promptv") else
                f"sel{int(BL * 100)}_k{args.k}_p{args.pool}" + ("q" if args.quality else "") + ("x" if args.exact else "") if tag.startswith("sel") else tag)
         cf = f"{d}/armcache/{key}"
         if os.path.exists(cf + ".json"):
@@ -245,7 +260,10 @@ for color, shape in cells:
             j = torch.tensor([n - 1 for _, n in pb], device=dev)
             with torch.no_grad():
                 tg, pk = target(e, j)
-                if tag.endswith("v"):  # count check at sampling: routes in layout-similarity order, first exact count wins
+                if tag == "promptv":  # ablation: plain rejection sampling, ε then fresh noises, same counter and budget
+                    lat, pk = rejection(e, pb, color, shape, P)
+                    u8 = to_uint8_images(gen.decode(lat))
+                elif tag.endswith("v"):  # count check at sampling: routes in layout-similarity order, first exact count wins
                     lat, pk = verified(e, j, pb, color, shape, P)
                     u8 = to_uint8_images(gen.decode(lat))
                 else:
