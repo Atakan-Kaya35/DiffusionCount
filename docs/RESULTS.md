@@ -815,3 +815,31 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - **Gain over the prompt: +3.42 [+3.18, +3.66].**
 - The pipeline beats the prompt in every cell.
 - Seven of the twelve cells were never used to train any sampler or choose any reference.
+
+### C.12 Weaker pull toward the references (blend 0.75) with the count check
+
+**Question.** Can a weaker blend recover diversity, with the count check making up for the looser counts?
+
+**Stage 1, black silhouettes:**
+
+| | black/cross | black/triangle |
+|---|---|---|
+| Δφ, blend 0.85 | 0.72 | 1.04 |
+| Δφ, blend 0.75 | 0.94 | 1.54 |
+| blend 0.85 + check | 0.45 | **0.89** |
+| blend 0.75 + check | **0.33 (74% exact)** | 1.07 |
+
+**Coloured, all 12 cells (960 pairs):**
+
+| shape | blend 0.85 + check | blend 0.75 + check |
+|---|---|---|
+| crosses | 0.40 (div 34.0) | 0.41 (div 35.4) |
+| triangles | 0.71 (div 40.8) | 0.84 (div 41.8) |
+| all | **0.56** | 0.62 |
+
+- 0.75 vs 0.85 overall: −0.06 [−0.14, +0.01], not significant.
+- Diversity gains only about 1 point.
+
+**Reading.**
+- The diversity gap to the prompt arm (~50) is mostly not about the blend. Stage-1 silhouettes have diversity 45–56. The flat colour-in lowers pixel-std diversity for every arm that uses it, so this metric under-reads diversity for the two-stage pipeline.
+- Blend 0.85 stays the setting.
