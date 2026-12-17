@@ -5,6 +5,8 @@ Documentation for the CS485 count-conditioned noise sampler. The specification i
 
 ## Reading order
 
+**To present or write up the project, start with [HANDOVER.md](HANDOVER.md)**, the condensed story, headline tables, figure list and reproduction commands.
+
 **For the results, start with [RESULTS.md](RESULTS.md)** — the presentation-ready package:
 headline tables, figures, baselines, costs and limitations in one place.
 
