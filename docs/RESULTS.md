@@ -600,7 +600,7 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - **Image quality is unchanged:** CLIP 29.3–30.4, the same range as the prompt arm.
 - **Diversity is lower.** It is 29–46 against 53–55 for the prompt arm.
 - **All colours of one seed share the same layout,** because the silhouette is colour-blind. That is by design, but every colour inherits the same stage-1 mistakes.
-- **Repainting keeps the stage-1 count in 53–62% of images,** so the repaint step is now the main place counts are lost.
+- **OWLv2 agrees with the stage-1 count in 53–62% of images.** This was first read as counts lost in the repaint. C.5 shows it is mostly OWLv2 disagreeing with the black connected-component counter: the agreement is the same (54–68%) with no repaint at all.
 
 **Why this matters for the spec.** Per-cell Δφ could not transfer to unseen colour/shape combinations (A.3). Removing colour from the stage the sampler controls fixes that for colours: one sampler per shape is enough. Shape transfer is not tested yet.
 
@@ -643,3 +643,59 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - Topology works as a measurement here, but not as a training signal through the generator.
 
 ![Topology loss vs the distilled silhouette sampler](figures/topology_loss_grid.png)
+
+### C.5 Repaint strength (`twostage_eval.py --paint --ts 0,150,300 --l1 k6rp_s12k_85`)
+
+**Question.** Is the SDEdit repaint where counts get lost?
+
+**Setup.** Same 5 cells and silhouette Δφ as C.2. At t=0 the colour-in image is used as is, with no SDEdit step.
+
+| repaint t | MAE | exact | CLIP |
+|---|---|---|---|
+| 0 (colour-in only) | 0.84 | 52% | 29.97 |
+| 150 | **0.80** | **54%** | 29.83 |
+| 300 (C.2) | 0.86 | 52% | 29.96 |
+
+**Reading.**
+- t=150 beats t=300 by +0.06 [+0.01, +0.11]. It is level with t=0: +0.04 [−0.01, +0.10].
+- The repaint is not the bottleneck. Stage 1 is: only 47% of silhouettes have the exact count. t=150 is used from here on.
+
+### C.6 Count check at sampling (`spec_multi.py --verify`, then `twostage_eval.py --l1 k6rp_s12k_85v`)
+
+**Idea.**
+- The silhouette Δφ has up to K=6 reference routes per count. Normally it takes the route whose reference has the nearest layout.
+- The count check tries the routes in order of layout similarity. It renders each black silhouette and counts its connected black components. It keeps the first route with exactly n components, and otherwise the closest.
+- On a black-on-white image this counter is nearly exact. That is why the silhouette stage makes a test-time check practical: on coloured photos the counters disagree too often to act as a verifier.
+- The verifier is the colour counter on the *black* image. The reported numbers are OWLv2 on the *final coloured* image, which is a different image and a different counter.
+- Cost: at most 6 one-step stage-1 renders, and fewer when an early route passes.
+- The true count is in the prompt throughout. No prompt is altered.
+
+**Stage 1 (black silhouettes, OWLv2):**
+
+| cell | Δφ | Δφ + count check |
+|---|---|---|
+| black/cross | 0.72 (53% exact) | **0.45 (69%)** |
+| black/triangle | 1.04 (46%) | **0.89 (51%)** |
+
+**Coloured (5 cells, 400 paired images, repaint t=150):**
+
+| arm | MAE | exact | CLIP | diversity |
+|---|---|---|---|---|
+| prompt | 3.62 | 20% | 30.33 | 50.6 |
+| per-cell Δφ | 1.16 | 44% | 30.30 | 41.4 |
+| silhouette Δφ | 0.80 | 54% | 29.83 | 37.6 |
+| **silhouette Δφ + count check** | **0.48** | **69%** | 29.73 | 36.8 |
+
+- **Gains of the count check:**
+  - over the silhouette Δφ: **+0.32 [+0.22, +0.42]**
+  - over the per-cell Δφ: +0.68 [+0.51, +0.86]
+  - over the prompt: +3.13 [+2.77, +3.51]
+- **Per cell (MAE / exact):**
+  - red/cross 0.53 / 65%
+  - green/cross 0.30 / 74%
+  - blue/cross 0.36 / 76%
+  - yellow/cross 0.46 / 71%
+  - red/triangle 0.75 / 57%
+- CLIP and diversity are unchanged within noise.
+
+![Count check at sampling](figures/count_check_grid.png)

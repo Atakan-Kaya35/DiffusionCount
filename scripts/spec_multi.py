@@ -45,6 +45,7 @@ ap.add_argument("--outtag", default="", help="name for output files (default: ta
 ap.add_argument("--clipeval", action="store_true", help="CLIP-score every eval image and also render the prompt-only arm")
 ap.add_argument("--pairemb", action="store_true", help="route embedding per (count, reference) pair instead of per reference slot")
 ap.add_argument("--routed", action="store_true", help="feed the nearest-reference index to Δφ as a learned embedding")
+ap.add_argument("--verify", action="store_true", help="extra arm: try every reference route, keep the first whose stage-1 colour count equals n")
 ap.add_argument("--topo", type=float, default=0.0, help="weight of the β₀ persistence loss; fine-tunes --topo_from instead of training from scratch")
 ap.add_argument("--topo_from", default="k6rp_s12k", help="tag of the distilled sampler to fine-tune with --topo")
 ap.add_argument("--topo_lf", type=int, default=0, help="if >0, project the β₀ gradient on z onto its avg-pool(k) low-frequency part")
@@ -207,9 +208,27 @@ for color, shape in cells:
         torch.save(net.state_dict(), f)
     net.eval()
 
+    def verified(e, j, pb, color, shape, P):
+        out, picks = [], []
+        for i, (s_, n) in enumerate(pb):
+            sim = (Rlf[j[i]] * lowfreq(e[i:i + 1])).sum(-1).masked_fill(~valid[j[i]], -9)
+            order = [int(k) for k in sim.argsort(descending=True) if valid[j[i], k]]
+            best = None
+            for k in order:
+                net._k = torch.tensor([k + (int(j[i]) * K if args.pairemb else 0)], device=dev)
+                lat = gen.generate_latents(net(e[i:i + 1], NN[j[i:i + 1]], cb_all[j[i:i + 1]]), gen.encode_prompts([P[n]]))
+                cc = float(col.count(to_uint8_images(gen.decode(lat))[0], color, shape).count)
+                if best is None or abs(cc - n) < best[0]:
+                    best = (abs(cc - n), lat, k)
+                if cc == n:
+                    break
+            out.append(best[1]); picks.append(best[2])
+        return torch.cat(out), torch.tensor(picks)
+
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
-    for tag in ["prompt", f"sel{int(BL * 100)}"] + ([] if args.selonly else [f"{TAG}_{int(BL * 100)}"]):
+    arms = ["prompt", f"sel{int(BL * 100)}"] + ([] if args.selonly else [f"{TAG}_{int(BL * 100)}"])
+    for tag in arms + ([f"{TAG}_{int(BL * 100)}v"] if args.verify else []):
         # arm cache: an arm's images depend only on its key, so render each one once per cell
         key = ("prompt" if tag == "prompt" else
                f"sel{int(BL * 100)}_k{args.k}_p{args.pool}" + ("q" if args.quality else "") + ("x" if args.exact else "") if tag.startswith("sel") else tag)
@@ -226,8 +245,12 @@ for color, shape in cells:
             j = torch.tensor([n - 1 for _, n in pb], device=dev)
             with torch.no_grad():
                 tg, pk = target(e, j)
-                z = e if tag == "prompt" else tg if tag.startswith("sel") else run(e, j)
-                lat = gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb])); u8 = to_uint8_images(gen.decode(lat))
+                if tag.endswith("v"):  # count check at sampling: routes in layout-similarity order, first exact count wins
+                    lat, pk = verified(e, j, pb, color, shape, P)
+                    u8 = to_uint8_images(gen.decode(lat))
+                else:
+                    z = e if tag == "prompt" else tg if tag.startswith("sel") else run(e, j)
+                    lat = gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb])); u8 = to_uint8_images(gen.decode(lat))
                 for k, p_ in enumerate(pb): lats[p_] = lat[k].half().cpu()
             oc = [float(r.count) for r in count_images(owl, list(u8), color, shape)]
             cs = clip(u8, [f"a {color} {shape}"] * len(pb)) if args.clipeval else [float("nan")] * len(pb)

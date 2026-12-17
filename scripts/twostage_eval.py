@@ -75,7 +75,13 @@ for cell in args.cells.split(","):
           f"  exact {np.mean([s1[p] == p[1] for p in pairs]):.2f}", flush=True)
     for t in TS:
         key = f"twostage_{'paint' if args.paint else args.tpl}{'_' + args.l1 if args.l1 else ''}_t{t}"; rows, imgs = [], {}
-        ab = gen.alpha_bar(t)
+        if os.path.exists(f"{d}/armcache/{key}.json"):  # already evaluated: reuse, never re-render
+            rows = json.load(open(f"{d}/armcache/{key}.json"))
+            print(f"  {cell} t={t} (cached): MAE owl {np.mean([abs(r['owl'] - r['target']) for r in rows]):.2f}"
+                  f"  exact {np.mean([r['owl'] == r['target'] for r in rows]):.2f}  clip {np.mean([r['clip'] for r in rows]):.2f}"
+                  f"  kept-count {np.mean([r['owl'] == r['sil'] for r in rows]):.2f}", flush=True)
+            continue
+        ab = gen.alpha_bar(max(t, 1))
         for b in range(0, len(pairs), 8):
             pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
             x1 = torch.stack([L1[p] for p in pb]).to(dev)
@@ -83,7 +89,7 @@ for cell in args.cells.split(","):
             with torch.no_grad():
                 x_t = ab.sqrt() * x1 + (1 - ab).sqrt() * e
                 enc = gen.encode_prompts(P)
-                lat = torch.cat([gen.forward_at(x_t[i:i + 1], t, type(enc)(enc.hidden[i:i + 1], enc.pooled[i:i + 1], None)).x0_hat
+                lat = x1 if t == 0 else torch.cat([gen.forward_at(x_t[i:i + 1], t, type(enc)(enc.hidden[i:i + 1], enc.pooled[i:i + 1], None)).x0_hat
                                  for i in range(len(pb))])
                 u8 = to_uint8_images(gen.decode(lat))
             oc = [float(r.count) for r in count_images(owl, list(u8), colour, shape)]
