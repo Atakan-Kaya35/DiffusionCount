@@ -45,6 +45,11 @@ ap.add_argument("--outtag", default="", help="name for output files (default: ta
 ap.add_argument("--clipeval", action="store_true", help="CLIP-score every eval image and also render the prompt-only arm")
 ap.add_argument("--pairemb", action="store_true", help="route embedding per (count, reference) pair instead of per reference slot")
 ap.add_argument("--routed", action="store_true", help="feed the nearest-reference index to Δφ as a learned embedding")
+ap.add_argument("--topo", type=float, default=0.0, help="weight of the β₀ persistence loss; fine-tunes --topo_from instead of training from scratch")
+ap.add_argument("--topo_from", default="k6rp_s12k", help="tag of the distilled sampler to fine-tune with --topo")
+ap.add_argument("--topo_lf", type=int, default=0, help="if >0, project the β₀ gradient on z onto its avg-pool(k) low-frequency part")
+ap.add_argument("--topo_lr", type=float, default=5e-5)
+ap.add_argument("--topo_steps", type=int, default=600); ap.add_argument("--topo_bs", type=int, default=2)
 args = ap.parse_args(); STEPS = args.steps
 cells = CELLS if args.cells == "all" else [tuple(x.split("/")) for x in args.cells.split(",")]
 BL = args.blend; TAG = args.tag or (f"k{args.k}" + ("r" if args.routed else ""))
@@ -74,6 +79,64 @@ if args.clipeval:
 pool = torch.randn(args.pool, c, h, w, generator=torch.Generator().manual_seed(POOL_SEED))
 eps_ev = torch.randn(SEEDS, c, h, w, generator=torch.Generator().manual_seed(EVAL_SEED))
 scfg = dict(cfg.sampler); scfg["norm_preserve"] = True
+
+def topo_finetune(net, run, target, P, d, f, NN):
+    """Fine-tune a distilled Δφ with the β₀ persistence loss on the generated silhouette mask.
+    The mask is read off the x̂0 latent through a linear latent->brightness map fitted on decoded
+    pool renders (differentiable, no VAE backprop). The distillation MSE stays as an anchor."""
+    from countsampler.generator.turbo import PromptEncoding
+    from countsampler.novel.losses.persistence import betti0_loss, hard_betti0
+    net.load_state_dict(torch.load(f"{d}/sampler_{args.topo_from}_bl{int(BL * 100)}.pt"))
+    encs = {n: gen.encode_prompts([P[n]]) for n in T}
+    X, Y = [], []
+    with torch.no_grad():  # fit brightness ≈ a·latent + b on 20 pool renders, at 64x64
+        for i in range(20):
+            n = T[i % len(T)]; lat = gen.generate_latents(pool[i:i + 1].to(dev), encs[n])
+            br = F.avg_pool2d(((gen.decode(lat) + 1) / 2).mean(1, keepdim=True).float(), 8)
+            X.append(torch.cat([lat.float(), torch.ones_like(lat[:, :1])], 1).flatten(2)[0].T); Y.append(br.flatten())
+    X, Y = torch.cat(X).float(), torch.cat(Y).float(); coef = torch.linalg.lstsq(X, Y[:, None]).solution
+    print(f"  latent->brightness fit R^2 {1 - ((X @ coef)[:, 0] - Y).var() / Y.var():.3f}", flush=True)
+
+    def mask(lat):  # soft "black object" mask, (B,64,64)
+        br = torch.einsum("bchw,c->bhw", torch.cat([lat.float(), torch.ones_like(lat[:, :1])], 1), coef[:, 0])
+        return torch.sigmoid((110 / 255 - br) / 0.05)
+    if args.topo_steps == 0:  # diagnostic: proxy error of the untouched sampler, eval vs train mode
+        g = torch.Generator().manual_seed(11)
+        for mode in ["eval", "train"]:
+            getattr(net, mode)(); errs = []
+            with torch.no_grad():
+                for _ in range(20):
+                    j = torch.randint(0, len(T), (2,), generator=g).to(dev); e = torch.randn(2, c, h, w, generator=g).to(dev)
+                    z = run(e, j); jb = [T[int(k)] for k in j]
+                    enc = PromptEncoding(torch.cat([encs[n].hidden for n in jb]), torch.cat([encs[n].pooled for n in jb]))
+                    mk = mask(gen.unroll(z, enc)[-1].x0_hat)
+                    errs += [abs(hard_betti0(m_) - n_) for m_, n_ in zip(mk, jb)]
+            print(f"  diag {mode}: |b0-n| {np.mean(errs):.2f}", flush=True)
+        sys.exit(0)
+    opt = torch.optim.AdamW(net.parameters(), lr=args.topo_lr); g = torch.Generator().manual_seed(11)
+    net.train(); hist = []; t0 = time.perf_counter()
+    for step in range(args.topo_steps):
+        j = torch.randint(0, len(T), (16,), generator=g).to(dev); e = torch.randn(16, c, h, w, generator=g).to(dev)
+        with torch.no_grad():
+            tg, _ = target(e, j)
+        z = run(e, j); loss_mse = F.mse_loss(z, tg)
+        B = args.topo_bs; jb = [T[int(k)] for k in j[:B]]
+        enc = PromptEncoding(torch.cat([encs[n].hidden for n in jb]), torch.cat([encs[n].pooled for n in jb]))
+        zb = z[:B]
+        if args.topo_lf > 0:  # only the layout-scale part of the β₀ gradient reaches Δφ
+            zb = zb + 0 * zb; zb.register_hook(lambda gr: F.interpolate(F.avg_pool2d(gr, args.topo_lf), scale_factor=args.topo_lf))
+        mk = mask(gen.unroll(zb, enc)[-1].x0_hat); nb = NN[j[:B]]
+        loss_topo = betti0_loss(mk, nb)
+        loss = loss_mse + args.topo * loss_topo
+        opt.zero_grad(set_to_none=True); loss.backward()
+        torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
+        hist.append((loss_mse.item(), loss_topo.item(), np.mean([abs(hard_betti0(m_) - int(n_)) for m_, n_ in zip(mk, nb)])))
+        if (step + 1) % 50 == 0:
+            a = np.array(hist[-50:]).mean(0)
+            print(f"  topo step {step + 1}: mse {a[0]:.4f} topo {a[1]:.3f} |b0-n| {a[2]:.2f}"
+                  f" ({(time.perf_counter() - t0) / 60:.1f} min)", flush=True)
+    torch.save(net.state_dict(), f)
+
 
 for color, shape in cells:
     t0 = time.perf_counter(); d = f"{OUT}/{color}_{shape}"
@@ -127,6 +190,8 @@ for color, shape in cells:
         return net(e, NN[j], cb_all[j])
     if args.selonly:
         pass
+    elif args.topo > 0 and not os.path.exists(f):
+        topo_finetune(net, run, target, P, d, f, NN)
     elif os.path.exists(f):
         net.load_state_dict(torch.load(f))
     else:

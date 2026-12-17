@@ -605,3 +605,41 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 **Why this matters for the spec.** Per-cell Δφ could not transfer to unseen colour/shape combinations (A.3). Removing colour from the stage the sampler controls fixes that for colours: one sampler per shape is enough. Shape transfer is not tested yet.
 
 ![Silhouette Δφ, one sampler per shape, coloured in](figures/silhouette_dphi_grid.png)
+
+### C.3 Stars and diamonds as silhouettes (`twostage_probe.py --shapes star,diamond --tpls flatlay,cutout,matte,felt`)
+
+**Question.** Can a different stage-1 wording make black stars and diamonds countable, the way black crosses are?
+
+**Setup.** Pool noises 0–7 only (not the test bank), 10 counts, four wordings: flat lay, "cut from paper", "flat matte … silhouettes", "felt".
+
+**Result.** No wording helps. OWLv2 MAE stays at 4.5–5.0 for stars and 4.9–5.9 for diamonds, against 2.6 for black crosses. Diamonds still render as faceted gems, so the connected-component count is 6–10 off. The silhouette pipeline therefore stays limited to crosses and triangles.
+
+### C.4 Topology loss: differentiable β₀ on the silhouette (`countsampler/novel/losses/persistence.py`, `spec_multi.py --topo`)
+
+**Question.** Can a persistent-homology count loss fine-tune the silhouette Δφ (C.2) beyond distillation?
+
+**Method.**
+- The soft object mask comes from the x̂0 latent through a linear latent→brightness map. The map is fitted on 20 decoded pool renders (R² 0.97), so the VAE stays out of the gradient path.
+- The β₀ loss uses 0-dim persistence of the superlevel filtration. It pushes the n longest bars to persistence 1 and all other bars to 0 (TopoLoss-style).
+- The distillation MSE stays on as an anchor.
+- 600 fine-tune steps on black/cross, with 2 images per step through the frozen U-Net.
+
+**The proxy is reliable.** On the silhouette Δφ's evaluation latents, mask β₀ is within 0.25 of the colour counter, and within 0.85 of the target (the counter itself is within 0.90).
+
+**Result (black/cross, held-out bank, 80 images per arm):**
+
+| arm | OWLv2 MAE | exact | CLIP |
+|---|---|---|---|
+| prompt | 2.21 | 31% | 30.3 |
+| silhouette Δφ (C.2) | **0.72** | **53%** | 30.2 |
+| + β₀, w 0.05, lr 5e-5 | 2.62 | 29% | 29.4 |
+| + β₀, w 0.05, gradient projected to 8×8 layout | stopped: proxy error 2.2 by step 50 | | |
+| + β₀, w 0.005, lr 1e-5 | 1.16 | 33% | 29.3 |
+
+**Reading.**
+- Every setting makes the sampler worse. The untouched sampler has a proxy error of 0.82–0.93. Any real β₀ step raises it, to ~2.2 within 50 steps at w 0.05.
+- Projecting the gradient onto the low-frequency layout does not stop the damage. So the harmful directions are not only high-frequency noise.
+- This is the same failure as Methods A–D (findings §4). A count loss back-propagated through the one-step generator finds directions that break the image before it finds ones that fix the count, even when the loss itself measures the count correctly.
+- Topology works as a measurement here, but not as a training signal through the generator.
+
+![Topology loss vs the distilled silhouette sampler](figures/topology_loss_grid.png)

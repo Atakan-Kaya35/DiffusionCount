@@ -21,7 +21,14 @@ OUT = r"C:/Users/atakan/Documents/School/CS485/DiffusionCount/runs/twostage"; os
 T = list(range(1, 11)); NS = 8; POOL_SEED = 13579
 SHAPES = ["cross", "triangle", "star", "diamond"]
 TEMPLATES = {"flatlay": "a flat lay photo of {count} {color} {shape} on a white background",
-             "icon": "a simple flat vector icon of {count} {color} {shape} on a plain white background"}
+             "icon": "a simple flat vector icon of {count} {color} {shape} on a plain white background",
+             "cutout": "a flat lay photo of {count} {color} {shape} cut from paper on a white background",
+             "matte": "a flat lay photo of {count} flat matte {color} {shape} on a white background, silhouettes",
+             "felt": "a flat lay photo of {count} {color} felt {shape} on a white background"}
+import argparse
+ap = argparse.ArgumentParser(); ap.add_argument("--shapes", default=",".join(SHAPES))
+ap.add_argument("--tpls", default="flatlay,icon"); ap.add_argument("--out", default="stage1")
+A = ap.parse_args(); SHAPES = A.shapes.split(","); TEMPLATES = {k: TEMPLATES[k] for k in A.tpls.split(",")}
 
 cfg = load_config([f"{WT}/configs/base.yaml", f"{WT}/configs/gpu_8gb.yaml"],
                   ["data.include_count=true", "data.n_max=10", "generator.batch_chunk=1"])
@@ -55,5 +62,5 @@ for tk, tpl in TEMPLATES.items():
               f"  owl {np.mean([r['owl'] == r['target'] for r in sel]):.2f}"
               f"  cc==owl {np.mean([r['cc'] == r['owl'] for r in sel]):.2f}  ({(time.perf_counter() - t0) / 60:.1f} min)",
               flush=True)
-json.dump(rows, open(f"{OUT}/stage1_probe.json", "w"))
-np.savez_compressed(f"{OUT}/stage1_thumbs.npz", **thumbs)
+json.dump(rows, open(f"{OUT}/{A.out}_probe.json", "w"))
+np.savez_compressed(f"{OUT}/{A.out}_thumbs.npz", **thumbs)
