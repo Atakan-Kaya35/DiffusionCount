@@ -774,3 +774,20 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - **Triangles:** torn fragments, slivers and triangles merged into irregular polygons. Neither counter is clearly right, because the objects are not clean triangles.
 
 **Consequence.** A count check that only asks "n components?" passes silhouettes whose count is ill-defined. C.10 tests a stricter check that also rejects border-touching parts and fragments.
+
+### C.10 Strict count check (`spec_multi.py --verify --vpasses 2 --strict`)
+
+**Setup.** The check also counts each border-touching part and each fragment (< 0.35× the median part area) as an error. 12 tries; 6 cells (4 triangle, 2 cross); 480 paired images.
+
+| check | MAE | exact | CLIP | diversity |
+|---|---|---|---|---|
+| 6 tries (C.6) | **0.64** | 61% | 30.67 | 38.3 |
+| 12 tries (C.8) | **0.64** | 64% | 30.67 | 38.0 |
+| 12 tries, strict | 0.77 | 59% | 31.17 | 26.7 |
+
+**Result.** Negative: −0.13 [−0.23, −0.04] against the plain 6-try check.
+
+**Reading.**
+- Strictness makes the sampler prefer sparse, centred layouts. That costs diversity (38 → 27) and, for triangles, picks routes whose counts are worse.
+- The plain 6-try check stays the method.
+- The ambiguity found in C.9 is better handled by the counters than by rejecting layouts.
