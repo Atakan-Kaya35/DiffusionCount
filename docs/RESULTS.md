@@ -553,3 +553,55 @@ Results on 3 cells, 240 paired held-out images:
 - **The useful property:** stage 1 does not depend on colour (red/cross and green/cross have identical stage-1 counts). Anything that fixes the count in stage 1 therefore works per *shape* and serves every colour, which the per-cell Δφ cannot do. Counting a black-on-white silhouette is also cheap and exact (connected components) for crosses. Stars and diamonds render as textured or faceted objects, so the connected-component count breaks down for them.
 
 ![Two-stage vs prompt vs Δφ](figures/twostage_grid.png)
+
+### C.2 Δφ on the silhouettes: one sampler per shape, every colour (`spec_multi.py --cells black/cross,black/triangle`)
+
+The whole Part A recipe is moved to stage 1:
+
+- **Reference pools.** One pool of 128 noises per *shape*, rendered as "{count} black {shape}", counted by OWLv2 and by black connected components.
+- **Sampler.** Routed Δφ with K = 6, pair embeddings, 12k steps, blend 0.85.
+- **Repaint.** The silhouettes are then coloured in and repainted with SDEdit at t = 300 (C.1).
+
+**Two samplers (cross, triangle) serve all five colour/shape cells. Neither has seen any colour.**
+
+Black silhouettes have exact references at every n. The coloured pools were nearly empty at n ≥ 8, so stage 1 is the easier place to control the count:
+
+| stage 1 alone | MAE | exact |
+|---|---|---|
+| black/cross, prompt | 2.21 | 31% |
+| black/cross, Δφ | 0.72 | 53% |
+| black/triangle, prompt | 3.08 | 17% |
+| black/triangle, Δφ | 1.04 | 46% |
+
+Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
+
+| arm | MAE | exact |
+|---|---|---|
+| number in the prompt | 3.62 | 20% |
+| two-stage, no Δφ (C.1) | 2.54 | 28% |
+| per-cell Δφ (A.2, one sampler per colour/shape) | 1.16 | 44% |
+| **silhouette Δφ → colour in → SDEdit** | **0.86** | **52%** |
+
+- **Gains of the silhouette pipeline:**
+  - over the prompt: +2.76 [+2.41, +3.10]
+  - over the per-cell Δφ: **+0.30 [+0.11, +0.49]**
+  - over two-stage without Δφ: +1.69 [+1.40, +1.99]
+- Per cell (prompt / per-cell Δφ / silhouette Δφ):
+
+  | cell | prompt | per-cell Δφ | silhouette Δφ |
+  |---|---|---|---|
+  | red/cross | 3.42 | 1.15 | 0.71 |
+  | green/cross | 3.06 | 0.82 | 0.71 |
+  | blue/cross | 2.92 | 0.61 | **0.78** |
+  | yellow/cross | 5.39 | 1.77 | 0.79 |
+  | red/triangle | 3.27 | 1.44 | 1.30 |
+
+  Blue/cross is the one cell where the per-cell sampler stays better. Yellow/cross improves the most, because the yellow-on-white images were the hardest for the prompt.
+- **Image quality is unchanged:** CLIP 29.3–30.4, the same range as the prompt arm.
+- **Diversity is lower.** It is 29–46 against 53–55 for the prompt arm.
+- **All colours of one seed share the same layout,** because the silhouette is colour-blind. That is by design, but every colour inherits the same stage-1 mistakes.
+- **Repainting keeps the stage-1 count in 53–62% of images,** so the repaint step is now the main place counts are lost.
+
+**Why this matters for the spec.** Per-cell Δφ could not transfer to unseen colour/shape combinations (A.3). Removing colour from the stage the sampler controls fixes that for colours: one sampler per shape is enough. Shape transfer is not tested yet.
+
+![Silhouette Δφ, one sampler per shape, coloured in](figures/silhouette_dphi_grid.png)

@@ -29,6 +29,7 @@ SIL_TPL = {"flatlay": COLOUR_TPL,
 ap = argparse.ArgumentParser()
 ap.add_argument("--cells", default="red/cross,red/triangle,green/cross")
 ap.add_argument("--tpl", default="flatlay"); ap.add_argument("--ts", default="500,700,850")
+ap.add_argument("--l1", default="", help="armcache key in runs/specmain/black_<shape> whose saved latents replace stage 1")
 ap.add_argument("--paint", action="store_true", help="fill the black silhouette pixels with the target colour before SDEdit")
 args = ap.parse_args(); TS = [int(t) for t in args.ts.split(",")]
 
@@ -47,13 +48,18 @@ for cell in args.cells.split(","):
     os.makedirs(f"{d}/armcache", exist_ok=True)
     # stage 1 once per cell: latents + silhouette counts
     L1, s1 = {}, {}
+    L1src = torch.load(f"{OUT}/black_{shape}/armcache/{args.l1}_latents.pt") if args.l1 else None
     RGB = {"red": (200, 30, 35), "green": (40, 150, 60), "blue": (35, 70, 200), "yellow": (235, 205, 40),
            "orange": (240, 130, 30), "purple": (130, 50, 170)}[colour]
     for b in range(0, len(pairs), 8):
         pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
         P = [build_prompt(SIL_TPL[args.tpl], n, "black", shape, fmt, True)[0] for _, n in pb]
         with torch.no_grad():
-            lat = gen.generate_latents(e, gen.encode_prompts(P)); u8 = to_uint8_images(gen.decode(lat))
+            if args.l1:
+                lat = torch.stack([L1src[p_] for p_ in pb]).float().to(dev)
+            else:
+                lat = gen.generate_latents(e, gen.encode_prompts(P))
+            u8 = to_uint8_images(gen.decode(lat))
         if args.paint:  # colour in: silhouette pixels -> target colour, keeping their shading as a darkening factor
             from scipy import ndimage
             pu8 = u8.copy()
@@ -68,7 +74,7 @@ for cell in args.cells.split(","):
     print(f"  {cell} stage 1: silhouette MAE {np.mean([abs(s1[p] - p[1]) for p in pairs]):.2f}"
           f"  exact {np.mean([s1[p] == p[1] for p in pairs]):.2f}", flush=True)
     for t in TS:
-        key = f"twostage_{'paint' if args.paint else args.tpl}_t{t}"; rows, imgs = [], {}
+        key = f"twostage_{'paint' if args.paint else args.tpl}{'_' + args.l1 if args.l1 else ''}_t{t}"; rows, imgs = [], {}
         ab = gen.alpha_bar(t)
         for b in range(0, len(pairs), 8):
             pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)

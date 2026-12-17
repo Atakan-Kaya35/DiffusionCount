@@ -155,14 +155,15 @@ for color, shape in cells:
                 for r in cr: r["arm"] = tag
                 rows += cr; thumbs.update({f"{tag}_s{s}": v for s, v in enumerate(np.load(cf + ".npz")["t"])})
                 print(f"  {color}/{shape} {tag:>8}: cached ({key})", flush=True); continue
-        imgs, picks = {}, {}
+        imgs, picks, lats = {}, {}, {}
         for b in range(0, len(pairs), 8):
             pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
             j = torch.tensor([n - 1 for _, n in pb], device=dev)
             with torch.no_grad():
                 tg, pk = target(e, j)
                 z = e if tag == "prompt" else tg if tag.startswith("sel") else run(e, j)
-                u8 = to_uint8_images(gen.decode(gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb]))))
+                lat = gen.generate_latents(z, gen.encode_prompts([P[n] for _, n in pb])); u8 = to_uint8_images(gen.decode(lat))
+                for k, p_ in enumerate(pb): lats[p_] = lat[k].half().cpu()
             oc = [float(r.count) for r in count_images(owl, list(u8), color, shape)]
             cs = clip(u8, [f"a {color} {shape}"] * len(pb)) if args.clipeval else [float("nan")] * len(pb)
             for k, (s, n) in enumerate(pb):
@@ -175,6 +176,7 @@ for color, shape in cells:
         for s in range(3):
             thumbs[f"{tag}_s{s}"] = np.stack([imgs[(s, n)][::2, ::2] for n in T])
         os.makedirs(f"{d}/armcache", exist_ok=True)
+        torch.save({p_: v for p_, v in lats.items()}, f"{d}/armcache/{key}_latents.pt")  # stage-1 input for twostage_eval
         json.dump([r for r in rows if r["arm"] == tag], open(cf + ".json", "w"))
         np.savez_compressed(cf + ".npz", t=np.stack([thumbs[f"{tag}_s{s}"] for s in range(3)]))
         sel = [r for r in rows if r["arm"] == tag]
