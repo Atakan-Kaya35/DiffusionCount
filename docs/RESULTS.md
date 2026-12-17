@@ -791,3 +791,27 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - Strictness makes the sampler prefer sparse, centred layouts. That costs diversity (38 → 27) and, for triangles, picks routes whose counts are worse.
 - The plain 6-try check stays the method.
 - The ambiguity found in C.9 is better handled by the counters than by rejecting layouts.
+
+### C.11 Full table: silhouette Δφ + count check on all 12 colour × shape cells
+
+**Setup.** Two silhouette samplers (black/cross, black/triangle), 6-try count check, colour-in, repaint t=150. Held-out bank, 80 images per cell. The prompt arm is the one-stage prompt from the same ε.
+
+| cell | prompt MAE | pipeline MAE | pipeline exact |
+|---|---|---|---|
+| red/cross | 3.42 | 0.53 | 65% |
+| green/cross | 3.06 | 0.30 | 74% |
+| blue/cross | 2.92 | 0.36 | 76% |
+| yellow/cross | 5.39 | 0.46 | 71% |
+| orange/cross | 4.16 | 0.49 | 68% |
+| purple/cross | 3.38 | 0.29 | 76% |
+| red/triangle | 3.27 | 0.75 | 57% |
+| green/triangle | 3.73 | 0.79 | 56% |
+| blue/triangle | 3.25 | 0.70 | 57% |
+| yellow/triangle | 5.58 | 0.69 | 60% |
+| orange/triangle | 4.81 | 0.66 | 62% |
+| purple/triangle | 4.75 | 0.70 | 60% |
+| **all (960 pairs)** | **3.98 (18% exact)** | **0.56 (65% exact)** | |
+
+- **Gain over the prompt: +3.42 [+3.18, +3.66].**
+- The pipeline beats the prompt in every cell.
+- Seven of the twelve cells were never used to train any sampler or choose any reference.
