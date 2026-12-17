@@ -46,6 +46,8 @@ ap.add_argument("--clipeval", action="store_true", help="CLIP-score every eval i
 ap.add_argument("--pairemb", action="store_true", help="route embedding per (count, reference) pair instead of per reference slot")
 ap.add_argument("--routed", action="store_true", help="feed the nearest-reference index to Δφ as a learned embedding")
 ap.add_argument("--verify", action="store_true", help="extra arm: try every reference route, keep the first whose stage-1 colour count equals n")
+ap.add_argument("--vpasses", type=int, default=1, help="count-check passes over the routes; pass p>0 jitters ε by slerp(ε, fresh, 0.3)")
+ap.add_argument("--strict", action="store_true", help="count check also rejects silhouettes with border-touching parts or fragments < 0.35x the median part")
 ap.add_argument("--topo", type=float, default=0.0, help="weight of the β₀ persistence loss; fine-tunes --topo_from instead of training from scratch")
 ap.add_argument("--topo_from", default="k6rp_s12k", help="tag of the distilled sampler to fine-tune with --topo")
 ap.add_argument("--topo_lf", type=int, default=0, help="if >0, project the β₀ gradient on z onto its avg-pool(k) low-frequency part")
@@ -213,17 +215,31 @@ for color, shape in cells:
         for i, (s_, n) in enumerate(pb):
             sim = (Rlf[j[i]] * lowfreq(e[i:i + 1])).sum(-1).masked_fill(~valid[j[i]], -9)
             order = [int(k) for k in sim.argsort(descending=True) if valid[j[i], k]]
-            best = None
-            for k in order:
+            best = None; gr = torch.Generator().manual_seed(7000 * s_ + n)
+            cands = [(p_, k) for p_ in range(args.vpasses) for k in order]
+            for p_, k in cands:
                 net._k = torch.tensor([k + (int(j[i]) * K if args.pairemb else 0)], device=dev)
-                lat = gen.generate_latents(net(e[i:i + 1], NN[j[i:i + 1]], cb_all[j[i:i + 1]]), gen.encode_prompts([P[n]]))
-                cc = float(col.count(to_uint8_images(gen.decode(lat))[0], color, shape).count)
-                if best is None or abs(cc - n) < best[0]:
-                    best = (abs(cc - n), lat, k)
-                if cc == n:
+                ei = e[i:i + 1] if p_ == 0 else slerp_b(e[i:i + 1], torch.randn(1, c, h, w, generator=gr).to(dev), 0.3)
+                lat = gen.generate_latents(net(ei, NN[j[i:i + 1]], cb_all[j[i:i + 1]]), gen.encode_prompts([P[n]]))
+                im = to_uint8_images(gen.decode(lat))[0]
+                cc = float(col.count(im, color, shape).count)
+                bad = clean_penalty(im) if args.strict else 0
+                if best is None or abs(cc - n) + bad < best[0]:
+                    best = (abs(cc - n) + bad, lat, k)
+                if cc == n and bad == 0:
                     break
             out.append(best[1]); picks.append(best[2])
         return torch.cat(out), torch.tensor(picks)
+
+    def clean_penalty(im):  # 1 per border-touching part or fragment (< 0.35x median part area) in the black silhouette
+        from scipy import ndimage
+        lab, m = ndimage.label(im.max(-1) < 110)
+        if m == 0:
+            return 0
+        areas = ndimage.sum(np.ones_like(lab), lab, range(1, m + 1)); big = areas[areas >= 64]
+        med = np.median(big) if len(big) else 0
+        edge = set(np.unique(np.concatenate([lab[:6].ravel(), lab[-6:].ravel(), lab[:, :6].ravel(), lab[:, -6:].ravel()]))) - {0}
+        return len(edge) + int(((areas >= 64) & (areas < 0.35 * med)).sum())
 
     def rejection(e, pb, color, shape, P):
         out, picks = [], []
@@ -243,7 +259,8 @@ for color, shape in cells:
     rows, thumbs = [], {}
     pairs = [(s, n) for s in range(SEEDS) for n in T]
     arms = ["prompt", f"sel{int(BL * 100)}"] + ([] if args.selonly else [f"{TAG}_{int(BL * 100)}"])
-    for tag in arms + ([f"{TAG}_{int(BL * 100)}v", "promptv"] if args.verify else []):
+    vtag = f"{TAG}_{int(BL * 100)}v" + (f"{args.vpasses}" if args.vpasses > 1 else "") + ("s" if args.strict else "")
+    for tag in arms + ([vtag, "promptv"] if args.verify else []):
         # arm cache: an arm's images depend only on its key, so render each one once per cell
         key = (tag if tag in ("prompt", "promptv") else
                f"sel{int(BL * 100)}_k{args.k}_p{args.pool}" + ("q" if args.quality else "") + ("x" if args.exact else "") if tag.startswith("sel") else tag)
@@ -263,7 +280,7 @@ for color, shape in cells:
                 if tag == "promptv":  # ablation: plain rejection sampling, ε then fresh noises, same counter and budget
                     lat, pk = rejection(e, pb, color, shape, P)
                     u8 = to_uint8_images(gen.decode(lat))
-                elif tag.endswith("v"):  # count check at sampling: routes in layout-similarity order, first exact count wins
+                elif tag == vtag:  # count check at sampling: routes in layout-similarity order, first exact count wins
                     lat, pk = verified(e, j, pb, color, shape, P)
                     u8 = to_uint8_images(gen.decode(lat))
                 else:

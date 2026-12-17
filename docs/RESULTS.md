@@ -750,3 +750,27 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - Shapes still need their own silhouette sampler. Stars and diamonds have no usable silhouette yet (C.3).
 
 ![Unseen cells](figures/unseen_cells_grid.png)
+
+### C.8 A bigger count-check budget (`spec_multi.py --verify --vpasses 2`)
+
+**Setup.** 12 tries instead of 6. The second pass re-uses the 6 routes on a lightly jittered ε, slerp(ε, fresh, 0.3).
+
+**Result.**
+- Stage-1 silhouettes now pass the black-component counter 93% (triangles) and 97% (crosses) of the time.
+- OWLv2 barely moves:
+  - black/triangle 0.89 → 0.85
+  - black/cross 0.45 → 0.50
+  - coloured triangles 0.69–0.76 (6 tries: 0.69–0.75)
+  - red/cross 0.53 → 0.46, orange/cross 0.49 → 0.47
+
+**Reading.** The verifier is saturated. What is left is mostly disagreement between the verifier (connected black components) and OWLv2, not silhouettes with the wrong count. Six tries is enough. Beyond that, we need to know which counter is right; see C.9.
+
+### C.9 Audit of the remaining errors
+
+**Setup.** I looked at 30 final images from the 6-try pipeline (C.6/C.7) where OWLv2 ≠ target: seeds 0–2 of red/green/orange crosses and red/purple/yellow triangles.
+
+**Most are not clear counter mistakes. The image's count is ambiguous:**
+- **Crosses:** shapes cut off by the frame (a half cross at the edge), or a stray bar next to complete crosses. The black-component counter counts those parts; OWLv2 often does not.
+- **Triangles:** torn fragments, slivers and triangles merged into irregular polygons. Neither counter is clearly right, because the objects are not clean triangles.
+
+**Consequence.** A count check that only asks "n components?" passes silhouettes whose count is ill-defined. C.10 tests a stricter check that also rejects border-touching parts and fragments.
