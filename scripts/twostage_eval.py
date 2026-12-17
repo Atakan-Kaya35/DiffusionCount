@@ -31,6 +31,7 @@ ap.add_argument("--cells", default="red/cross,red/triangle,green/cross")
 ap.add_argument("--tpl", default="flatlay"); ap.add_argument("--ts", default="500,700,850")
 ap.add_argument("--l1", default="", help="armcache key in runs/specmain/black_<shape> whose saved latents replace stage 1")
 ap.add_argument("--paint", action="store_true", help="fill the black silhouette pixels with the target colour before SDEdit")
+ap.add_argument("--baseline", action="store_true", help="also render the one-stage prompt-only arm into armcache/prompt (skipped if cached)")
 args = ap.parse_args(); TS = [int(t) for t in args.ts.split(",")]
 
 cfg = load_config([f"{WT}/configs/base.yaml", f"{WT}/configs/gpu_8gb.yaml"],
@@ -46,6 +47,25 @@ pairs = [(s, n) for s in range(SEEDS) for n in T]
 for cell in args.cells.split(","):
     colour, shape = cell.split("/"); d = f"{OUT}/{colour}_{shape}"; t0 = time.perf_counter()
     os.makedirs(f"{d}/armcache", exist_ok=True)
+    if args.baseline and not os.path.exists(f"{d}/armcache/prompt.json"):  # one-stage prompt-only reference arm
+        rows, imgs = [], {}
+        for b in range(0, len(pairs), 8):
+            pb = pairs[b:b + 8]; e = torch.stack([eps_ev[s] for s, _ in pb]).to(dev)
+            P = [build_prompt(COLOUR_TPL, n, colour, shape, fmt, True)[0] for _, n in pb]
+            with torch.no_grad():
+                u8 = to_uint8_images(gen.decode(gen.generate_latents(e, gen.encode_prompts(P))))
+            oc = [float(r.count) for r in count_images(owl, list(u8), colour, shape)]
+            cs = clip(u8, [f"a {colour} {shape}"] * len(pb))
+            for k, (s, n) in enumerate(pb):
+                imgs[(s, n)] = u8[k]
+                rows.append(dict(color=colour, shape=shape, arm="prompt", seed=s, target=n, owl=oc[k],
+                                 col=float(col.count(u8[k], colour, shape).count), clip=float(cs[k]), ref=-1))
+        div = float(np.mean([np.stack([imgs[(s, n)].astype(np.float32) for s in range(SEEDS)]).std(axis=0).mean() for n in T]))
+        for r in rows: r["div"] = div
+        json.dump(rows, open(f"{d}/armcache/prompt.json", "w"))
+        np.savez_compressed(f"{d}/armcache/prompt.npz", t=np.stack([np.stack([imgs[(s, n)][::2, ::2] for n in T]) for s in range(3)]))
+        print(f"  {cell} prompt: MAE owl {np.mean([abs(r['owl'] - r['target']) for r in rows]):.2f}"
+              f"  exact {np.mean([r['owl'] == r['target'] for r in rows]):.2f}  clip {np.mean([r['clip'] for r in rows]):.2f}", flush=True)
     # stage 1 once per cell: latents + silhouette counts
     L1, s1 = {}, {}
     L1src = torch.load(f"{OUT}/black_{shape}/armcache/{args.l1}_latents.pt") if args.l1 else None

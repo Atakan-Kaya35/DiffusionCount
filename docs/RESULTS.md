@@ -710,4 +710,43 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - One Δφ sample is already better than six prompt-only tries.
 - So the two parts work together. Δφ moves each candidate close to the right count, and the check removes the remaining misses. Rejection sampling alone rarely finds an exact count within 6 tries at n ≥ 6, especially for triangles.
 
+**Control: is the silhouette stage needed for the check?** Here the same count check runs one-stage, on the per-cell coloured samplers, with the colour counter as verifier on the coloured image. Cells: red/cross, green/cross, red/triangle; 240 paired images.
+
+| arm | MAE | exact |
+|---|---|---|
+| one-stage Δφ | 1.14 | 43% |
+| one-stage prompt + check | 1.80 | 34% |
+| one-stage Δφ + check | 0.84 | 59% |
+| **silhouette Δφ + check → colour in** | **0.53** | **65%** |
+
+- **Silhouette check over one-stage check: +0.32 [+0.13, +0.52].**
+- On coloured images the verifier is easier to fool. For red triangles, the colour counter reaches MAE 0.11 on its own reading while OWLv2 still reads 1.27. Shading, shadows and touching shapes split or merge colour blobs.
+- On black silhouettes the two counters agree far more, so a "pass" is more often a real pass.
+
 ![Count check at sampling](figures/count_check_grid.png)
+
+### C.7 Cells no sampler was trained on (`twostage_eval.py --baseline --l1 k6rp_s12k_85v`)
+
+**Question.** Does the colour-blind pipeline work on colour/shape cells that were never used for any sampler, reference or tuning?
+
+**Setup.**
+- Cells: orange/cross, purple/cross, blue/triangle, yellow/triangle, purple/triangle.
+- Silhouette Δφ + count check, colour-in, repaint t=150.
+- The baseline is the one-stage prompt from the same ε.
+- 400 paired images.
+
+| cell | prompt MAE | pipeline MAE | pipeline exact |
+|---|---|---|---|
+| orange/cross | 4.16 | **0.49** | 68% |
+| purple/cross | 3.38 | **0.29** | 76% |
+| blue/triangle | 3.25 | **0.70** | 57% |
+| yellow/triangle | 5.58 | **0.69** | 60% |
+| purple/triangle | 4.75 | **0.70** | 60% |
+| **all** | 4.22 (19% exact) | **0.57 (64%)** | |
+
+- **Gain over the prompt: +3.65 [+3.26, +4.03].**
+- CLIP is unchanged (31.22 → 31.32).
+- This is the spec's generalisation question (§6, unseen combinations), answered for colours: a new colour costs no training. Per-cell Δφ could not do this (A.3).
+- Shapes still need their own silhouette sampler. Stars and diamonds have no usable silhouette yet (C.3).
+
+![Unseen cells](figures/unseen_cells_grid.png)
