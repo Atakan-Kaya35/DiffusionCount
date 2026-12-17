@@ -844,3 +844,30 @@ Final coloured images: 5 cells, 400 paired held-out images, scored by OWLv2.
 - The diversity gap to the prompt arm (~50) does not come from the blend. Stage-1 silhouettes have diversity 45–56, and the colour-in lowers it.
 - The gap is real, not only a pixel-std artefact. CLIP-embedding diversity is 1 − the mean cosine similarity between seeds of the same cell and count, using the 3 stored seeds × 10 counts × 12 cells. It drops about 20%: 0.093 for the prompt, 0.075 for the pipeline. Pixel std drops 26%.
 - Blend 0.85 stays the setting. Diversity remains the pipeline's main cost.
+
+### C.13 One silhouette sampler for both shapes (`scripts/joint_sil.py`)
+
+**Setup.**
+- One Δφ is trained on both black shapes. It uses each shape's own reference bank (K=6 per count) and a route embedding per (shape, n, k).
+- The shape reaches Δφ only through the pooled prompt embedding.
+- 24k steps, the same 12k per shape that each per-shape sampler got.
+- Then the 6-try count check, colour-in, repaint t=150, on all 12 cells.
+
+**Stage 1 (OWLv2):**
+- black/cross: 0.78 one try, **0.26 (78% exact)** with the check.
+- black/triangle: 1.02 one try, 0.99 with the check.
+
+**Coloured, 960 pairs:**
+
+| | per-shape samplers + check | joint sampler + check |
+|---|---|---|
+| crosses | 0.40 (72%) | **0.29 (76%)** |
+| triangles | **0.71** (59%) | 0.82 (58%) |
+| all | 0.56 (65%) | 0.56 (67%) |
+
+- Joint vs per-shape: +0.00 [−0.07, +0.07], so the two are equivalent.
+- CLIP is 30.7 vs 30.6, and diversity is 37.2 vs 37.4.
+
+**Reading.**
+- One sampler for every colour and both shapes matches two specialised ones. The pipeline is now a single Δφ plus a count check.
+- The trade between shapes is small: crosses gain and triangles lose. Triangles have only 3 good references at n=10.
