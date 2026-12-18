@@ -1,5 +1,7 @@
 # Handover: results to present and compile
 
+A visual report of these results (charts and image grids) is at https://claude.ai/artifact/2cDwHPZVEbpsBgaKaGH4RZ.
+
 This page is the starting point for the final report and the presentation. It condenses what [RESULTS.md](RESULTS.md) establishes, in the order a reader should hear it. It also says where every number, figure and script lives, and what is still open.
 
 - **Spec:** [`count_sampler_formalization_v5.pdf`](../count_sampler_formalization_v5.pdf).
@@ -144,7 +146,7 @@ python scripts/twostage_eval.py --cells red/cross,green/cross,blue/cross,yellow/
 
 ## 9. Still open / in flight
 
-- **Pool 512 run:** it was started before this handover and was still running when this page was written. It grows both black pools to 512 noises, then retrains `joint512` and colours all 12 cells. Output goes to `runs/specmain/pool512.log`. If it finishes, compare `twostage_paint_joint512v_t150` against `joint256v` with the same paired-bootstrap snippet as C.14, and add a C.15 row.
+- **Pool 512 run:** it was started before this handover and was stopped partway, when the session ended, before any result. It grows both black pools to 512 noises, then retrains `joint512` and colours all 12 cells. Output goes to `runs/specmain/pool512.log`. If it finishes, compare `twostage_paint_joint512v_t150` against `joint256v` with the same paired-bootstrap snippet as C.14, and add a C.15 row.
 - **Not done:**
   - spec §8 benchmarks (CoCoCount, D2D-style) on the final pipeline;
   - a human count of a sample to calibrate the counters;

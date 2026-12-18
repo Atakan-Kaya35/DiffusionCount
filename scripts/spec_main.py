@@ -43,7 +43,7 @@ ap.add_argument("--pool", type=int, default=48)
 ap.add_argument("--blends", default="0.6,0.85")
 args = ap.parse_args()
 cells = CELLS if args.cells == "all" else [tuple(x.split("/")) for x in args.cells.split(",")]
-BLENDS = [float(b) for b in args.blends.split(",")]
+BLENDS = [float(b) for b in args.blends.split(",") if b]
 
 
 def slerp_b(a, b, t):
