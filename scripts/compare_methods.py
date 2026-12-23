@@ -22,6 +22,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
+from torch.utils.checkpoint import checkpoint
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -97,7 +98,14 @@ def load_generator(model: str) -> FrozenTurboGenerator:
     gen.unet.train()
     gen.vae.enable_gradient_checkpointing()
     gen.vae.train()
+    for block in gen.vae.decoder.up_blocks:  # diffusers checkpoints whole blocks; per layer saves another 0.6 GB
+        for layer in [*block.resnets, *(block.upsamplers or [])]:
+            layer.forward = checkpointed(layer.forward)
     return gen
+
+
+def checkpointed(f):
+    return lambda *a, **k: checkpoint(f, *a, use_reentrant=False, **k) if torch.is_grad_enabled() else f(*a, **k)
 
 
 def start_noise(gen, seed: int) -> torch.Tensor:
