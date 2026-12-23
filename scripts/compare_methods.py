@@ -45,12 +45,12 @@ def load_items(which: str) -> list[dict]:
             rows[int(r["item"])] = {"item": int(r["item"]), "prompt": r["prompt"], "object": r["object"],
                                     "target": int(r["target"])}
         return [rows[i] for i in sorted(rows)]
-    out = []  # "dev": tuning prompts, never CoCoCount
+    out = []  # "small": all D2D-style Small prompts; "dev": every 16th of them, used to tune D2D
     for i, line in enumerate(open(PAPER if which == "paper" else DEV, encoding="utf-8")):
         d = json.loads(line)
         o = d["objects"][0] if "objects" in d else {"name": d["object"], "count": d["count"]}
         out.append({"item": i, "prompt": d["prompt"], "object": o["name"], "target": o["count"]})
-    return out if which == "paper" else out[::16]
+    return out[::16] if which == "dev" else out
 
 
 @torch.no_grad()
@@ -66,7 +66,7 @@ def cmd_encode(a):
         tes.append(CLIPTextModelWithProjection.from_pretrained(mid, subfolder="text_encoder_2", **kw)
                    .to(DEVICE).eval())
     cache = {}
-    for p in sorted({it["prompt"] for w in ("cococount", "dev", "paper") for it in load_items(w)}):
+    for p in sorted({it["prompt"] for w in ("cococount", "dev", "paper", "small") for it in load_items(w)}):
         hidden = []
         for tok, te in zip(toks, tes):
             ids = tok([p], padding="max_length", max_length=tok.model_max_length, truncation=True,
@@ -383,7 +383,7 @@ def main():
     ap.add_argument("cmd", choices=["encode", "base", "bon", "d2d", "reno", "score"])
     ap.add_argument("--out")
     ap.add_argument("--model", default="sdxl", choices=list(MODELS))
-    ap.add_argument("--items", default="cococount", choices=["cococount", "dev", "paper"])
+    ap.add_argument("--items", default="cococount", choices=["cococount", "dev", "paper", "small"])
     ap.add_argument("--limit", type=int, help="first K items (smoke tests)")
     ap.add_argument("--sample", type=int, help="K distinct prompts in a fixed random order")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3])
