@@ -50,7 +50,7 @@ def main():
     items = [json.loads(x) for x in open(ROOT / "benchmarks/paper_figures.jsonl", encoding="utf-8")]
     # best-of-1 is the prompt-alone image; that folder also stores an OWLv2 count
     rows = {"SDXL-Turbo\nprompt alone": load("paper_bon", 1), "Method M (ours)": load("paper_method_m"),
-            "Best of 4 seeds": load("paper_bon", 4), "Best of 16 seeds": load("paper_bon", 16),
+            "Count check (ours)\nup to 4 tries": load("paper_bon", 4), "Count check (ours)\nup to 16 tries": load("paper_bon", 16),
             "D2D\n(re-implemented)": load("paper_d2d"), "ReNO\n(re-run)": load("paper_reno")}
     rows = {k: v for k, v in rows.items() if v}
     out.mkdir(parents=True, exist_ok=True)
@@ -60,7 +60,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "prompt.txt").write_text(f"{it['prompt']}\n{it['meta']['figure']}\n", encoding="utf-8")
         for name, v in rows.items():
-            tag = re.sub(r"\W+", "_", name.split("\n")[0]).strip("_").lower()
+            tag = re.sub(r"\W+", "_", name).strip("_").lower()
             for (item, seed), (p, _) in v.items():
                 if item == i:
                     shutil.copy(p, d / f"{tag}_s{seed}.png")
