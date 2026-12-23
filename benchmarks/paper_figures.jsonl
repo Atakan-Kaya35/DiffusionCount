@@ -1,0 +1,32 @@
+{"prompt": "A photo of five bowls on the ground", "objects": [{"name": "bowl", "count": 5}], "meta": {"figure": "Make It Count Fig. 6"}}
+{"prompt": "A photo of seven birds on the ground", "objects": [{"name": "bird", "count": 7}], "meta": {"figure": "Make It Count Fig. 6"}}
+{"prompt": "A photo of ten backpacks on the grass", "objects": [{"name": "backpack", "count": 10}], "meta": {"figure": "Make It Count Fig. 6"}}
+{"prompt": "A photo of five cows on the road", "objects": [{"name": "cow", "count": 5}], "meta": {"figure": "Make It Count Fig. 6"}}
+{"prompt": "A photo of two donuts", "objects": [{"name": "donut", "count": 2}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of three clocks", "objects": [{"name": "clock", "count": 3}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of four oranges", "objects": [{"name": "orange", "count": 4}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of five monkeys", "objects": [{"name": "monkey", "count": 5}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of six horses", "objects": [{"name": "horse", "count": 6}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of seven elephants", "objects": [{"name": "elephant", "count": 7}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of eight turtles", "objects": [{"name": "turtle", "count": 8}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of nine apples", "objects": [{"name": "apple", "count": 9}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A photo of ten bears", "objects": [{"name": "bear", "count": 10}], "meta": {"figure": "CountCluster Fig. 9"}}
+{"prompt": "A realistic photo of a scene with seven surfboards.", "objects": [{"name": "surfboard", "count": 7}], "meta": {"figure": "D2D Fig. 11"}}
+{"prompt": "A realistic photo of a scene with ten cats.", "objects": [{"name": "cat", "count": 10}], "meta": {"figure": "D2D Fig. 11"}}
+{"prompt": "A realistic photo of a scene with six vases.", "objects": [{"name": "vase", "count": 6}], "meta": {"figure": "D2D Fig. 11"}}
+{"prompt": "A photo of seven cell phones on the grass", "objects": [{"name": "cell phone", "count": 7}], "meta": {"figure": "D2D Fig. 11"}}
+{"prompt": "A photo of ten donuts", "objects": [{"name": "donut", "count": 10}], "meta": {"figure": "D2D Fig. 11"}}
+{"prompt": "A realistic photo of a scene with six bowls.", "objects": [{"name": "bowl", "count": 6}], "meta": {"figure": "D2D Fig. 12"}}
+{"prompt": "A realistic photo of a scene with five umbrellas.", "objects": [{"name": "umbrella", "count": 5}], "meta": {"figure": "D2D Fig. 12"}}
+{"prompt": "A realistic photo of a scene with seven birds.", "objects": [{"name": "bird", "count": 7}], "meta": {"figure": "D2D Fig. 12"}}
+{"prompt": "A realistic photo of a scene with nine surfboards.", "objects": [{"name": "surfboard", "count": 9}], "meta": {"figure": "D2D Fig. 12"}}
+{"prompt": "A photo of five donuts on the road", "objects": [{"name": "donut", "count": 5}], "meta": {"figure": "D2D Fig. 12"}}
+{"prompt": "A realistic photo of a scene with one sheep.", "objects": [{"name": "sheep", "count": 1}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with two parking meters.", "objects": [{"name": "parking meter", "count": 2}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with three umbrellas.", "objects": [{"name": "umbrella", "count": 3}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with four airplanes.", "objects": [{"name": "airplane", "count": 4}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with five vases.", "objects": [{"name": "vase", "count": 5}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with seven donuts.", "objects": [{"name": "donut", "count": 7}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with eight dogs.", "objects": [{"name": "dog", "count": 8}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A realistic photo of a scene with nine potted plants.", "objects": [{"name": "potted plant", "count": 9}], "meta": {"figure": "D2D Fig. 1", "note": "figure prints only the object and count; wording follows the D2D template"}}
+{"prompt": "A photo of four apples", "objects": [{"name": "apple", "count": 4}], "meta": {"figure": "extra"}}
