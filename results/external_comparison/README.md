@@ -62,6 +62,9 @@ entries give slightly different percentages.
 - `seconds`, `mean_seconds`: per image on an RTX 5060 Laptop GPU (8 GB). `best_of_N` includes counting with OWLv2.
   `timing_ok` is False where the PC slept or other programs slowed the run; those images are left out of
   `mean_seconds`, and `images_timed` says how many remain. Method M and the prompt alone have no time here.
+- D2D and ReNO ran more than twice as slowly on the paper prompts as on CoCoCount, probably because the 8 GB of
+  graphics memory were nearly full. `timing_ok` compares images within one run, so it does not catch this. Take their times from
+  `cococount_80x1`, not from the paper prompts.
 
 ## Limits of the data
 

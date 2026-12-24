@@ -2255,6 +2255,34 @@ paper_prompts,reno_no_clip,0,A photo of five bowls on the ground,bowl,5,0,4,,,1,
 paper_prompts,reno_no_clip,1,A photo of seven birds on the ground,bird,7,0,11,,,1,50,153.069,True,0001_s0.png,paper_reno,Make It Count Fig. 6
 paper_prompts,reno_no_clip,2,A photo of ten backpacks on the grass,backpack,10,0,12,,,1,50,171.767,True,0002_s0.png,paper_reno,Make It Count Fig. 6
 paper_prompts,reno_no_clip,3,A photo of five cows on the road,cow,5,0,4,,,1,50,200.635,True,0003_s0.png,paper_reno,Make It Count Fig. 6
+paper_prompts,reno_no_clip,4,A photo of two donuts,donut,2,0,2,,,1,50,198.859,True,0004_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,5,A photo of three clocks,clock,3,0,5,,,1,50,196.532,True,0005_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,6,A photo of four oranges,orange,4,0,6,,,1,50,198.034,True,0006_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,7,A photo of five monkeys,monkey,5,0,,,,1,50,232.089,True,0007_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,8,A photo of six horses,horse,6,0,6,,,1,50,231.881,True,0008_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,9,A photo of seven elephants,elephant,7,0,4,,,1,50,230.623,True,0009_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,10,A photo of eight turtles,turtle,8,0,,,,1,50,226.52,True,0010_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,11,A photo of nine apples,apple,9,0,9,,,1,50,227.238,True,0011_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,12,A photo of ten bears,bear,10,0,8,,,1,50,227.193,True,0012_s0.png,paper_reno,CountCluster Fig. 9
+paper_prompts,reno_no_clip,13,A realistic photo of a scene with seven surfboards.,surfboard,7,0,8,,,1,50,227.206,True,0013_s0.png,paper_reno,D2D Fig. 11
+paper_prompts,reno_no_clip,14,A realistic photo of a scene with ten cats.,cat,10,0,9,,,1,50,225.886,True,0014_s0.png,paper_reno,D2D Fig. 11
+paper_prompts,reno_no_clip,15,A realistic photo of a scene with six vases.,vase,6,0,7,,,1,50,225.278,True,0015_s0.png,paper_reno,D2D Fig. 11
+paper_prompts,reno_no_clip,16,A photo of seven cell phones on the grass,cell phone,7,0,10,,,1,50,226.829,True,0016_s0.png,paper_reno,D2D Fig. 11
+paper_prompts,reno_no_clip,17,A photo of ten donuts,donut,10,0,11,,,1,50,231.571,True,0017_s0.png,paper_reno,D2D Fig. 11
+paper_prompts,reno_no_clip,18,A realistic photo of a scene with six bowls.,bowl,6,0,7,,,1,50,242.38,True,0018_s0.png,paper_reno,D2D Fig. 12
+paper_prompts,reno_no_clip,19,A realistic photo of a scene with five umbrellas.,umbrella,5,0,7,,,1,50,229.083,True,0019_s0.png,paper_reno,D2D Fig. 12
+paper_prompts,reno_no_clip,20,A realistic photo of a scene with seven birds.,bird,7,0,12,,,1,50,243.984,True,0020_s0.png,paper_reno,D2D Fig. 12
+paper_prompts,reno_no_clip,21,A realistic photo of a scene with nine surfboards.,surfboard,9,0,14,,,1,50,252.108,True,0021_s0.png,paper_reno,D2D Fig. 12
+paper_prompts,reno_no_clip,22,A photo of five donuts on the road,donut,5,0,5,,,1,50,243.24,True,0022_s0.png,paper_reno,D2D Fig. 12
+paper_prompts,reno_no_clip,23,A realistic photo of a scene with one sheep.,sheep,1,0,5,,,1,50,237.586,True,0023_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,24,A realistic photo of a scene with two parking meters.,parking meter,2,0,2,,,1,50,227.091,True,0024_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,25,A realistic photo of a scene with three umbrellas.,umbrella,3,0,3,,,1,50,226.391,True,0025_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,26,A realistic photo of a scene with four airplanes.,airplane,4,0,3,,,1,50,226.46,True,0026_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,27,A realistic photo of a scene with five vases.,vase,5,0,6,,,1,50,226.364,True,0027_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,28,A realistic photo of a scene with seven donuts.,donut,7,0,10,,,1,50,226.428,True,0028_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,29,A realistic photo of a scene with eight dogs.,dog,8,0,7,,,1,50,226.281,True,0029_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,30,A realistic photo of a scene with nine potted plants.,potted plant,9,0,12,,,1,50,226.673,True,0030_s0.png,paper_reno,D2D Fig. 1
+paper_prompts,reno_no_clip,31,A photo of four apples,apple,4,0,6,,,1,50,226.078,True,0031_s0.png,paper_reno,extra
 cococount,best_of_1,0,A photo of three ties on the ground,tie,3,0,3,2,,1,,1.08395,True,0000_s0_k0.png,sdxl_bon,
 cococount,best_of_2,0,A photo of three ties on the ground,tie,3,0,3,3,,2,,1.61105,True,0000_s0_k1.png,sdxl_bon,
 cococount,best_of_4,0,A photo of three ties on the ground,tie,3,0,3,3,,2,,1.61105,True,0000_s0_k1.png,sdxl_bon,
