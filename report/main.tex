@@ -36,7 +36,8 @@ a few-step generator frozen and act only on its starting noise, in two ways. The
 Each try takes about 0.6\,s with SDXL-Turbo, so checking is cheaper than optimising. We evaluate with an independent
 counter, YOLOv9, that the method never sees. On the 161 distinct CoCoCount prompts, up to 4 tries raise exact accuracy
 from 34.8\% to 55.0\%, and up to 16 tries raise it to 64.3\% and cut the mean count error from 1.81 to 0.81, in 3.1\,s
-per image on a laptop GPU. The second is \emph{amortised}: Method~M, a 1.08\,M-parameter network trained once through
+per image on a laptop GPU. On a random subset of 80 prompts, this is exact more often than our runs of two per-image
+optimisers, D2D (re-implemented) and ReNO, which take over 80\,s per image. The second is \emph{amortised}: Method~M, a 1.08\,M-parameter network trained once through
 the generator with a detector loss, edits the coarse noise band. It cuts the error by 23\% (1.81$\to$1.39,
 $p{=}8{\times}10^{-5}$) at no extra time, but its gain in exact accuracy (38.2\%) is not significant. CLIP score is
 preserved by both. In a controlled study on synthetic shapes the two ideas are combined: a sampler distilled toward
@@ -444,17 +445,23 @@ than CoCoCount. Leaving out monkeys and turtles, which YOLOv9 cannot count, exac
 alone, 20.8\% for Method~M, 32.5\% for the count check with 4 tries and 45.8\% with 16 (120 images). The error falls from
 2.81 to 1.90, 1.43 and 1.04.
 
-\textbf{D2D re-run on the same images.} No official D2D code was available, so we re-implemented it for SDXL-Turbo from
+\textbf{D2D and ReNO on the same images.} No official D2D code was available, so we re-implemented it for SDXL-Turbo from
 the paper~\cite{yoo2025d2d}: OWLv2 critic, up to 200 steps per image, open settings tuned on prompts outside CoCoCount.
 Table~\ref{tab:rerun} compares it with our methods on 80 random distinct CoCoCount prompts, with the same starting noise
-and the same counter. D2D raises exact accuracy from 35.0\% to 47.5\% and lowers the error from 2.06 to 1.48
-($p{=}0.014$). The count check with 16 tries is better on both (65.0\%, $p{=}0.016$; error 0.97, $p{=}0.024$). With 4
+and the same counter. D2D lowers the error from 2.06 to 1.48
+($p{=}0.014$) and raises exact accuracy from 35.0\% to 47.5\%, which 80 images cannot confirm ($p{=}0.076$). The count check with 16 tries is better on both (65.0\%, $p{=}0.016$; error 0.97, $p{=}0.024$). With 4
 tries the difference is within noise (55.0\%, $p{=}0.36$). D2D satisfies its own critic on 81\% of the images, but
 YOLOv9 confirms far fewer. This is a sign that optimising through a detector partly fits the detector. On the 30
 paper-figure prompts that YOLOv9 can count, one noise each, the methods are level: D2D is exact on 9, the count check on 10
 with either budget, and Method~M and the prompt alone on 4 each. Our version may be weaker than the authors'. Some of its images show
 visible artefacts, and the paper reports 55.6\% with another counter.
-%RENOTEXT%
+
+We also ran ReNO~\cite{eyring2024reno} with its published settings (50 iterations), but without its CLIP reward, to limit
+downloads. It optimises general image rewards, not the count. It lowers the error to 1.21 ($p{=}1.3{\times}10^{-4}$), but
+exact accuracy stays near the prompt alone (40.0\%, $p{=}0.50$), close to the 41.9\% reported for it
+in~\cite{yoo2025d2d}. The count check is exact more often with 4 tries ($p{=}0.029$) and with 16 ($p{=}3{\times}10^{-4}$);
+the differences in error are not significant ($p{=}0.33$ and $0.095$). Both optimisers need more than 80\,s per image on
+our GPU, against 3\,s for the check.
 
 \begin{table}[t]
 \centering
@@ -471,7 +478,7 @@ Method & Exact\,\% & MAE & Bias & Time \\
 Prompt alone & 35.0 [25, 46] & 2.06 [1.45, 2.76] & $+1.14$ & 0.11$^\ast$ \\
 Method M & 40.0 [30, 51] & 1.44 [1.01, 1.91] & $+0.46$ & 0.11$^\ast$ \\
 D2D (our re-impl.) & 47.5 [38, 58] & 1.48 [1.01, 1.99] & $-0.10$ & 86 \\
-%RENOROW%
+ReNO (no CLIP reward) & 40.0 [30, 50] & 1.21 [0.84, 1.65] & $+0.81$ & 83 \\
 Count check, $K{=}4$ & 55.0 [44, 66] & 1.11 [0.66, 1.68] & $+0.69$ & 1.5 \\
 Count check, $K{=}16$ & \textbf{65.0} [54, 75] & \textbf{0.97} [0.54, 1.52] & $+0.57$ & 3.1 \\
 \bottomrule
@@ -687,7 +694,8 @@ promising way to transfer the synthetic result to real objects.
 tests. (ii) YOLOv9 is our only fully independent counter; OWLv2 shares the critic's weights and
 also drives the count check. A blind human count of
 about 100 CoCoCount images, or a third counter such as CountGD, would strengthen the claims. (iii) Five CoCoCount
-classes overlap with training classes; the unseen-class split separates them. (iv) The D2D-style sets are
+classes overlap with training classes; the unseen-class split separates them. The D2D and ReNO re-runs cover 80
+prompts and one seed, and our D2D is not the authors' code. (iv) The D2D-style sets are
 reconstructions, so their numbers are not comparable with the D2D paper. (v) The sampler takes a single count and was
 trained for $n\le10$, so multi-object prompts and large counts are out of scope. (vi) We report CLIP score but not FID.
 The count check needs a detector that knows the object, and its running time varies with the prompt. We have run it only
