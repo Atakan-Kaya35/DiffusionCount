@@ -443,11 +443,39 @@ can be read next to that figure. The images share the prompt with the original, 
 than CoCoCount. Leaving out monkeys and turtles, which YOLOv9 cannot count, exact accuracy is 15.8\% for the prompt
 alone, 32.5\% with 4 tries and 45.8\% with 16 (120 images).
 
-\textbf{D2D re-implementation.} No official D2D code was available, so we re-implemented it for SDXL-Turbo from the
-paper~\cite{yoo2025d2d} (OWLv2 critic, up to 200 steps per image) and ran it on the same prompts and the first noise. It
-is exact on 9 of 30 images, against 4 for the prompt alone and 10 for the count check with either budget. With 30 images
-this is a tie in accuracy, but D2D takes about 200\,s per image on our laptop GPU. Our version may be weaker than the
-authors': some of its images show visible artefacts, and the paper reports 19\,s per image on faster hardware.
+\textbf{D2D re-run on the same images.} No official D2D code was available, so we re-implemented it for SDXL-Turbo from
+the paper~\cite{yoo2025d2d}: OWLv2 critic, up to 200 steps per image, open settings tuned on prompts outside CoCoCount.
+Table~\ref{tab:rerun} compares it with our methods on 80 random distinct CoCoCount prompts, with the same starting noise
+and the same counter. D2D raises exact accuracy from 35.0\% to 47.5\% and lowers the error from 2.06 to 1.48
+($p{=}0.014$). The count check with 16 tries is better on both (65.0\%, $p{=}0.016$; error 0.97, $p{=}0.024$). With 4
+tries the difference is within noise (55.0\%, $p{=}0.36$). D2D satisfies its own critic on 81\% of the images, but
+YOLOv9 confirms far fewer. This is a sign that optimising through a detector partly fits the detector. On the 30
+paper-figure prompts that YOLOv9 can count, one noise each, the methods are level: D2D is exact on 9, the count check on 10
+with either budget, and the prompt alone on 4. Our version may be weaker than the authors'. Some of its images show
+visible artefacts, and the paper reports 55.6\% with another counter.
+%RENOTEXT%
+
+\begin{table}[t]
+\centering
+\caption{Re-run on 80 random distinct CoCoCount prompts (seed 0, SDXL-Turbo, YOLOv9 counter; same starting noise in all
+rows). Brackets: 95\% bootstrap intervals. Time: mean seconds per image on an RTX 5060 laptop GPU, except $^\ast$RTX 5070
+Ti.}
+\label{tab:rerun}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Method & Exact\,\% & MAE & Bias & Time \\
+\midrule
+Prompt alone & 35.0 [25, 46] & 2.06 [1.45, 2.76] & $+1.14$ & 0.11$^\ast$ \\
+Method M & 40.0 [30, 51] & 1.44 [1.01, 1.91] & $+0.46$ & 0.11$^\ast$ \\
+D2D (our re-impl.) & 47.5 [38, 58] & 1.48 [1.01, 1.99] & $-0.10$ & 86 \\
+%RENOROW%
+Count check, $K{=}4$ & 55.0 [44, 66] & 1.11 [0.66, 1.68] & $+0.69$ & 1.5 \\
+Count check, $K{=}16$ & \textbf{65.0} [54, 75] & \textbf{0.97} [0.54, 1.52] & $+0.57$ & 3.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure*}[t]
   \centering
