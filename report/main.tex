@@ -441,7 +441,8 @@ the prompts that Make It Count, CountCluster and D2D show in their own qualitati
 objects, 4 noises each. Fig.~\ref{fig:papers} uses the prompts of CountCluster's Fig.~9~\cite{lee2025countcluster}, so it
 can be read next to that figure. The images share the prompt with the original, not the noise. These prompts are harder
 than CoCoCount. Leaving out monkeys and turtles, which YOLOv9 cannot count, exact accuracy is 15.8\% for the prompt
-alone, 32.5\% with 4 tries and 45.8\% with 16 (120 images).
+alone, 20.8\% for Method~M, 32.5\% for the count check with 4 tries and 45.8\% with 16 (120 images). The error falls from
+2.81 to 1.90, 1.43 and 1.04.
 
 \textbf{D2D re-run on the same images.} No official D2D code was available, so we re-implemented it for SDXL-Turbo from
 the paper~\cite{yoo2025d2d}: OWLv2 critic, up to 200 steps per image, open settings tuned on prompts outside CoCoCount.
@@ -451,7 +452,7 @@ and the same counter. D2D raises exact accuracy from 35.0\% to 47.5\% and lowers
 tries the difference is within noise (55.0\%, $p{=}0.36$). D2D satisfies its own critic on 81\% of the images, but
 YOLOv9 confirms far fewer. This is a sign that optimising through a detector partly fits the detector. On the 30
 paper-figure prompts that YOLOv9 can count, one noise each, the methods are level: D2D is exact on 9, the count check on 10
-with either budget, and the prompt alone on 4. Our version may be weaker than the authors'. Some of its images show
+with either budget, and Method~M and the prompt alone on 4 each. Our version may be weaker than the authors'. Some of its images show
 visible artefacts, and the paper reports 55.6\% with another counter.
 %RENOTEXT%
 
@@ -481,7 +482,7 @@ Count check, $K{=}16$ & \textbf{65.0} [54, 75] & \textbf{0.97} [0.54, 1.52] & $+
   \centering
   \includegraphics[width=\textwidth]{figures/paper_prompts.jpg}
   \caption{The prompts of CountCluster's Fig.~9 (``A photo of two donuts'' \dots\ ``ten bears''), rendered with
-  SDXL-Turbo. All rows start from the same noise (seed 0, not picked). Below each image: counted\,/\,requested, by YOLOv9
+  SDXL-Turbo. All rows start from the same noise (seed 0, not picked); the count check may use up to 16 tries. Below each image: counted\,/\,requested, by YOLOv9
   (by OWLv2 for monkeys and turtles, which YOLOv9 does not know).}
   \label{fig:papers}
 \end{figure*}

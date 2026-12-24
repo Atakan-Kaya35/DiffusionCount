@@ -365,6 +365,31 @@ def cmd_base(a):
         run.add({**it, "seed": s, "t": time.perf_counter() - t0, "file": run.save(img, it, s)})
 
 
+# ------------------------------------------------------------------ Method M (sampler code lives on its own branch)
+def cmd_method_m(a):
+    """--code: a checkout of the method-m-owl-sampler branch, which also holds the checkpoint."""
+    from countsampler.evaluation.hard_counters import OwlV2Counter
+
+    gen, run, owl, steps = load_generator(a.model), Run(a.out), OwlV2Counter(), parse_steps(a.steps)
+    for m in [m for m in sys.modules if m.split(".")[0] == "countsampler"]:
+        del sys.modules[m]
+    sys.path.insert(0, a.code)
+    from countsampler.training import load_sampler_checkpoint
+
+    sampler, _ = load_sampler_checkpoint(Path(a.code) / "runs/m_long_rmsprop_sdxl/sampler_step001208.pt", DEVICE)
+    for it, s in run.jobs(load_items(a.items)[:a.limit], a.seeds, a.sample):
+        enc = gen.encode_prompts([it["prompt"]])
+        torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            z = sampler(start_noise(gen, s), torch.tensor([it["target"]], device=DEVICE), enc.pooled.float())
+        img = render(gen, z, enc, steps)
+        torch.cuda.synchronize()
+        t = time.perf_counter() - t0
+        run.add({**it, "seed": s, "t": t, "critic": owl.count(to_uint8_images(img)[0], None, it["object"]).count,
+                 "file": run.save(img, it, s)})
+
+
 # ------------------------------------------------------------------ YOLOv9 scoring
 def cmd_score(a):
     from ultralytics import YOLO as Y
@@ -388,7 +413,7 @@ def cmd_score(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["encode", "base", "bon", "d2d", "reno", "score"])
+    ap.add_argument("cmd", choices=["encode", "base", "bon", "d2d", "reno", "method_m", "score"])
     ap.add_argument("--out")
     ap.add_argument("--model", default="sdxl", choices=list(MODELS))
     ap.add_argument("--items", default="cococount", choices=["cococount", "dev", "paper", "small"])
@@ -401,6 +426,7 @@ def main():
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--optim", default="sgd", choices=["sgd", "adam"])
     ap.add_argument("--clip", type=float, default=1.0)
+    ap.add_argument("--code", help="method_m: checkout of the method-m-owl-sampler branch")
     a = ap.parse_args()
     globals()[f"cmd_{a.cmd}"](a)
 
