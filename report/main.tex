@@ -439,7 +439,10 @@ sampler's error fell from 3.97 to 1.78 on those images, so the gains are not det
 \label{sec:compare}
 \textbf{The prompts in other papers' figures.} Numbers from different studies are hard to compare, so we also rendered
 the prompts that Make It Count, CountCluster and D2D show in their own qualitative figures: 32 prompts with 1 to 10
-objects, 4 noises each. Fig.~\ref{fig:papers} uses the prompts of CountCluster's Fig.~9~\cite{lee2025countcluster}, so it
+objects, 4 noises each. Fig.~\ref{fig:others} places the images published in the Make It Count
+paper~\cite{binyamin2025makeitcount} next to ours for the same four prompts. By eye, its method is exact in all four,
+as expected from images its authors chose to show. Ours use one fixed noise. The count check is exact for bowls and cows but not
+for seven birds or ten backpacks, in line with the harder high counts. Fig.~\ref{fig:papers} uses the prompts of CountCluster's Fig.~9~\cite{lee2025countcluster}, so it
 can be read next to that figure. The images share the prompt with the original, not the noise. These prompts are harder
 than CoCoCount. Leaving out monkeys and turtles, which YOLOv9 cannot count, exact accuracy is 15.8\% for the prompt
 alone, 20.8\% for Method~M, 32.5\% for the count check with 4 tries and 45.8\% with 16 (120 images). The error falls from
@@ -484,6 +487,17 @@ Count check, $K{=}16$ & \textbf{65.0} [54, 75] & \textbf{0.97} [0.54, 1.52] & $+
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/other_methods.jpg}
+  \caption{Other methods and ours on the same prompts. Left: images published in Fig.~6 of Make It
+  Count~\cite{binyamin2025makeitcount} (CC~BY~4.0, cropped and resized), with that paper's names for its baselines
+  (``Bounded Attention'' uses Make It Count's layout). They were selected by its authors. Right: images we
+  generated with SDXL-Turbo from one starting noise (seed 0, not selected). ReNO ran without its CLIP reward and D2D is our
+  re-implementation. The two sides use different base models.}
+  \label{fig:others}
+\end{figure*}
 
 \begin{figure*}[t]
   \centering
