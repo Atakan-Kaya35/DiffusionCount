@@ -13,6 +13,8 @@ fig, axes = plt.subplots(1, 2, figsize=(3.5, 1.75), sharey=True)
 for ax, (bench, title) in zip(axes, [("cococount", "CoCoCount"), ("d2d_small", "D2D-style Small")]):
     for row, col, lab, mk in [("baseline", BASE, "prompt alone", "o"), ("sampler", OURS, "Method M", "s")]:
         d = pd.read_csv(root / "data" / f"{bench}_{row}_yolo.csv")
+        if bench == "cococount":  # 39 of the 200 CoCoCount prompts are repeats; count each prompt once
+            d = d.drop_duplicates(["prompt", "seed"])
         g = (d.counted - d.target).abs().groupby(d.target).mean()
         ax.plot(g.index, g.values, color=col, lw=1.5, marker=mk, ms=3.5, label=lab)
     ax.set_title(title, fontsize=8)
