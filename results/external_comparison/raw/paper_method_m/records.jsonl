@@ -1,0 +1,128 @@
+{"item": 0, "prompt": "A photo of five bowls on the ground", "object": "bowl", "target": 5, "seed": 0, "t": 0.7519227999728173, "critic": 6, "file": "0000_s0.png"}
+{"item": 1, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 0, "t": 0.30286809999961406, "critic": 8, "file": "0001_s0.png"}
+{"item": 2, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 0, "t": 0.29828600003384054, "critic": 15, "file": "0002_s0.png"}
+{"item": 3, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 0, "t": 0.30469859996810555, "critic": 8, "file": "0003_s0.png"}
+{"item": 4, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 0, "t": 0.30217939999420196, "critic": 3, "file": "0004_s0.png"}
+{"item": 5, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 0, "t": 0.302985200076364, "critic": 3, "file": "0005_s0.png"}
+{"item": 6, "prompt": "A photo of four oranges", "object": "orange", "target": 4, "seed": 0, "t": 0.310403999988921, "critic": 5, "file": "0006_s0.png"}
+{"item": 7, "prompt": "A photo of five monkeys", "object": "monkey", "target": 5, "seed": 0, "t": 0.30536310002207756, "critic": 6, "file": "0007_s0.png"}
+{"item": 8, "prompt": "A photo of six horses", "object": "horse", "target": 6, "seed": 0, "t": 0.3097639000043273, "critic": 4, "file": "0008_s0.png"}
+{"item": 9, "prompt": "A photo of seven elephants", "object": "elephant", "target": 7, "seed": 0, "t": 0.30704089999198914, "critic": 3, "file": "0009_s0.png"}
+{"item": 10, "prompt": "A photo of eight turtles", "object": "turtle", "target": 8, "seed": 0, "t": 0.3031047999393195, "critic": 10, "file": "0010_s0.png"}
+{"item": 11, "prompt": "A photo of nine apples", "object": "apple", "target": 9, "seed": 0, "t": 0.3090857999632135, "critic": 7, "file": "0011_s0.png"}
+{"item": 12, "prompt": "A photo of ten bears", "object": "bear", "target": 10, "seed": 0, "t": 0.316345400060527, "critic": 7, "file": "0012_s0.png"}
+{"item": 13, "prompt": "A realistic photo of a scene with seven surfboards.", "object": "surfboard", "target": 7, "seed": 0, "t": 0.3008018999826163, "critic": 15, "file": "0013_s0.png"}
+{"item": 14, "prompt": "A realistic photo of a scene with ten cats.", "object": "cat", "target": 10, "seed": 0, "t": 0.30433349998202175, "critic": 9, "file": "0014_s0.png"}
+{"item": 15, "prompt": "A realistic photo of a scene with six vases.", "object": "vase", "target": 6, "seed": 0, "t": 0.30037019995506853, "critic": 8, "file": "0015_s0.png"}
+{"item": 16, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 0, "t": 0.3046472000423819, "critic": 10, "file": "0016_s0.png"}
+{"item": 17, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 0, "t": 0.3054544000187889, "critic": 13, "file": "0017_s0.png"}
+{"item": 18, "prompt": "A realistic photo of a scene with six bowls.", "object": "bowl", "target": 6, "seed": 0, "t": 0.3194395999889821, "critic": 6, "file": "0018_s0.png"}
+{"item": 19, "prompt": "A realistic photo of a scene with five umbrellas.", "object": "umbrella", "target": 5, "seed": 0, "t": 0.3040701999561861, "critic": 14, "file": "0019_s0.png"}
+{"item": 20, "prompt": "A realistic photo of a scene with seven birds.", "object": "bird", "target": 7, "seed": 0, "t": 0.31052040006034076, "critic": 22, "file": "0020_s0.png"}
+{"item": 21, "prompt": "A realistic photo of a scene with nine surfboards.", "object": "surfboard", "target": 9, "seed": 0, "t": 0.3027380999410525, "critic": 24, "file": "0021_s0.png"}
+{"item": 22, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 0, "t": 0.3074551000026986, "critic": 7, "file": "0022_s0.png"}
+{"item": 23, "prompt": "A realistic photo of a scene with one sheep.", "object": "sheep", "target": 1, "seed": 0, "t": 0.3055295000085607, "critic": 5, "file": "0023_s0.png"}
+{"item": 24, "prompt": "A realistic photo of a scene with two parking meters.", "object": "parking meter", "target": 2, "seed": 0, "t": 0.30953289999160916, "critic": 3, "file": "0024_s0.png"}
+{"item": 25, "prompt": "A realistic photo of a scene with three umbrellas.", "object": "umbrella", "target": 3, "seed": 0, "t": 0.30735719995573163, "critic": 6, "file": "0025_s0.png"}
+{"item": 26, "prompt": "A realistic photo of a scene with four airplanes.", "object": "airplane", "target": 4, "seed": 0, "t": 0.3044594000093639, "critic": 4, "file": "0026_s0.png"}
+{"item": 27, "prompt": "A realistic photo of a scene with five vases.", "object": "vase", "target": 5, "seed": 0, "t": 0.3181047000689432, "critic": 6, "file": "0027_s0.png"}
+{"item": 28, "prompt": "A realistic photo of a scene with seven donuts.", "object": "donut", "target": 7, "seed": 0, "t": 0.3073549000546336, "critic": 12, "file": "0028_s0.png"}
+{"item": 29, "prompt": "A realistic photo of a scene with eight dogs.", "object": "dog", "target": 8, "seed": 0, "t": 0.31148819997906685, "critic": 7, "file": "0029_s0.png"}
+{"item": 30, "prompt": "A realistic photo of a scene with nine potted plants.", "object": "potted plant", "target": 9, "seed": 0, "t": 0.3060336000053212, "critic": 7, "file": "0030_s0.png"}
+{"item": 31, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 0, "t": 0.30658399988897145, "critic": 5, "file": "0031_s0.png"}
+{"item": 0, "prompt": "A photo of five bowls on the ground", "object": "bowl", "target": 5, "seed": 1, "t": 0.3009287000168115, "critic": 6, "file": "0000_s1.png"}
+{"item": 1, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 1, "t": 0.3039323000703007, "critic": 9, "file": "0001_s1.png"}
+{"item": 2, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 1, "t": 0.30272050003986806, "critic": 13, "file": "0002_s1.png"}
+{"item": 3, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 1, "t": 0.3100395000074059, "critic": 6, "file": "0003_s1.png"}
+{"item": 4, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 1, "t": 0.30179679999127984, "critic": 2, "file": "0004_s1.png"}
+{"item": 5, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 1, "t": 0.30650020006578416, "critic": 4, "file": "0005_s1.png"}
+{"item": 6, "prompt": "A photo of four oranges", "object": "orange", "target": 4, "seed": 1, "t": 0.3028543000109494, "critic": 5, "file": "0006_s1.png"}
+{"item": 7, "prompt": "A photo of five monkeys", "object": "monkey", "target": 5, "seed": 1, "t": 0.31137170002330095, "critic": 5, "file": "0007_s1.png"}
+{"item": 8, "prompt": "A photo of six horses", "object": "horse", "target": 6, "seed": 1, "t": 0.3072501999558881, "critic": 5, "file": "0008_s1.png"}
+{"item": 9, "prompt": "A photo of seven elephants", "object": "elephant", "target": 7, "seed": 1, "t": 0.3116560000926256, "critic": 1, "file": "0009_s1.png"}
+{"item": 10, "prompt": "A photo of eight turtles", "object": "turtle", "target": 8, "seed": 1, "t": 0.30753630003891885, "critic": 16, "file": "0010_s1.png"}
+{"item": 11, "prompt": "A photo of nine apples", "object": "apple", "target": 9, "seed": 1, "t": 0.3100387000013143, "critic": 7, "file": "0011_s1.png"}
+{"item": 12, "prompt": "A photo of ten bears", "object": "bear", "target": 10, "seed": 1, "t": 0.30701350001618266, "critic": 9, "file": "0012_s1.png"}
+{"item": 13, "prompt": "A realistic photo of a scene with seven surfboards.", "object": "surfboard", "target": 7, "seed": 1, "t": 0.31085620005615056, "critic": 9, "file": "0013_s1.png"}
+{"item": 14, "prompt": "A realistic photo of a scene with ten cats.", "object": "cat", "target": 10, "seed": 1, "t": 0.3294613000471145, "critic": 10, "file": "0014_s1.png"}
+{"item": 15, "prompt": "A realistic photo of a scene with six vases.", "object": "vase", "target": 6, "seed": 1, "t": 0.3340394999831915, "critic": 12, "file": "0015_s1.png"}
+{"item": 16, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 1, "t": 0.3337260000407696, "critic": 9, "file": "0016_s1.png"}
+{"item": 17, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 1, "t": 0.3193979000207037, "critic": 9, "file": "0017_s1.png"}
+{"item": 18, "prompt": "A realistic photo of a scene with six bowls.", "object": "bowl", "target": 6, "seed": 1, "t": 0.32105150003917515, "critic": 7, "file": "0018_s1.png"}
+{"item": 19, "prompt": "A realistic photo of a scene with five umbrellas.", "object": "umbrella", "target": 5, "seed": 1, "t": 0.31477430008817464, "critic": 7, "file": "0019_s1.png"}
+{"item": 20, "prompt": "A realistic photo of a scene with seven birds.", "object": "bird", "target": 7, "seed": 1, "t": 0.31529119994957, "critic": 17, "file": "0020_s1.png"}
+{"item": 21, "prompt": "A realistic photo of a scene with nine surfboards.", "object": "surfboard", "target": 9, "seed": 1, "t": 0.3087773999432102, "critic": 12, "file": "0021_s1.png"}
+{"item": 22, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 1, "t": 0.31398600002285093, "critic": 6, "file": "0022_s1.png"}
+{"item": 23, "prompt": "A realistic photo of a scene with one sheep.", "object": "sheep", "target": 1, "seed": 1, "t": 0.32048869994468987, "critic": 1, "file": "0023_s1.png"}
+{"item": 24, "prompt": "A realistic photo of a scene with two parking meters.", "object": "parking meter", "target": 2, "seed": 1, "t": 0.3180704000405967, "critic": 2, "file": "0024_s1.png"}
+{"item": 25, "prompt": "A realistic photo of a scene with three umbrellas.", "object": "umbrella", "target": 3, "seed": 1, "t": 0.33146289992146194, "critic": 5, "file": "0025_s1.png"}
+{"item": 26, "prompt": "A realistic photo of a scene with four airplanes.", "object": "airplane", "target": 4, "seed": 1, "t": 0.30823480000253767, "critic": 2, "file": "0026_s1.png"}
+{"item": 27, "prompt": "A realistic photo of a scene with five vases.", "object": "vase", "target": 5, "seed": 1, "t": 0.3162630998995155, "critic": 10, "file": "0027_s1.png"}
+{"item": 28, "prompt": "A realistic photo of a scene with seven donuts.", "object": "donut", "target": 7, "seed": 1, "t": 0.31313590006902814, "critic": 8, "file": "0028_s1.png"}
+{"item": 29, "prompt": "A realistic photo of a scene with eight dogs.", "object": "dog", "target": 8, "seed": 1, "t": 0.3230164999840781, "critic": 8, "file": "0029_s1.png"}
+{"item": 30, "prompt": "A realistic photo of a scene with nine potted plants.", "object": "potted plant", "target": 9, "seed": 1, "t": 0.31838550011161715, "critic": 8, "file": "0030_s1.png"}
+{"item": 31, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 1, "t": 0.312699000001885, "critic": 8, "file": "0031_s1.png"}
+{"item": 0, "prompt": "A photo of five bowls on the ground", "object": "bowl", "target": 5, "seed": 2, "t": 0.30718349991366267, "critic": 7, "file": "0000_s2.png"}
+{"item": 1, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 2, "t": 0.312682899995707, "critic": 10, "file": "0001_s2.png"}
+{"item": 2, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 2, "t": 0.3116017000284046, "critic": 13, "file": "0002_s2.png"}
+{"item": 3, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 2, "t": 0.3078331999713555, "critic": 6, "file": "0003_s2.png"}
+{"item": 4, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 2, "t": 0.3128240000223741, "critic": 2, "file": "0004_s2.png"}
+{"item": 5, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 2, "t": 0.3072820999659598, "critic": 4, "file": "0005_s2.png"}
+{"item": 6, "prompt": "A photo of four oranges", "object": "orange", "target": 4, "seed": 2, "t": 0.3104942999780178, "critic": 5, "file": "0006_s2.png"}
+{"item": 7, "prompt": "A photo of five monkeys", "object": "monkey", "target": 5, "seed": 2, "t": 0.31484080001246184, "critic": 7, "file": "0007_s2.png"}
+{"item": 8, "prompt": "A photo of six horses", "object": "horse", "target": 6, "seed": 2, "t": 0.3056097000371665, "critic": 5, "file": "0008_s2.png"}
+{"item": 9, "prompt": "A photo of seven elephants", "object": "elephant", "target": 7, "seed": 2, "t": 0.3213831000030041, "critic": 5, "file": "0009_s2.png"}
+{"item": 10, "prompt": "A photo of eight turtles", "object": "turtle", "target": 8, "seed": 2, "t": 0.31804200005717576, "critic": 9, "file": "0010_s2.png"}
+{"item": 11, "prompt": "A photo of nine apples", "object": "apple", "target": 9, "seed": 2, "t": 0.3158484000014141, "critic": 5, "file": "0011_s2.png"}
+{"item": 12, "prompt": "A photo of ten bears", "object": "bear", "target": 10, "seed": 2, "t": 0.3362560000969097, "critic": 5, "file": "0012_s2.png"}
+{"item": 13, "prompt": "A realistic photo of a scene with seven surfboards.", "object": "surfboard", "target": 7, "seed": 2, "t": 0.3300691000185907, "critic": 7, "file": "0013_s2.png"}
+{"item": 14, "prompt": "A realistic photo of a scene with ten cats.", "object": "cat", "target": 10, "seed": 2, "t": 0.3239290000637993, "critic": 15, "file": "0014_s2.png"}
+{"item": 15, "prompt": "A realistic photo of a scene with six vases.", "object": "vase", "target": 6, "seed": 2, "t": 0.35148249997291714, "critic": 7, "file": "0015_s2.png"}
+{"item": 16, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 2, "t": 0.32184330001473427, "critic": 16, "file": "0016_s2.png"}
+{"item": 17, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 2, "t": 0.3314918000251055, "critic": 11, "file": "0017_s2.png"}
+{"item": 18, "prompt": "A realistic photo of a scene with six bowls.", "object": "bowl", "target": 6, "seed": 2, "t": 0.3253935999237001, "critic": 6, "file": "0018_s2.png"}
+{"item": 19, "prompt": "A realistic photo of a scene with five umbrellas.", "object": "umbrella", "target": 5, "seed": 2, "t": 0.3225908000022173, "critic": 8, "file": "0019_s2.png"}
+{"item": 20, "prompt": "A realistic photo of a scene with seven birds.", "object": "bird", "target": 7, "seed": 2, "t": 0.32651109993457794, "critic": 11, "file": "0020_s2.png"}
+{"item": 21, "prompt": "A realistic photo of a scene with nine surfboards.", "object": "surfboard", "target": 9, "seed": 2, "t": 0.3203460000222549, "critic": 9, "file": "0021_s2.png"}
+{"item": 22, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 2, "t": 0.3101529000559822, "critic": 6, "file": "0022_s2.png"}
+{"item": 23, "prompt": "A realistic photo of a scene with one sheep.", "object": "sheep", "target": 1, "seed": 2, "t": 0.318125499994494, "critic": 1, "file": "0023_s2.png"}
+{"item": 24, "prompt": "A realistic photo of a scene with two parking meters.", "object": "parking meter", "target": 2, "seed": 2, "t": 0.32094929995946586, "critic": 6, "file": "0024_s2.png"}
+{"item": 25, "prompt": "A realistic photo of a scene with three umbrellas.", "object": "umbrella", "target": 3, "seed": 2, "t": 0.3228051000041887, "critic": 3, "file": "0025_s2.png"}
+{"item": 26, "prompt": "A realistic photo of a scene with four airplanes.", "object": "airplane", "target": 4, "seed": 2, "t": 0.3364076000871137, "critic": 3, "file": "0026_s2.png"}
+{"item": 27, "prompt": "A realistic photo of a scene with five vases.", "object": "vase", "target": 5, "seed": 2, "t": 0.31260970002040267, "critic": 6, "file": "0027_s2.png"}
+{"item": 28, "prompt": "A realistic photo of a scene with seven donuts.", "object": "donut", "target": 7, "seed": 2, "t": 0.3205117000034079, "critic": 10, "file": "0028_s2.png"}
+{"item": 29, "prompt": "A realistic photo of a scene with eight dogs.", "object": "dog", "target": 8, "seed": 2, "t": 0.31829059997107834, "critic": 7, "file": "0029_s2.png"}
+{"item": 30, "prompt": "A realistic photo of a scene with nine potted plants.", "object": "potted plant", "target": 9, "seed": 2, "t": 0.33117790007963777, "critic": 7, "file": "0030_s2.png"}
+{"item": 31, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 2, "t": 0.329428399913013, "critic": 4, "file": "0031_s2.png"}
+{"item": 0, "prompt": "A photo of five bowls on the ground", "object": "bowl", "target": 5, "seed": 3, "t": 0.3408571999752894, "critic": 6, "file": "0000_s3.png"}
+{"item": 1, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 3, "t": 0.3583307999651879, "critic": 8, "file": "0001_s3.png"}
+{"item": 2, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 3, "t": 0.31267469993326813, "critic": 10, "file": "0002_s3.png"}
+{"item": 3, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 3, "t": 0.339869299903512, "critic": 6, "file": "0003_s3.png"}
+{"item": 4, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 3, "t": 0.38039810000918806, "critic": 3, "file": "0004_s3.png"}
+{"item": 5, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 3, "t": 0.3592659999849275, "critic": 4, "file": "0005_s3.png"}
+{"item": 6, "prompt": "A photo of four oranges", "object": "orange", "target": 4, "seed": 3, "t": 0.35990529996342957, "critic": 4, "file": "0006_s3.png"}
+{"item": 7, "prompt": "A photo of five monkeys", "object": "monkey", "target": 5, "seed": 3, "t": 0.3440724000101909, "critic": 5, "file": "0007_s3.png"}
+{"item": 8, "prompt": "A photo of six horses", "object": "horse", "target": 6, "seed": 3, "t": 0.34313619998283684, "critic": 5, "file": "0008_s3.png"}
+{"item": 9, "prompt": "A photo of seven elephants", "object": "elephant", "target": 7, "seed": 3, "t": 0.3525225000921637, "critic": 4, "file": "0009_s3.png"}
+{"item": 10, "prompt": "A photo of eight turtles", "object": "turtle", "target": 8, "seed": 3, "t": 0.3339350000023842, "critic": 14, "file": "0010_s3.png"}
+{"item": 11, "prompt": "A photo of nine apples", "object": "apple", "target": 9, "seed": 3, "t": 0.3425103999907151, "critic": 7, "file": "0011_s3.png"}
+{"item": 12, "prompt": "A photo of ten bears", "object": "bear", "target": 10, "seed": 3, "t": 0.338050700025633, "critic": 9, "file": "0012_s3.png"}
+{"item": 13, "prompt": "A realistic photo of a scene with seven surfboards.", "object": "surfboard", "target": 7, "seed": 3, "t": 0.33901259989943355, "critic": 14, "file": "0013_s3.png"}
+{"item": 14, "prompt": "A realistic photo of a scene with ten cats.", "object": "cat", "target": 10, "seed": 3, "t": 0.3355965999653563, "critic": 13, "file": "0014_s3.png"}
+{"item": 15, "prompt": "A realistic photo of a scene with six vases.", "object": "vase", "target": 6, "seed": 3, "t": 0.34919670003000647, "critic": 7, "file": "0015_s3.png"}
+{"item": 16, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 3, "t": 0.3396432999288663, "critic": 7, "file": "0016_s3.png"}
+{"item": 17, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 3, "t": 0.31784789997618645, "critic": 15, "file": "0017_s3.png"}
+{"item": 18, "prompt": "A realistic photo of a scene with six bowls.", "object": "bowl", "target": 6, "seed": 3, "t": 0.33063310000579804, "critic": 6, "file": "0018_s3.png"}
+{"item": 19, "prompt": "A realistic photo of a scene with five umbrellas.", "object": "umbrella", "target": 5, "seed": 3, "t": 0.33038589998614043, "critic": 8, "file": "0019_s3.png"}
+{"item": 20, "prompt": "A realistic photo of a scene with seven birds.", "object": "bird", "target": 7, "seed": 3, "t": 0.32447160000447184, "critic": 16, "file": "0020_s3.png"}
+{"item": 21, "prompt": "A realistic photo of a scene with nine surfboards.", "object": "surfboard", "target": 9, "seed": 3, "t": 0.34312259999569505, "critic": 17, "file": "0021_s3.png"}
+{"item": 22, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 3, "t": 0.3334197999211028, "critic": 6, "file": "0022_s3.png"}
+{"item": 23, "prompt": "A realistic photo of a scene with one sheep.", "object": "sheep", "target": 1, "seed": 3, "t": 0.33846459991764277, "critic": 1, "file": "0023_s3.png"}
+{"item": 24, "prompt": "A realistic photo of a scene with two parking meters.", "object": "parking meter", "target": 2, "seed": 3, "t": 0.32494039996527135, "critic": 2, "file": "0024_s3.png"}
+{"item": 25, "prompt": "A realistic photo of a scene with three umbrellas.", "object": "umbrella", "target": 3, "seed": 3, "t": 0.33724040002562106, "critic": 6, "file": "0025_s3.png"}
+{"item": 26, "prompt": "A realistic photo of a scene with four airplanes.", "object": "airplane", "target": 4, "seed": 3, "t": 0.3237840000074357, "critic": 4, "file": "0026_s3.png"}
+{"item": 27, "prompt": "A realistic photo of a scene with five vases.", "object": "vase", "target": 5, "seed": 3, "t": 0.33258599997498095, "critic": 12, "file": "0027_s3.png"}
+{"item": 28, "prompt": "A realistic photo of a scene with seven donuts.", "object": "donut", "target": 7, "seed": 3, "t": 0.33378899993840605, "critic": 11, "file": "0028_s3.png"}
+{"item": 29, "prompt": "A realistic photo of a scene with eight dogs.", "object": "dog", "target": 8, "seed": 3, "t": 0.32144750002771616, "critic": 9, "file": "0029_s3.png"}
+{"item": 30, "prompt": "A realistic photo of a scene with nine potted plants.", "object": "potted plant", "target": 9, "seed": 3, "t": 0.3379728998988867, "critic": 7, "file": "0030_s3.png"}
+{"item": 31, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 3, "t": 0.3310712999664247, "critic": 7, "file": "0031_s3.png"}

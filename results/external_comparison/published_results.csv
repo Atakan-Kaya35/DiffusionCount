@@ -1,0 +1,146 @@
+benchmark,reported_in,arxiv,counter,base_model,method,exact_pct,std,mae,seconds_per_image,note
+CoCoCount,Make It Count,2406.10210,YOLOv9,SDXL,prompt alone,28,,,8,
+CoCoCount,Make It Count,2406.10210,human,SDXL,prompt alone,26,,,8,
+T2I-CompBench subset,Make It Count,2406.10210,human,SDXL,prompt alone,29,,,8,
+CoCoCount,Make It Count,2406.10210,YOLOv9,,Repeated Object,17,,,,
+CoCoCount,Make It Count,2406.10210,human,,Repeated Object,18,,,,
+T2I-CompBench subset,Make It Count,2406.10210,human,,Repeated Object,14,,,,
+CoCoCount,Make It Count,2406.10210,YOLOv9,,Reason Out Your Layout,21,,,,
+CoCoCount,Make It Count,2406.10210,human,,Reason Out Your Layout,26,,,,
+T2I-CompBench subset,Make It Count,2406.10210,human,,Reason Out Your Layout,15,,,,
+CoCoCount,Make It Count,2406.10210,YOLOv9,DALL-E 3,prompt alone,25,,,,
+CoCoCount,Make It Count,2406.10210,human,DALL-E 3,prompt alone,38,,,,
+T2I-CompBench subset,Make It Count,2406.10210,human,DALL-E 3,prompt alone,36,,,,
+CoCoCount,Make It Count,2406.10210,YOLOv9,,Random masks + BoundedAttn,29,,,,
+CoCoCount,Make It Count,2406.10210,human,,Random masks + BoundedAttn,30,,,,
+T2I-CompBench subset,Make It Count,2406.10210,human,,Random masks + BoundedAttn,35,,,,
+CoCoCount,Make It Count,2406.10210,YOLOv9,,Counting Guidance,21,,,,
+CoCoCount,Make It Count,2406.10210,human,,Counting Guidance,22,,,,
+T2I-CompBench subset,Make It Count,2406.10210,human,,Counting Guidance,22,,,,
+CoCoCount,Make It Count,2406.10210,YOLOv9,SDXL,Make It Count (CountGen),50,,,36,
+CoCoCount,Make It Count,2406.10210,human,SDXL,Make It Count (CountGen),54,,,36,
+T2I-CompBench subset,Make It Count,2406.10210,human,SDXL,Make It Count (CountGen),48,,,36,
+CoCoCount,D2D,2510.19278,CountGD,SDXL,prompt alone,24.88,1.70,,7.69,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL,prompt alone,16.06,1.86,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SDXL,prompt alone,2.44,0.59,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SDXL,prompt alone,1.44,0.38,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL,Make It Count,46.75,2.10,,37.16,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL,Make It Count,30.00,1.93,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,prompt alone,27.38,2.69,,0.16,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,prompt alone,20.31,1.95,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SDXL-Turbo,prompt alone,2.12,0.83,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SDXL-Turbo,prompt alone,2.56,0.55,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,ReNO,41.88,1.03,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,ReNO,27.50,0.68,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SDXL-Turbo,ReNO,5.31,0.38,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SDXL-Turbo,ReNO,4.69,1.25,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,TokenOpt,35.12,0.75,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,TokenOpt,23.31,1.66,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SDXL-Turbo,TokenOpt,3.94,0.72,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ YOLOv9,52.75,1.55,,11.39,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ YOLOv9,36.69,2.40,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ YOLOv9,6.25,1.77,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ YOLOv9,7.50,1.06,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ OWLv2,55.62,2.72,,19.42,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ OWLv2,43.69,2.36,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ OWLv2,9.81,0.97,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ OWLv2,9.94,1.57,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SD2.1,prompt alone,32.75,1.32,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SD2.1,prompt alone,24.75,2.85,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SD2.1,prompt alone,4.81,1.23,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SD2.1,prompt alone,2.94,0.75,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SD1.4,prompt alone,27.62,4.11,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SD1.4,prompt alone,16.69,2.59,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SD1.4,prompt alone,2.81,0.31,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SD1.4,prompt alone,2.12,0.32,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SD1.4,Counting Guidance,28.38,1.11,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SD1.4,Counting Guidance,17.12,1.69,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SD1.4,Counting Guidance,3.38,1.16,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SD1.4,Counting Guidance,1.88,0.60,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SD-Turbo,prompt alone,20.88,3.07,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SD-Turbo,prompt alone,15.31,0.87,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SD-Turbo,prompt alone,2.56,0.83,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SD-Turbo,prompt alone,3.19,1.18,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SD-Turbo,ReNO,43.38,3.47,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SD-Turbo,ReNO,32.06,0.99,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SD-Turbo,ReNO,8.94,1.76,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SD-Turbo,ReNO,4.25,1.14,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SD-Turbo,D2D w/ OWLv2,48.38,3.09,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,SD-Turbo,D2D w/ OWLv2,39.44,2.37,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,SD-Turbo,D2D w/ OWLv2,10.75,1.06,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,SD-Turbo,D2D w/ OWLv2,11.44,1.98,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,Pixart-α,prompt alone,19.62,1.03,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,Pixart-α,prompt alone,14.00,1.08,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,Pixart-α,prompt alone,1.31,0.75,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,Pixart-α,prompt alone,1.81,0.66,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,Pixart-DMD,prompt alone,38.12,2.32,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,Pixart-DMD,prompt alone,27.88,1.51,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,Pixart-DMD,prompt alone,6.25,0.46,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,Pixart-DMD,prompt alone,3.19,0.62,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,Pixart-DMD,ReNO,44.75,1.44,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,Pixart-DMD,ReNO,37.25,1.70,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,Pixart-DMD,ReNO,9.44,0.75,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,Pixart-DMD,ReNO,4.75,0.74,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,Pixart-DMD,D2D w/ OWLv2,53.25,2.40,,,mean of 4 seeds
+D2D-Small,D2D,2510.19278,CountGD,Pixart-DMD,D2D w/ OWLv2,41.25,2.81,,,mean of 4 seeds
+D2D-Multi,D2D,2510.19278,CountGD,Pixart-DMD,D2D w/ OWLv2,13.31,1.36,,,mean of 4 seeds
+D2D-Large,D2D,2510.19278,CountGD,Pixart-DMD,D2D w/ OWLv2,7.62,1.18,,,mean of 4 seeds
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,YOLO-Count,44.38,3.25,,,appendix table
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,YOLO-Count,30.44,2.69,,,appendix table
+D2D-Multi,D2D,2510.19278,CountGD,SDXL-Turbo,YOLO-Count,5.69,3.02,,,appendix table
+D2D-Large,D2D,2510.19278,CountGD,SDXL-Turbo,YOLO-Count,8.06,0.90,,,appendix table
+CoCoCount,D2D,2510.19278,CountGD,SD3,prompt alone,54.38,5.07,,,appendix table
+CoCoCount,D2D,2510.19278,CountGD,SD3,EnMMDiT,58.62,1.31,,,appendix table
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,Best-of-N,54.0,,,22,appendix table 8; seed 0; N=45
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,Best-of-N,33.5,,,35,appendix table 8; seed 0; N=70
+CoCoCount,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ OWLv2,59.0,,,22,appendix table 8; seed 0
+D2D-Small,D2D,2510.19278,CountGD,SDXL-Turbo,D2D w/ OWLv2,41.0,,,34,appendix table 8; seed 0
+CoCoCount,ATHENA,2603.19676,see paper,FLUX.1-dev,prompt alone,58.4,,0.98,45.8,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,FLUX.1-dev,prompt alone,46.5,,1.12,22.6,
+ATHENA Dataset,ATHENA,2603.19676,see paper,FLUX.1-dev,prompt alone,39.4,,1.78,45.5,
+CoCoCount,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Static,73.3,,0.56,54.8,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Static,58.5,,0.84,27.4,
+ATHENA Dataset,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Static,48.9,,1.31,54.7,
+CoCoCount,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Feedback,71.4,,0.67,56.0,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Feedback,58.3,,0.98,29.8,
+ATHENA Dataset,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Feedback,52.2,,1.38,60.8,
+CoCoCount,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Adaptive,70.2,,0.65,64.8,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Adaptive,62.2,,0.85,35.1,
+ATHENA Dataset,ATHENA,2603.19676,see paper,FLUX.1-dev,ATHENA-Adaptive,53.6,,1.40,72.5,
+CoCoCount,ATHENA,2603.19676,see paper,SD 3.5 Large,prompt alone,58.4,,0.78,43.9,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SD 3.5 Large,prompt alone,44.8,,0.98,24.1,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SD 3.5 Large,prompt alone,38.9,,1.55,43.8,
+CoCoCount,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Static,68.3,,0.70,53.4,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Static,52.9,,0.97,29.5,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Static,46.7,,1.40,52.7,
+CoCoCount,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Feedback,71.4,,0.63,54.9,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Feedback,59.1,,0.80,32.3,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Feedback,51.1,,1.31,58.7,
+CoCoCount,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Adaptive,78.3,,0.41,62.0,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Adaptive,65.6,,0.73,38.1,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SD 3.5 Large,ATHENA-Adaptive,56.1,,1.16,70.4,
+CoCoCount,ATHENA,2603.19676,see paper,SDXL,prompt alone,31.7,,2.47,9.4,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SDXL,prompt alone,26.5,,3.09,5.3,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SDXL,prompt alone,19.7,,4.02,9.4,
+CoCoCount,ATHENA,2603.19676,see paper,SDXL,Make It Count (CountGen),50.3,,1.90,44.1,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SDXL,Make It Count (CountGen),41.7,,2.04,29.2,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SDXL,Make It Count (CountGen),29.4,,2.70,55.7,
+CoCoCount,ATHENA,2603.19676,see paper,SDXL,ATHENA-Static,39.8,,1.98,11.2,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SDXL,ATHENA-Static,31.8,,2.40,6.3,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SDXL,ATHENA-Static,27.5,,2.61,11.2,
+CoCoCount,ATHENA,2603.19676,see paper,SDXL,ATHENA-Feedback,46.6,,1.67,15.0,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SDXL,ATHENA-Feedback,36.4,,2.24,8.8,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SDXL,ATHENA-Feedback,27.2,,2.71,15.8,
+CoCoCount,ATHENA,2603.19676,see paper,SDXL,ATHENA-Adaptive,54.0,,1.50,19.4,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SDXL,ATHENA-Adaptive,45.5,,1.93,11.6,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SDXL,ATHENA-Adaptive,34.7,,2.34,21.2,
+CoCoCount,ATHENA,2603.19676,see paper,SD 1.4,Counting Guidance,28.6,,2.19,19.9,CoCoCount = 161 distinct prompts
+CoCoCount-E,ATHENA,2603.19676,see paper,SD 1.4,Counting Guidance,19.4,,2.80,11.1,
+ATHENA Dataset,ATHENA,2603.19676,see paper,SD 1.4,Counting Guidance,10.8,,3.69,19.6,
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SD2.1,prompt alone,24.56,,1.990,,own prompt set; see paper
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SD2.1,Counting-Guidance,24.95,,1.885,,own prompt set; see paper
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SD2.1,CountCluster,33.33,,1.791,,own prompt set; see paper
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SDXL,prompt alone,27.88,,5.045,,own prompt set; see paper
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SDXL,Zafar et al.,25.93,,1.815,,own prompt set; see paper
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SDXL,Make It Count (CountGen),46.20,,1.661,,own prompt set; see paper
+CountCluster main benchmark,CountCluster,2508.10710,CountGD,SDXL,CountCluster,55.75,,0.821,,own prompt set; see paper

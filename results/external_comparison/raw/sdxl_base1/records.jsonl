@@ -1,0 +1,644 @@
+{"item": 0, "prompt": "A photo of three ties on the ground", "object": "tie", "target": 3, "seed": 0, "t": 0.6478948000003584, "file": "0000_s0.png"}
+{"item": 1, "prompt": "A photo of ten airplanes", "object": "airplane", "target": 10, "seed": 0, "t": 0.08120630000485107, "file": "0001_s0.png"}
+{"item": 2, "prompt": "A photo of seven birds", "object": "bird", "target": 7, "seed": 0, "t": 0.10975609999150038, "file": "0002_s0.png"}
+{"item": 3, "prompt": "A photo of seven sports balls", "object": "sports ball", "target": 7, "seed": 0, "t": 0.07754420000128448, "file": "0003_s0.png"}
+{"item": 4, "prompt": "A photo of seven dogs", "object": "dog", "target": 7, "seed": 0, "t": 0.09284729999490082, "file": "0004_s0.png"}
+{"item": 5, "prompt": "A photo of two sports balls", "object": "sports ball", "target": 2, "seed": 0, "t": 0.09236790001159534, "file": "0005_s0.png"}
+{"item": 6, "prompt": "A photo of four donuts on the road", "object": "donut", "target": 4, "seed": 0, "t": 0.10000229999423027, "file": "0006_s0.png"}
+{"item": 7, "prompt": "A photo of five cows on the ground", "object": "cow", "target": 5, "seed": 0, "t": 0.0820285000372678, "file": "0007_s0.png"}
+{"item": 8, "prompt": "A photo of ten cell phones on the road", "object": "cell phone", "target": 10, "seed": 0, "t": 0.10027230001287535, "file": "0008_s0.png"}
+{"item": 9, "prompt": "A photo of seven baseball gloves", "object": "baseball glove", "target": 7, "seed": 0, "t": 0.1000040999497287, "file": "0009_s0.png"}
+{"item": 10, "prompt": "A photo of seven sheep on the grass", "object": "sheep", "target": 7, "seed": 0, "t": 0.17776549997506663, "file": "0010_s0.png"}
+{"item": 11, "prompt": "A photo of five backpacks", "object": "backpack", "target": 5, "seed": 0, "t": 0.10089260002132505, "file": "0011_s0.png"}
+{"item": 12, "prompt": "A photo of ten sheep", "object": "sheep", "target": 10, "seed": 0, "t": 0.09788909996859729, "file": "0012_s0.png"}
+{"item": 13, "prompt": "A photo of three elephants on the grass", "object": "elephant", "target": 3, "seed": 0, "t": 0.08285230002366006, "file": "0013_s0.png"}
+{"item": 14, "prompt": "A photo of ten baseball gloves on the ground", "object": "baseball glove", "target": 10, "seed": 0, "t": 0.09534739999799058, "file": "0014_s0.png"}
+{"item": 15, "prompt": "A photo of three elephants", "object": "elephant", "target": 3, "seed": 0, "t": 0.10060730000259355, "file": "0015_s0.png"}
+{"item": 16, "prompt": "A photo of two clocks", "object": "clock", "target": 2, "seed": 0, "t": 0.10084299999289215, "file": "0016_s0.png"}
+{"item": 17, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 0, "t": 0.1053037999663502, "file": "0017_s0.png"}
+{"item": 18, "prompt": "A photo of seven bears on the ground", "object": "bear", "target": 7, "seed": 0, "t": 0.10161140002310276, "file": "0018_s0.png"}
+{"item": 19, "prompt": "A photo of seven sheep", "object": "sheep", "target": 7, "seed": 0, "t": 0.10216810001293197, "file": "0019_s0.png"}
+{"item": 20, "prompt": "A photo of four bears", "object": "bear", "target": 4, "seed": 0, "t": 0.10362080001505092, "file": "0020_s0.png"}
+{"item": 21, "prompt": "A photo of ten birds on the grass", "object": "bird", "target": 10, "seed": 0, "t": 0.10489159997086972, "file": "0021_s0.png"}
+{"item": 22, "prompt": "A photo of four cups on the grass", "object": "cup", "target": 4, "seed": 0, "t": 0.09877229999983683, "file": "0022_s0.png"}
+{"item": 23, "prompt": "A photo of ten elephants", "object": "elephant", "target": 10, "seed": 0, "t": 0.09974010003497824, "file": "0023_s0.png"}
+{"item": 24, "prompt": "A photo of three baseball gloves", "object": "baseball glove", "target": 3, "seed": 0, "t": 0.10284949996275827, "file": "0024_s0.png"}
+{"item": 25, "prompt": "A photo of four backpacks", "object": "backpack", "target": 4, "seed": 0, "t": 0.10181500000180677, "file": "0025_s0.png"}
+{"item": 26, "prompt": "A photo of ten sheep on the road", "object": "sheep", "target": 10, "seed": 0, "t": 0.08362940000370145, "file": "0026_s0.png"}
+{"item": 27, "prompt": "A photo of two sports balls on the grass", "object": "sports ball", "target": 2, "seed": 0, "t": 0.09517789998790249, "file": "0027_s0.png"}
+{"item": 28, "prompt": "A photo of two donuts on the grass", "object": "donut", "target": 2, "seed": 0, "t": 0.09118430002126843, "file": "0028_s0.png"}
+{"item": 30, "prompt": "A photo of two donuts on the road", "object": "donut", "target": 2, "seed": 0, "t": 0.0979018000070937, "file": "0030_s0.png"}
+{"item": 31, "prompt": "A photo of four clocks on the road", "object": "clock", "target": 4, "seed": 0, "t": 0.0931801000260748, "file": "0031_s0.png"}
+{"item": 32, "prompt": "A photo of three sheep on the road", "object": "sheep", "target": 3, "seed": 0, "t": 0.09805729996878654, "file": "0032_s0.png"}
+{"item": 33, "prompt": "A photo of five baseball gloves", "object": "baseball glove", "target": 5, "seed": 0, "t": 0.11424329999135807, "file": "0033_s0.png"}
+{"item": 35, "prompt": "A photo of seven cell phones", "object": "cell phone", "target": 7, "seed": 0, "t": 0.08742900000652298, "file": "0035_s0.png"}
+{"item": 36, "prompt": "A photo of two bears on the grass", "object": "bear", "target": 2, "seed": 0, "t": 0.09629310003947467, "file": "0036_s0.png"}
+{"item": 37, "prompt": "A photo of ten cows", "object": "cow", "target": 10, "seed": 0, "t": 0.10676559997955337, "file": "0037_s0.png"}
+{"item": 38, "prompt": "A photo of four ties", "object": "tie", "target": 4, "seed": 0, "t": 0.10157739999704063, "file": "0038_s0.png"}
+{"item": 39, "prompt": "A photo of seven airplanes", "object": "airplane", "target": 7, "seed": 0, "t": 0.10852509998949245, "file": "0039_s0.png"}
+{"item": 40, "prompt": "A photo of ten clocks", "object": "clock", "target": 10, "seed": 0, "t": 0.0991486000129953, "file": "0040_s0.png"}
+{"item": 41, "prompt": "A photo of four elephants on the road", "object": "elephant", "target": 4, "seed": 0, "t": 0.09690120001323521, "file": "0041_s0.png"}
+{"item": 42, "prompt": "A photo of three apples on the ground", "object": "apple", "target": 3, "seed": 0, "t": 0.10372340003959835, "file": "0042_s0.png"}
+{"item": 43, "prompt": "A photo of three horses", "object": "horse", "target": 3, "seed": 0, "t": 0.10467329999664798, "file": "0043_s0.png"}
+{"item": 44, "prompt": "A photo of five backpacks on the ground", "object": "backpack", "target": 5, "seed": 0, "t": 0.09251869999570772, "file": "0044_s0.png"}
+{"item": 45, "prompt": "A photo of five clocks on the grass", "object": "clock", "target": 5, "seed": 0, "t": 0.10476040001958609, "file": "0045_s0.png"}
+{"item": 46, "prompt": "A photo of seven cars", "object": "car", "target": 7, "seed": 0, "t": 0.10330969997448847, "file": "0046_s0.png"}
+{"item": 47, "prompt": "A photo of five cows", "object": "cow", "target": 5, "seed": 0, "t": 0.10679849999723956, "file": "0047_s0.png"}
+{"item": 48, "prompt": "A photo of four cars on the road", "object": "car", "target": 4, "seed": 0, "t": 0.10978290002094582, "file": "0048_s0.png"}
+{"item": 50, "prompt": "A photo of five horses on the grass", "object": "horse", "target": 5, "seed": 0, "t": 0.10791829996742308, "file": "0050_s0.png"}
+{"item": 51, "prompt": "A photo of four airplanes on the ground", "object": "airplane", "target": 4, "seed": 0, "t": 0.09666330000618473, "file": "0051_s0.png"}
+{"item": 52, "prompt": "A photo of ten dogs", "object": "dog", "target": 10, "seed": 0, "t": 0.10883769998326898, "file": "0052_s0.png"}
+{"item": 53, "prompt": "A photo of four cats", "object": "cat", "target": 4, "seed": 0, "t": 0.09967019996838644, "file": "0053_s0.png"}
+{"item": 54, "prompt": "A photo of four cell phones", "object": "cell phone", "target": 4, "seed": 0, "t": 0.10333140002330765, "file": "0054_s0.png"}
+{"item": 55, "prompt": "A photo of two dogs on the road", "object": "dog", "target": 2, "seed": 0, "t": 0.10001019999617711, "file": "0055_s0.png"}
+{"item": 56, "prompt": "A photo of three cats", "object": "cat", "target": 3, "seed": 0, "t": 0.10988709999946877, "file": "0056_s0.png"}
+{"item": 58, "prompt": "A photo of three donuts on the grass", "object": "donut", "target": 3, "seed": 0, "t": 0.10851210000691935, "file": "0058_s0.png"}
+{"item": 59, "prompt": "A photo of four birds", "object": "bird", "target": 4, "seed": 0, "t": 0.1029598000459373, "file": "0059_s0.png"}
+{"item": 60, "prompt": "A photo of ten ties", "object": "tie", "target": 10, "seed": 0, "t": 0.09985240001697093, "file": "0060_s0.png"}
+{"item": 62, "prompt": "A photo of five bowls", "object": "bowl", "target": 5, "seed": 0, "t": 0.10759909998159856, "file": "0062_s0.png"}
+{"item": 63, "prompt": "A photo of three cups on the ground", "object": "cup", "target": 3, "seed": 0, "t": 0.12748799996916205, "file": "0063_s0.png"}
+{"item": 64, "prompt": "A photo of seven sports balls on the grass", "object": "sports ball", "target": 7, "seed": 0, "t": 0.09898450004402548, "file": "0064_s0.png"}
+{"item": 65, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 0, "t": 0.10875379998469725, "file": "0065_s0.png"}
+{"item": 66, "prompt": "A photo of three cups on the road", "object": "cup", "target": 3, "seed": 0, "t": 0.11229880002792925, "file": "0066_s0.png"}
+{"item": 68, "prompt": "A photo of three airplanes on the grass", "object": "airplane", "target": 3, "seed": 0, "t": 0.11093339999206364, "file": "0068_s0.png"}
+{"item": 69, "prompt": "A photo of five cows on the grass", "object": "cow", "target": 5, "seed": 0, "t": 0.09808339999290183, "file": "0069_s0.png"}
+{"item": 70, "prompt": "A photo of four elephants", "object": "elephant", "target": 4, "seed": 0, "t": 0.10452990001067519, "file": "0070_s0.png"}
+{"item": 71, "prompt": "A photo of two apples on the road", "object": "apple", "target": 2, "seed": 0, "t": 0.10032969998428598, "file": "0071_s0.png"}
+{"item": 72, "prompt": "A photo of ten cups", "object": "cup", "target": 10, "seed": 0, "t": 0.10564719996182248, "file": "0072_s0.png"}
+{"item": 73, "prompt": "A photo of two birds on the grass", "object": "bird", "target": 2, "seed": 0, "t": 0.11453169997548684, "file": "0073_s0.png"}
+{"item": 74, "prompt": "A photo of ten sports balls", "object": "sports ball", "target": 10, "seed": 0, "t": 0.10755969997262582, "file": "0074_s0.png"}
+{"item": 75, "prompt": "A photo of three cell phones", "object": "cell phone", "target": 3, "seed": 0, "t": 0.1034300000173971, "file": "0075_s0.png"}
+{"item": 76, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 0, "t": 0.1015858999453485, "file": "0076_s0.png"}
+{"item": 78, "prompt": "A photo of seven backpacks", "object": "backpack", "target": 7, "seed": 0, "t": 0.10929049999685958, "file": "0078_s0.png"}
+{"item": 80, "prompt": "A photo of four horses", "object": "horse", "target": 4, "seed": 0, "t": 0.09294629999203607, "file": "0080_s0.png"}
+{"item": 81, "prompt": "A photo of seven airplanes on the ground", "object": "airplane", "target": 7, "seed": 0, "t": 0.11129469994921237, "file": "0081_s0.png"}
+{"item": 83, "prompt": "A photo of three horses on the grass", "object": "horse", "target": 3, "seed": 0, "t": 0.10263909999048337, "file": "0083_s0.png"}
+{"item": 84, "prompt": "A photo of four birds on the road", "object": "bird", "target": 4, "seed": 0, "t": 0.0954123999690637, "file": "0084_s0.png"}
+{"item": 85, "prompt": "A photo of three elephants on the road", "object": "elephant", "target": 3, "seed": 0, "t": 0.09058910002931952, "file": "0085_s0.png"}
+{"item": 86, "prompt": "A photo of four cats on the grass", "object": "cat", "target": 4, "seed": 0, "t": 0.08606449997751042, "file": "0086_s0.png"}
+{"item": 87, "prompt": "A photo of four donuts on the grass", "object": "donut", "target": 4, "seed": 0, "t": 0.09293210000032559, "file": "0087_s0.png"}
+{"item": 88, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 0, "t": 0.10305849998258054, "file": "0088_s0.png"}
+{"item": 89, "prompt": "A photo of three cars on the ground", "object": "car", "target": 3, "seed": 0, "t": 0.09874420001870021, "file": "0089_s0.png"}
+{"item": 90, "prompt": "A photo of ten baseball gloves on the grass", "object": "baseball glove", "target": 10, "seed": 0, "t": 0.10174440004630014, "file": "0090_s0.png"}
+{"item": 91, "prompt": "A photo of seven bowls", "object": "bowl", "target": 7, "seed": 0, "t": 0.10232059995178133, "file": "0091_s0.png"}
+{"item": 92, "prompt": "A photo of ten elephants on the ground", "object": "elephant", "target": 10, "seed": 0, "t": 0.09918900002958253, "file": "0092_s0.png"}
+{"item": 93, "prompt": "A photo of four bowls on the ground", "object": "bowl", "target": 4, "seed": 0, "t": 0.09643440000945702, "file": "0093_s0.png"}
+{"item": 95, "prompt": "A photo of five clocks", "object": "clock", "target": 5, "seed": 0, "t": 0.10162079997826368, "file": "0095_s0.png"}
+{"item": 96, "prompt": "A photo of ten cats", "object": "cat", "target": 10, "seed": 0, "t": 0.10605310002574697, "file": "0096_s0.png"}
+{"item": 99, "prompt": "A photo of two backpacks", "object": "backpack", "target": 2, "seed": 0, "t": 0.10302859998773783, "file": "0099_s0.png"}
+{"item": 100, "prompt": "A photo of two cows on the road", "object": "cow", "target": 2, "seed": 0, "t": 0.10225019999779761, "file": "0100_s0.png"}
+{"item": 101, "prompt": "A photo of three bears", "object": "bear", "target": 3, "seed": 0, "t": 0.10190200002398342, "file": "0101_s0.png"}
+{"item": 102, "prompt": "A photo of five bears on the road", "object": "bear", "target": 5, "seed": 0, "t": 0.10042400000384077, "file": "0102_s0.png"}
+{"item": 103, "prompt": "A photo of two apples", "object": "apple", "target": 2, "seed": 0, "t": 0.10246429999824613, "file": "0103_s0.png"}
+{"item": 104, "prompt": "A photo of four bowls", "object": "bowl", "target": 4, "seed": 0, "t": 0.09952899999916553, "file": "0104_s0.png"}
+{"item": 105, "prompt": "A photo of two clocks on the road", "object": "clock", "target": 2, "seed": 0, "t": 0.10977689997525886, "file": "0105_s0.png"}
+{"item": 106, "prompt": "A photo of two elephants", "object": "elephant", "target": 2, "seed": 0, "t": 0.1057188999839127, "file": "0106_s0.png"}
+{"item": 107, "prompt": "A photo of five apples on the road", "object": "apple", "target": 5, "seed": 0, "t": 0.10734270000830293, "file": "0107_s0.png"}
+{"item": 108, "prompt": "A photo of two sheep on the grass", "object": "sheep", "target": 2, "seed": 0, "t": 0.10033149999799207, "file": "0108_s0.png"}
+{"item": 111, "prompt": "A photo of four cars", "object": "car", "target": 4, "seed": 0, "t": 0.09657489997334778, "file": "0111_s0.png"}
+{"item": 112, "prompt": "A photo of five baseball gloves on the ground", "object": "baseball glove", "target": 5, "seed": 0, "t": 0.11127920000581071, "file": "0112_s0.png"}
+{"item": 113, "prompt": "A photo of three baseball gloves on the grass", "object": "baseball glove", "target": 3, "seed": 0, "t": 0.11424319999059662, "file": "0113_s0.png"}
+{"item": 114, "prompt": "A photo of ten cell phones", "object": "cell phone", "target": 10, "seed": 0, "t": 0.1106906000059098, "file": "0114_s0.png"}
+{"item": 115, "prompt": "A photo of four dogs on the road", "object": "dog", "target": 4, "seed": 0, "t": 0.1005198999773711, "file": "0115_s0.png"}
+{"item": 117, "prompt": "A photo of seven horses", "object": "horse", "target": 7, "seed": 0, "t": 0.10431570000946522, "file": "0117_s0.png"}
+{"item": 118, "prompt": "A photo of five birds on the road", "object": "bird", "target": 5, "seed": 0, "t": 0.10029820003546774, "file": "0118_s0.png"}
+{"item": 119, "prompt": "A photo of seven cows on the ground", "object": "cow", "target": 7, "seed": 0, "t": 0.11307890003081411, "file": "0119_s0.png"}
+{"item": 121, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 0, "t": 0.10749640001449734, "file": "0121_s0.png"}
+{"item": 122, "prompt": "A photo of ten sheep on the grass", "object": "sheep", "target": 10, "seed": 0, "t": 0.11142450000625104, "file": "0122_s0.png"}
+{"item": 123, "prompt": "A photo of seven cars on the grass", "object": "car", "target": 7, "seed": 0, "t": 0.11145000002579764, "file": "0123_s0.png"}
+{"item": 124, "prompt": "A photo of five bears", "object": "bear", "target": 5, "seed": 0, "t": 0.099625599978026, "file": "0124_s0.png"}
+{"item": 127, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 0, "t": 0.10703879996435717, "file": "0127_s0.png"}
+{"item": 129, "prompt": "A photo of ten baseball gloves", "object": "baseball glove", "target": 10, "seed": 0, "t": 0.11475190002238378, "file": "0129_s0.png"}
+{"item": 130, "prompt": "A photo of two dogs", "object": "dog", "target": 2, "seed": 0, "t": 0.1101149000460282, "file": "0130_s0.png"}
+{"item": 131, "prompt": "A photo of five ties", "object": "tie", "target": 5, "seed": 0, "t": 0.1125336000113748, "file": "0131_s0.png"}
+{"item": 132, "prompt": "A photo of seven ties on the grass", "object": "tie", "target": 7, "seed": 0, "t": 0.13696890004212037, "file": "0132_s0.png"}
+{"item": 133, "prompt": "A photo of seven cups", "object": "cup", "target": 7, "seed": 0, "t": 0.1069112999830395, "file": "0133_s0.png"}
+{"item": 134, "prompt": "A photo of two ties", "object": "tie", "target": 2, "seed": 0, "t": 0.10974770004395396, "file": "0134_s0.png"}
+{"item": 135, "prompt": "A photo of two cows", "object": "cow", "target": 2, "seed": 0, "t": 0.12260130001232028, "file": "0135_s0.png"}
+{"item": 136, "prompt": "A photo of two horses on the ground", "object": "horse", "target": 2, "seed": 0, "t": 0.10978790000081062, "file": "0136_s0.png"}
+{"item": 138, "prompt": "A photo of five airplanes", "object": "airplane", "target": 5, "seed": 0, "t": 0.11377749999519438, "file": "0138_s0.png"}
+{"item": 139, "prompt": "A photo of two cars on the road", "object": "car", "target": 2, "seed": 0, "t": 0.11456800001906231, "file": "0139_s0.png"}
+{"item": 143, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 0, "t": 0.10485740000149235, "file": "0143_s0.png"}
+{"item": 144, "prompt": "A photo of four airplanes on the grass", "object": "airplane", "target": 4, "seed": 0, "t": 0.1082198999938555, "file": "0144_s0.png"}
+{"item": 145, "prompt": "A photo of ten apples on the road", "object": "apple", "target": 10, "seed": 0, "t": 0.11516909999772906, "file": "0145_s0.png"}
+{"item": 146, "prompt": "A photo of two horses on the road", "object": "horse", "target": 2, "seed": 0, "t": 0.11179150000680238, "file": "0146_s0.png"}
+{"item": 148, "prompt": "A photo of five apples", "object": "apple", "target": 5, "seed": 0, "t": 0.10975740000139922, "file": "0148_s0.png"}
+{"item": 150, "prompt": "A photo of three birds on the grass", "object": "bird", "target": 3, "seed": 0, "t": 0.11416539998026565, "file": "0150_s0.png"}
+{"item": 151, "prompt": "A photo of seven horses on the road", "object": "horse", "target": 7, "seed": 0, "t": 0.1109691999736242, "file": "0151_s0.png"}
+{"item": 153, "prompt": "A photo of three cars", "object": "car", "target": 3, "seed": 0, "t": 0.10383159999037161, "file": "0153_s0.png"}
+{"item": 154, "prompt": "A photo of two birds", "object": "bird", "target": 2, "seed": 0, "t": 0.10339900001417845, "file": "0154_s0.png"}
+{"item": 155, "prompt": "A photo of four cats on the road", "object": "cat", "target": 4, "seed": 0, "t": 0.11721440003020689, "file": "0155_s0.png"}
+{"item": 156, "prompt": "A photo of seven cats on the road", "object": "cat", "target": 7, "seed": 0, "t": 0.1077431000303477, "file": "0156_s0.png"}
+{"item": 157, "prompt": "A photo of two cars on the grass", "object": "car", "target": 2, "seed": 0, "t": 0.11814530001720414, "file": "0157_s0.png"}
+{"item": 159, "prompt": "A photo of five bowls on the road", "object": "bowl", "target": 5, "seed": 0, "t": 0.12070730002596974, "file": "0159_s0.png"}
+{"item": 160, "prompt": "A photo of four baseball gloves on the grass", "object": "baseball glove", "target": 4, "seed": 0, "t": 0.10743979999097064, "file": "0160_s0.png"}
+{"item": 162, "prompt": "A photo of three backpacks", "object": "backpack", "target": 3, "seed": 0, "t": 0.11285879998467863, "file": "0162_s0.png"}
+{"item": 163, "prompt": "A photo of three airplanes", "object": "airplane", "target": 3, "seed": 0, "t": 0.1187705000047572, "file": "0163_s0.png"}
+{"item": 164, "prompt": "A photo of two sports balls on the road", "object": "sports ball", "target": 2, "seed": 0, "t": 0.10538070002803579, "file": "0164_s0.png"}
+{"item": 165, "prompt": "A photo of two cats", "object": "cat", "target": 2, "seed": 0, "t": 0.11850209999829531, "file": "0165_s0.png"}
+{"item": 167, "prompt": "A photo of three cars on the grass", "object": "car", "target": 3, "seed": 0, "t": 0.11726700002327561, "file": "0167_s0.png"}
+{"item": 168, "prompt": "A photo of seven ties", "object": "tie", "target": 7, "seed": 0, "t": 0.10691889998270199, "file": "0168_s0.png"}
+{"item": 169, "prompt": "A photo of ten backpacks on the road", "object": "backpack", "target": 10, "seed": 0, "t": 0.12082479998935014, "file": "0169_s0.png"}
+{"item": 170, "prompt": "A photo of three bowls", "object": "bowl", "target": 3, "seed": 0, "t": 0.11089489998994395, "file": "0170_s0.png"}
+{"item": 171, "prompt": "A photo of ten cats on the grass", "object": "cat", "target": 10, "seed": 0, "t": 0.11165009997785091, "file": "0171_s0.png"}
+{"item": 173, "prompt": "A photo of four dogs", "object": "dog", "target": 4, "seed": 0, "t": 0.12836749997222796, "file": "0173_s0.png"}
+{"item": 174, "prompt": "A photo of five cell phones on the ground", "object": "cell phone", "target": 5, "seed": 0, "t": 0.11796140001388267, "file": "0174_s0.png"}
+{"item": 175, "prompt": "A photo of five horses on the road", "object": "horse", "target": 5, "seed": 0, "t": 0.10328100004699081, "file": "0175_s0.png"}
+{"item": 176, "prompt": "A photo of ten clocks on the ground", "object": "clock", "target": 10, "seed": 0, "t": 0.1100525000365451, "file": "0176_s0.png"}
+{"item": 177, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 0, "t": 0.1253988000098616, "file": "0177_s0.png"}
+{"item": 178, "prompt": "A photo of five cups", "object": "cup", "target": 5, "seed": 0, "t": 0.10751279996475205, "file": "0178_s0.png"}
+{"item": 179, "prompt": "A photo of two apples on the grass", "object": "apple", "target": 2, "seed": 0, "t": 0.11808069999096915, "file": "0179_s0.png"}
+{"item": 180, "prompt": "A photo of five dogs on the road", "object": "dog", "target": 5, "seed": 0, "t": 0.11735650000628084, "file": "0180_s0.png"}
+{"item": 181, "prompt": "A photo of three cell phones on the grass", "object": "cell phone", "target": 3, "seed": 0, "t": 0.11014810000779107, "file": "0181_s0.png"}
+{"item": 182, "prompt": "A photo of seven dogs on the road", "object": "dog", "target": 7, "seed": 0, "t": 0.11864960001548752, "file": "0182_s0.png"}
+{"item": 185, "prompt": "A photo of three bowls on the road", "object": "bowl", "target": 3, "seed": 0, "t": 0.11613159999251366, "file": "0185_s0.png"}
+{"item": 186, "prompt": "A photo of four bears on the grass", "object": "bear", "target": 4, "seed": 0, "t": 0.11508650000905618, "file": "0186_s0.png"}
+{"item": 187, "prompt": "A photo of two bowls", "object": "bowl", "target": 2, "seed": 0, "t": 0.11919330002274364, "file": "0187_s0.png"}
+{"item": 188, "prompt": "A photo of two bears", "object": "bear", "target": 2, "seed": 0, "t": 0.12651630002073944, "file": "0188_s0.png"}
+{"item": 189, "prompt": "A photo of five ties on the grass", "object": "tie", "target": 5, "seed": 0, "t": 0.11181929998565465, "file": "0189_s0.png"}
+{"item": 191, "prompt": "A photo of four donuts on the ground", "object": "donut", "target": 4, "seed": 0, "t": 0.1289911000058055, "file": "0191_s0.png"}
+{"item": 193, "prompt": "A photo of four dogs on the ground", "object": "dog", "target": 4, "seed": 0, "t": 0.10899549996247515, "file": "0193_s0.png"}
+{"item": 199, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 0, "t": 0.11396019998937845, "file": "0199_s0.png"}
+{"item": 0, "prompt": "A photo of three ties on the ground", "object": "tie", "target": 3, "seed": 1, "t": 0.13500760000897571, "file": "0000_s1.png"}
+{"item": 1, "prompt": "A photo of ten airplanes", "object": "airplane", "target": 10, "seed": 1, "t": 0.11962000001221895, "file": "0001_s1.png"}
+{"item": 2, "prompt": "A photo of seven birds", "object": "bird", "target": 7, "seed": 1, "t": 0.11751310003455728, "file": "0002_s1.png"}
+{"item": 3, "prompt": "A photo of seven sports balls", "object": "sports ball", "target": 7, "seed": 1, "t": 0.11557550000725314, "file": "0003_s1.png"}
+{"item": 4, "prompt": "A photo of seven dogs", "object": "dog", "target": 7, "seed": 1, "t": 0.1220962000079453, "file": "0004_s1.png"}
+{"item": 5, "prompt": "A photo of two sports balls", "object": "sports ball", "target": 2, "seed": 1, "t": 0.12985319999279454, "file": "0005_s1.png"}
+{"item": 6, "prompt": "A photo of four donuts on the road", "object": "donut", "target": 4, "seed": 1, "t": 0.1147060000221245, "file": "0006_s1.png"}
+{"item": 7, "prompt": "A photo of five cows on the ground", "object": "cow", "target": 5, "seed": 1, "t": 0.11868499999400228, "file": "0007_s1.png"}
+{"item": 8, "prompt": "A photo of ten cell phones on the road", "object": "cell phone", "target": 10, "seed": 1, "t": 0.11802640004316345, "file": "0008_s1.png"}
+{"item": 9, "prompt": "A photo of seven baseball gloves", "object": "baseball glove", "target": 7, "seed": 1, "t": 0.11247580003691837, "file": "0009_s1.png"}
+{"item": 10, "prompt": "A photo of seven sheep on the grass", "object": "sheep", "target": 7, "seed": 1, "t": 0.12154180003562942, "file": "0010_s1.png"}
+{"item": 11, "prompt": "A photo of five backpacks", "object": "backpack", "target": 5, "seed": 1, "t": 0.11018129996955395, "file": "0011_s1.png"}
+{"item": 12, "prompt": "A photo of ten sheep", "object": "sheep", "target": 10, "seed": 1, "t": 0.11232299997936934, "file": "0012_s1.png"}
+{"item": 13, "prompt": "A photo of three elephants on the grass", "object": "elephant", "target": 3, "seed": 1, "t": 0.1291338999872096, "file": "0013_s1.png"}
+{"item": 14, "prompt": "A photo of ten baseball gloves on the ground", "object": "baseball glove", "target": 10, "seed": 1, "t": 0.10894219996407628, "file": "0014_s1.png"}
+{"item": 15, "prompt": "A photo of three elephants", "object": "elephant", "target": 3, "seed": 1, "t": 0.11035029997583479, "file": "0015_s1.png"}
+{"item": 16, "prompt": "A photo of two clocks", "object": "clock", "target": 2, "seed": 1, "t": 0.1264468000154011, "file": "0016_s1.png"}
+{"item": 17, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 1, "t": 0.09837979997973889, "file": "0017_s1.png"}
+{"item": 18, "prompt": "A photo of seven bears on the ground", "object": "bear", "target": 7, "seed": 1, "t": 0.1049572000047192, "file": "0018_s1.png"}
+{"item": 19, "prompt": "A photo of seven sheep", "object": "sheep", "target": 7, "seed": 1, "t": 0.0992545000044629, "file": "0019_s1.png"}
+{"item": 20, "prompt": "A photo of four bears", "object": "bear", "target": 4, "seed": 1, "t": 0.09338799997931346, "file": "0020_s1.png"}
+{"item": 21, "prompt": "A photo of ten birds on the grass", "object": "bird", "target": 10, "seed": 1, "t": 0.12143539998214692, "file": "0021_s1.png"}
+{"item": 22, "prompt": "A photo of four cups on the grass", "object": "cup", "target": 4, "seed": 1, "t": 0.11316409998107702, "file": "0022_s1.png"}
+{"item": 23, "prompt": "A photo of ten elephants", "object": "elephant", "target": 10, "seed": 1, "t": 0.11337289999937639, "file": "0023_s1.png"}
+{"item": 24, "prompt": "A photo of three baseball gloves", "object": "baseball glove", "target": 3, "seed": 1, "t": 0.12046350003220141, "file": "0024_s1.png"}
+{"item": 25, "prompt": "A photo of four backpacks", "object": "backpack", "target": 4, "seed": 1, "t": 0.1259361999691464, "file": "0025_s1.png"}
+{"item": 26, "prompt": "A photo of ten sheep on the road", "object": "sheep", "target": 10, "seed": 1, "t": 0.11057429999345914, "file": "0026_s1.png"}
+{"item": 27, "prompt": "A photo of two sports balls on the grass", "object": "sports ball", "target": 2, "seed": 1, "t": 0.11750039999606088, "file": "0027_s1.png"}
+{"item": 28, "prompt": "A photo of two donuts on the grass", "object": "donut", "target": 2, "seed": 1, "t": 0.11697419994743541, "file": "0028_s1.png"}
+{"item": 30, "prompt": "A photo of two donuts on the road", "object": "donut", "target": 2, "seed": 1, "t": 0.11457299999892712, "file": "0030_s1.png"}
+{"item": 31, "prompt": "A photo of four clocks on the road", "object": "clock", "target": 4, "seed": 1, "t": 0.12540630000876263, "file": "0031_s1.png"}
+{"item": 32, "prompt": "A photo of three sheep on the road", "object": "sheep", "target": 3, "seed": 1, "t": 0.11369959998410195, "file": "0032_s1.png"}
+{"item": 33, "prompt": "A photo of five baseball gloves", "object": "baseball glove", "target": 5, "seed": 1, "t": 0.12629510002443567, "file": "0033_s1.png"}
+{"item": 35, "prompt": "A photo of seven cell phones", "object": "cell phone", "target": 7, "seed": 1, "t": 0.11943469999823719, "file": "0035_s1.png"}
+{"item": 36, "prompt": "A photo of two bears on the grass", "object": "bear", "target": 2, "seed": 1, "t": 0.11736949998885393, "file": "0036_s1.png"}
+{"item": 37, "prompt": "A photo of ten cows", "object": "cow", "target": 10, "seed": 1, "t": 0.1378837000229396, "file": "0037_s1.png"}
+{"item": 38, "prompt": "A photo of four ties", "object": "tie", "target": 4, "seed": 1, "t": 0.1341438999515958, "file": "0038_s1.png"}
+{"item": 39, "prompt": "A photo of seven airplanes", "object": "airplane", "target": 7, "seed": 1, "t": 0.10424509999575093, "file": "0039_s1.png"}
+{"item": 40, "prompt": "A photo of ten clocks", "object": "clock", "target": 10, "seed": 1, "t": 0.11895909998565912, "file": "0040_s1.png"}
+{"item": 41, "prompt": "A photo of four elephants on the road", "object": "elephant", "target": 4, "seed": 1, "t": 0.1063146999804303, "file": "0041_s1.png"}
+{"item": 42, "prompt": "A photo of three apples on the ground", "object": "apple", "target": 3, "seed": 1, "t": 0.10959889995865524, "file": "0042_s1.png"}
+{"item": 43, "prompt": "A photo of three horses", "object": "horse", "target": 3, "seed": 1, "t": 0.12482109997654334, "file": "0043_s1.png"}
+{"item": 44, "prompt": "A photo of five backpacks on the ground", "object": "backpack", "target": 5, "seed": 1, "t": 0.12594200001331046, "file": "0044_s1.png"}
+{"item": 45, "prompt": "A photo of five clocks on the grass", "object": "clock", "target": 5, "seed": 1, "t": 0.11621370003558695, "file": "0045_s1.png"}
+{"item": 46, "prompt": "A photo of seven cars", "object": "car", "target": 7, "seed": 1, "t": 0.10750870004994795, "file": "0046_s1.png"}
+{"item": 47, "prompt": "A photo of five cows", "object": "cow", "target": 5, "seed": 1, "t": 0.11387890001060441, "file": "0047_s1.png"}
+{"item": 48, "prompt": "A photo of four cars on the road", "object": "car", "target": 4, "seed": 1, "t": 0.11397760000545532, "file": "0048_s1.png"}
+{"item": 50, "prompt": "A photo of five horses on the grass", "object": "horse", "target": 5, "seed": 1, "t": 0.11483279999811202, "file": "0050_s1.png"}
+{"item": 51, "prompt": "A photo of four airplanes on the ground", "object": "airplane", "target": 4, "seed": 1, "t": 0.11748449999140576, "file": "0051_s1.png"}
+{"item": 52, "prompt": "A photo of ten dogs", "object": "dog", "target": 10, "seed": 1, "t": 0.10916519997408614, "file": "0052_s1.png"}
+{"item": 53, "prompt": "A photo of four cats", "object": "cat", "target": 4, "seed": 1, "t": 0.10104290000163019, "file": "0053_s1.png"}
+{"item": 54, "prompt": "A photo of four cell phones", "object": "cell phone", "target": 4, "seed": 1, "t": 0.11150579998502508, "file": "0054_s1.png"}
+{"item": 55, "prompt": "A photo of two dogs on the road", "object": "dog", "target": 2, "seed": 1, "t": 0.11989600001834333, "file": "0055_s1.png"}
+{"item": 56, "prompt": "A photo of three cats", "object": "cat", "target": 3, "seed": 1, "t": 0.11283430003095418, "file": "0056_s1.png"}
+{"item": 58, "prompt": "A photo of three donuts on the grass", "object": "donut", "target": 3, "seed": 1, "t": 0.11204480001470074, "file": "0058_s1.png"}
+{"item": 59, "prompt": "A photo of four birds", "object": "bird", "target": 4, "seed": 1, "t": 0.126149500021711, "file": "0059_s1.png"}
+{"item": 60, "prompt": "A photo of ten ties", "object": "tie", "target": 10, "seed": 1, "t": 0.11065529996994883, "file": "0060_s1.png"}
+{"item": 62, "prompt": "A photo of five bowls", "object": "bowl", "target": 5, "seed": 1, "t": 0.12778179999440908, "file": "0062_s1.png"}
+{"item": 63, "prompt": "A photo of three cups on the ground", "object": "cup", "target": 3, "seed": 1, "t": 0.1160710999974981, "file": "0063_s1.png"}
+{"item": 64, "prompt": "A photo of seven sports balls on the grass", "object": "sports ball", "target": 7, "seed": 1, "t": 0.1009098999784328, "file": "0064_s1.png"}
+{"item": 65, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 1, "t": 0.12220430001616478, "file": "0065_s1.png"}
+{"item": 66, "prompt": "A photo of three cups on the road", "object": "cup", "target": 3, "seed": 1, "t": 0.11426140001276508, "file": "0066_s1.png"}
+{"item": 68, "prompt": "A photo of three airplanes on the grass", "object": "airplane", "target": 3, "seed": 1, "t": 0.11969640001188964, "file": "0068_s1.png"}
+{"item": 69, "prompt": "A photo of five cows on the grass", "object": "cow", "target": 5, "seed": 1, "t": 0.09997800004202873, "file": "0069_s1.png"}
+{"item": 70, "prompt": "A photo of four elephants", "object": "elephant", "target": 4, "seed": 1, "t": 0.106084999977611, "file": "0070_s1.png"}
+{"item": 71, "prompt": "A photo of two apples on the road", "object": "apple", "target": 2, "seed": 1, "t": 0.12498610001057386, "file": "0071_s1.png"}
+{"item": 72, "prompt": "A photo of ten cups", "object": "cup", "target": 10, "seed": 1, "t": 0.11578059999737889, "file": "0072_s1.png"}
+{"item": 73, "prompt": "A photo of two birds on the grass", "object": "bird", "target": 2, "seed": 1, "t": 0.11729070002911612, "file": "0073_s1.png"}
+{"item": 74, "prompt": "A photo of ten sports balls", "object": "sports ball", "target": 10, "seed": 1, "t": 0.12277489999542013, "file": "0074_s1.png"}
+{"item": 75, "prompt": "A photo of three cell phones", "object": "cell phone", "target": 3, "seed": 1, "t": 0.08701830002246425, "file": "0075_s1.png"}
+{"item": 76, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 1, "t": 0.13750240002991632, "file": "0076_s1.png"}
+{"item": 78, "prompt": "A photo of seven backpacks", "object": "backpack", "target": 7, "seed": 1, "t": 0.08219479996478185, "file": "0078_s1.png"}
+{"item": 80, "prompt": "A photo of four horses", "object": "horse", "target": 4, "seed": 1, "t": 0.08856440003728494, "file": "0080_s1.png"}
+{"item": 81, "prompt": "A photo of seven airplanes on the ground", "object": "airplane", "target": 7, "seed": 1, "t": 0.09424980002222583, "file": "0081_s1.png"}
+{"item": 83, "prompt": "A photo of three horses on the grass", "object": "horse", "target": 3, "seed": 1, "t": 0.06940689997281879, "file": "0083_s1.png"}
+{"item": 84, "prompt": "A photo of four birds on the road", "object": "bird", "target": 4, "seed": 1, "t": 0.09200299996882677, "file": "0084_s1.png"}
+{"item": 85, "prompt": "A photo of three elephants on the road", "object": "elephant", "target": 3, "seed": 1, "t": 0.10357420000946149, "file": "0085_s1.png"}
+{"item": 86, "prompt": "A photo of four cats on the grass", "object": "cat", "target": 4, "seed": 1, "t": 0.10994809999829158, "file": "0086_s1.png"}
+{"item": 87, "prompt": "A photo of four donuts on the grass", "object": "donut", "target": 4, "seed": 1, "t": 0.07939199998509139, "file": "0087_s1.png"}
+{"item": 88, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 1, "t": 0.10190840001450852, "file": "0088_s1.png"}
+{"item": 89, "prompt": "A photo of three cars on the ground", "object": "car", "target": 3, "seed": 1, "t": 0.11180569999851286, "file": "0089_s1.png"}
+{"item": 90, "prompt": "A photo of ten baseball gloves on the grass", "object": "baseball glove", "target": 10, "seed": 1, "t": 0.1175156999961473, "file": "0090_s1.png"}
+{"item": 91, "prompt": "A photo of seven bowls", "object": "bowl", "target": 7, "seed": 1, "t": 0.08453019999433309, "file": "0091_s1.png"}
+{"item": 92, "prompt": "A photo of ten elephants on the ground", "object": "elephant", "target": 10, "seed": 1, "t": 0.10667049995390698, "file": "0092_s1.png"}
+{"item": 93, "prompt": "A photo of four bowls on the ground", "object": "bowl", "target": 4, "seed": 1, "t": 0.09048459999030456, "file": "0093_s1.png"}
+{"item": 95, "prompt": "A photo of five clocks", "object": "clock", "target": 5, "seed": 1, "t": 0.15790130000095814, "file": "0095_s1.png"}
+{"item": 96, "prompt": "A photo of ten cats", "object": "cat", "target": 10, "seed": 1, "t": 0.09935800003586337, "file": "0096_s1.png"}
+{"item": 99, "prompt": "A photo of two backpacks", "object": "backpack", "target": 2, "seed": 1, "t": 0.14868350001052022, "file": "0099_s1.png"}
+{"item": 100, "prompt": "A photo of two cows on the road", "object": "cow", "target": 2, "seed": 1, "t": 0.10695709998253733, "file": "0100_s1.png"}
+{"item": 101, "prompt": "A photo of three bears", "object": "bear", "target": 3, "seed": 1, "t": 0.1014996999874711, "file": "0101_s1.png"}
+{"item": 102, "prompt": "A photo of five bears on the road", "object": "bear", "target": 5, "seed": 1, "t": 0.14000479999231175, "file": "0102_s1.png"}
+{"item": 103, "prompt": "A photo of two apples", "object": "apple", "target": 2, "seed": 1, "t": 0.09142859996063635, "file": "0103_s1.png"}
+{"item": 104, "prompt": "A photo of four bowls", "object": "bowl", "target": 4, "seed": 1, "t": 0.0733893999713473, "file": "0104_s1.png"}
+{"item": 105, "prompt": "A photo of two clocks on the road", "object": "clock", "target": 2, "seed": 1, "t": 0.12206099997274578, "file": "0105_s1.png"}
+{"item": 106, "prompt": "A photo of two elephants", "object": "elephant", "target": 2, "seed": 1, "t": 0.08353179995901883, "file": "0106_s1.png"}
+{"item": 107, "prompt": "A photo of five apples on the road", "object": "apple", "target": 5, "seed": 1, "t": 0.10399859998142347, "file": "0107_s1.png"}
+{"item": 108, "prompt": "A photo of two sheep on the grass", "object": "sheep", "target": 2, "seed": 1, "t": 0.11179220001213253, "file": "0108_s1.png"}
+{"item": 111, "prompt": "A photo of four cars", "object": "car", "target": 4, "seed": 1, "t": 0.07233440002892166, "file": "0111_s1.png"}
+{"item": 112, "prompt": "A photo of five baseball gloves on the ground", "object": "baseball glove", "target": 5, "seed": 1, "t": 0.11678569996729493, "file": "0112_s1.png"}
+{"item": 113, "prompt": "A photo of three baseball gloves on the grass", "object": "baseball glove", "target": 3, "seed": 1, "t": 0.08693280001170933, "file": "0113_s1.png"}
+{"item": 114, "prompt": "A photo of ten cell phones", "object": "cell phone", "target": 10, "seed": 1, "t": 0.07942239998374134, "file": "0114_s1.png"}
+{"item": 115, "prompt": "A photo of four dogs on the road", "object": "dog", "target": 4, "seed": 1, "t": 0.06723839999176562, "file": "0115_s1.png"}
+{"item": 117, "prompt": "A photo of seven horses", "object": "horse", "target": 7, "seed": 1, "t": 0.08834199997363612, "file": "0117_s1.png"}
+{"item": 118, "prompt": "A photo of five birds on the road", "object": "bird", "target": 5, "seed": 1, "t": 0.0734204999753274, "file": "0118_s1.png"}
+{"item": 119, "prompt": "A photo of seven cows on the ground", "object": "cow", "target": 7, "seed": 1, "t": 0.08862769999541342, "file": "0119_s1.png"}
+{"item": 121, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 1, "t": 0.08693429996492341, "file": "0121_s1.png"}
+{"item": 122, "prompt": "A photo of ten sheep on the grass", "object": "sheep", "target": 10, "seed": 1, "t": 0.07341080001788214, "file": "0122_s1.png"}
+{"item": 123, "prompt": "A photo of seven cars on the grass", "object": "car", "target": 7, "seed": 1, "t": 0.08423100004438311, "file": "0123_s1.png"}
+{"item": 124, "prompt": "A photo of five bears", "object": "bear", "target": 5, "seed": 1, "t": 0.09743179997894913, "file": "0124_s1.png"}
+{"item": 127, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 1, "t": 0.08180310000898317, "file": "0127_s1.png"}
+{"item": 129, "prompt": "A photo of ten baseball gloves", "object": "baseball glove", "target": 10, "seed": 1, "t": 0.0931671000435017, "file": "0129_s1.png"}
+{"item": 130, "prompt": "A photo of two dogs", "object": "dog", "target": 2, "seed": 1, "t": 0.07228819996817037, "file": "0130_s1.png"}
+{"item": 131, "prompt": "A photo of five ties", "object": "tie", "target": 5, "seed": 1, "t": 0.08688359998632222, "file": "0131_s1.png"}
+{"item": 132, "prompt": "A photo of seven ties on the grass", "object": "tie", "target": 7, "seed": 1, "t": 0.07250160002149642, "file": "0132_s1.png"}
+{"item": 133, "prompt": "A photo of seven cups", "object": "cup", "target": 7, "seed": 1, "t": 0.09213950001867488, "file": "0133_s1.png"}
+{"item": 134, "prompt": "A photo of two ties", "object": "tie", "target": 2, "seed": 1, "t": 0.07784559996798635, "file": "0134_s1.png"}
+{"item": 135, "prompt": "A photo of two cows", "object": "cow", "target": 2, "seed": 1, "t": 0.08543729997472838, "file": "0135_s1.png"}
+{"item": 136, "prompt": "A photo of two horses on the ground", "object": "horse", "target": 2, "seed": 1, "t": 0.07286840002052486, "file": "0136_s1.png"}
+{"item": 138, "prompt": "A photo of five airplanes", "object": "airplane", "target": 5, "seed": 1, "t": 0.07919559994479641, "file": "0138_s1.png"}
+{"item": 139, "prompt": "A photo of two cars on the road", "object": "car", "target": 2, "seed": 1, "t": 0.09383959998376667, "file": "0139_s1.png"}
+{"item": 143, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 1, "t": 0.08225710003171116, "file": "0143_s1.png"}
+{"item": 144, "prompt": "A photo of four airplanes on the grass", "object": "airplane", "target": 4, "seed": 1, "t": 0.17704679997405037, "file": "0144_s1.png"}
+{"item": 145, "prompt": "A photo of ten apples on the road", "object": "apple", "target": 10, "seed": 1, "t": 0.09661459998460487, "file": "0145_s1.png"}
+{"item": 146, "prompt": "A photo of two horses on the road", "object": "horse", "target": 2, "seed": 1, "t": 0.11127689998829737, "file": "0146_s1.png"}
+{"item": 148, "prompt": "A photo of five apples", "object": "apple", "target": 5, "seed": 1, "t": 0.07138559996383265, "file": "0148_s1.png"}
+{"item": 150, "prompt": "A photo of three birds on the grass", "object": "bird", "target": 3, "seed": 1, "t": 0.0912366000120528, "file": "0150_s1.png"}
+{"item": 151, "prompt": "A photo of seven horses on the road", "object": "horse", "target": 7, "seed": 1, "t": 0.07995360001223162, "file": "0151_s1.png"}
+{"item": 153, "prompt": "A photo of three cars", "object": "car", "target": 3, "seed": 1, "t": 0.10422939999261871, "file": "0153_s1.png"}
+{"item": 154, "prompt": "A photo of two birds", "object": "bird", "target": 2, "seed": 1, "t": 0.08308269997360185, "file": "0154_s1.png"}
+{"item": 155, "prompt": "A photo of four cats on the road", "object": "cat", "target": 4, "seed": 1, "t": 0.08699989999877289, "file": "0155_s1.png"}
+{"item": 156, "prompt": "A photo of seven cats on the road", "object": "cat", "target": 7, "seed": 1, "t": 0.11741350003285334, "file": "0156_s1.png"}
+{"item": 157, "prompt": "A photo of two cars on the grass", "object": "car", "target": 2, "seed": 1, "t": 0.0977155999862589, "file": "0157_s1.png"}
+{"item": 159, "prompt": "A photo of five bowls on the road", "object": "bowl", "target": 5, "seed": 1, "t": 0.0782378000440076, "file": "0159_s1.png"}
+{"item": 160, "prompt": "A photo of four baseball gloves on the grass", "object": "baseball glove", "target": 4, "seed": 1, "t": 0.07139409997034818, "file": "0160_s1.png"}
+{"item": 162, "prompt": "A photo of three backpacks", "object": "backpack", "target": 3, "seed": 1, "t": 0.10606419999385253, "file": "0162_s1.png"}
+{"item": 163, "prompt": "A photo of three airplanes", "object": "airplane", "target": 3, "seed": 1, "t": 0.11704759998247027, "file": "0163_s1.png"}
+{"item": 164, "prompt": "A photo of two sports balls on the road", "object": "sports ball", "target": 2, "seed": 1, "t": 0.09262349997879937, "file": "0164_s1.png"}
+{"item": 165, "prompt": "A photo of two cats", "object": "cat", "target": 2, "seed": 1, "t": 0.08220519998576492, "file": "0165_s1.png"}
+{"item": 167, "prompt": "A photo of three cars on the grass", "object": "car", "target": 3, "seed": 1, "t": 0.06994930002838373, "file": "0167_s1.png"}
+{"item": 168, "prompt": "A photo of seven ties", "object": "tie", "target": 7, "seed": 1, "t": 0.09246939996955916, "file": "0168_s1.png"}
+{"item": 169, "prompt": "A photo of ten backpacks on the road", "object": "backpack", "target": 10, "seed": 1, "t": 0.10179669997887686, "file": "0169_s1.png"}
+{"item": 170, "prompt": "A photo of three bowls", "object": "bowl", "target": 3, "seed": 1, "t": 0.10407839994877577, "file": "0170_s1.png"}
+{"item": 171, "prompt": "A photo of ten cats on the grass", "object": "cat", "target": 10, "seed": 1, "t": 0.07027720002224669, "file": "0171_s1.png"}
+{"item": 173, "prompt": "A photo of four dogs", "object": "dog", "target": 4, "seed": 1, "t": 0.08558230003109202, "file": "0173_s1.png"}
+{"item": 174, "prompt": "A photo of five cell phones on the ground", "object": "cell phone", "target": 5, "seed": 1, "t": 0.10988639999413863, "file": "0174_s1.png"}
+{"item": 175, "prompt": "A photo of five horses on the road", "object": "horse", "target": 5, "seed": 1, "t": 0.09811650001211092, "file": "0175_s1.png"}
+{"item": 176, "prompt": "A photo of ten clocks on the ground", "object": "clock", "target": 10, "seed": 1, "t": 0.06695479998597875, "file": "0176_s1.png"}
+{"item": 177, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 1, "t": 0.07992150000063702, "file": "0177_s1.png"}
+{"item": 178, "prompt": "A photo of five cups", "object": "cup", "target": 5, "seed": 1, "t": 0.06691100000170991, "file": "0178_s1.png"}
+{"item": 179, "prompt": "A photo of two apples on the grass", "object": "apple", "target": 2, "seed": 1, "t": 0.08620129997143522, "file": "0179_s1.png"}
+{"item": 180, "prompt": "A photo of five dogs on the road", "object": "dog", "target": 5, "seed": 1, "t": 0.0722037999657914, "file": "0180_s1.png"}
+{"item": 181, "prompt": "A photo of three cell phones on the grass", "object": "cell phone", "target": 3, "seed": 1, "t": 0.08506369998212904, "file": "0181_s1.png"}
+{"item": 182, "prompt": "A photo of seven dogs on the road", "object": "dog", "target": 7, "seed": 1, "t": 0.06955229997402057, "file": "0182_s1.png"}
+{"item": 185, "prompt": "A photo of three bowls on the road", "object": "bowl", "target": 3, "seed": 1, "t": 0.08889800001634285, "file": "0185_s1.png"}
+{"item": 186, "prompt": "A photo of four bears on the grass", "object": "bear", "target": 4, "seed": 1, "t": 0.12638699996750802, "file": "0186_s1.png"}
+{"item": 187, "prompt": "A photo of two bowls", "object": "bowl", "target": 2, "seed": 1, "t": 0.08048669999698177, "file": "0187_s1.png"}
+{"item": 188, "prompt": "A photo of two bears", "object": "bear", "target": 2, "seed": 1, "t": 0.08027760003460571, "file": "0188_s1.png"}
+{"item": 189, "prompt": "A photo of five ties on the grass", "object": "tie", "target": 5, "seed": 1, "t": 0.06669239996699616, "file": "0189_s1.png"}
+{"item": 191, "prompt": "A photo of four donuts on the ground", "object": "donut", "target": 4, "seed": 1, "t": 0.1347665999783203, "file": "0191_s1.png"}
+{"item": 193, "prompt": "A photo of four dogs on the ground", "object": "dog", "target": 4, "seed": 1, "t": 0.08534400002099574, "file": "0193_s1.png"}
+{"item": 199, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 1, "t": 0.06738190003670752, "file": "0199_s1.png"}
+{"item": 0, "prompt": "A photo of three ties on the ground", "object": "tie", "target": 3, "seed": 2, "t": 0.08466029999544844, "file": "0000_s2.png"}
+{"item": 1, "prompt": "A photo of ten airplanes", "object": "airplane", "target": 10, "seed": 2, "t": 0.0837116000475362, "file": "0001_s2.png"}
+{"item": 2, "prompt": "A photo of seven birds", "object": "bird", "target": 7, "seed": 2, "t": 0.09610259998589754, "file": "0002_s2.png"}
+{"item": 3, "prompt": "A photo of seven sports balls", "object": "sports ball", "target": 7, "seed": 2, "t": 0.08925940003246069, "file": "0003_s2.png"}
+{"item": 4, "prompt": "A photo of seven dogs", "object": "dog", "target": 7, "seed": 2, "t": 0.09224929998163134, "file": "0004_s2.png"}
+{"item": 5, "prompt": "A photo of two sports balls", "object": "sports ball", "target": 2, "seed": 2, "t": 0.07315220002783462, "file": "0005_s2.png"}
+{"item": 6, "prompt": "A photo of four donuts on the road", "object": "donut", "target": 4, "seed": 2, "t": 0.1010048000025563, "file": "0006_s2.png"}
+{"item": 7, "prompt": "A photo of five cows on the ground", "object": "cow", "target": 5, "seed": 2, "t": 0.06638199998997152, "file": "0007_s2.png"}
+{"item": 8, "prompt": "A photo of ten cell phones on the road", "object": "cell phone", "target": 10, "seed": 2, "t": 0.07402389997150749, "file": "0008_s2.png"}
+{"item": 9, "prompt": "A photo of seven baseball gloves", "object": "baseball glove", "target": 7, "seed": 2, "t": 0.09091009997064248, "file": "0009_s2.png"}
+{"item": 10, "prompt": "A photo of seven sheep on the grass", "object": "sheep", "target": 7, "seed": 2, "t": 0.07860760000767186, "file": "0010_s2.png"}
+{"item": 11, "prompt": "A photo of five backpacks", "object": "backpack", "target": 5, "seed": 2, "t": 0.12668670003768057, "file": "0011_s2.png"}
+{"item": 12, "prompt": "A photo of ten sheep", "object": "sheep", "target": 10, "seed": 2, "t": 0.09377340000355616, "file": "0012_s2.png"}
+{"item": 13, "prompt": "A photo of three elephants on the grass", "object": "elephant", "target": 3, "seed": 2, "t": 0.08159459999296814, "file": "0013_s2.png"}
+{"item": 14, "prompt": "A photo of ten baseball gloves on the ground", "object": "baseball glove", "target": 10, "seed": 2, "t": 0.09011089999694377, "file": "0014_s2.png"}
+{"item": 15, "prompt": "A photo of three elephants", "object": "elephant", "target": 3, "seed": 2, "t": 0.071788499946706, "file": "0015_s2.png"}
+{"item": 16, "prompt": "A photo of two clocks", "object": "clock", "target": 2, "seed": 2, "t": 0.08094670000718907, "file": "0016_s2.png"}
+{"item": 17, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 2, "t": 0.07481319998623803, "file": "0017_s2.png"}
+{"item": 18, "prompt": "A photo of seven bears on the ground", "object": "bear", "target": 7, "seed": 2, "t": 0.08334329997887835, "file": "0018_s2.png"}
+{"item": 19, "prompt": "A photo of seven sheep", "object": "sheep", "target": 7, "seed": 2, "t": 0.07193430000916123, "file": "0019_s2.png"}
+{"item": 20, "prompt": "A photo of four bears", "object": "bear", "target": 4, "seed": 2, "t": 0.08689690002938733, "file": "0020_s2.png"}
+{"item": 21, "prompt": "A photo of ten birds on the grass", "object": "bird", "target": 10, "seed": 2, "t": 0.08497829997213557, "file": "0021_s2.png"}
+{"item": 22, "prompt": "A photo of four cups on the grass", "object": "cup", "target": 4, "seed": 2, "t": 0.1386525999987498, "file": "0022_s2.png"}
+{"item": 23, "prompt": "A photo of ten elephants", "object": "elephant", "target": 10, "seed": 2, "t": 0.11327120003988966, "file": "0023_s2.png"}
+{"item": 24, "prompt": "A photo of three baseball gloves", "object": "baseball glove", "target": 3, "seed": 2, "t": 0.10438199999043718, "file": "0024_s2.png"}
+{"item": 25, "prompt": "A photo of four backpacks", "object": "backpack", "target": 4, "seed": 2, "t": 0.11831400002120063, "file": "0025_s2.png"}
+{"item": 26, "prompt": "A photo of ten sheep on the road", "object": "sheep", "target": 10, "seed": 2, "t": 0.09581689996412024, "file": "0026_s2.png"}
+{"item": 27, "prompt": "A photo of two sports balls on the grass", "object": "sports ball", "target": 2, "seed": 2, "t": 0.07376170001225546, "file": "0027_s2.png"}
+{"item": 28, "prompt": "A photo of two donuts on the grass", "object": "donut", "target": 2, "seed": 2, "t": 0.08405439998023212, "file": "0028_s2.png"}
+{"item": 30, "prompt": "A photo of two donuts on the road", "object": "donut", "target": 2, "seed": 2, "t": 0.17146849998971447, "file": "0030_s2.png"}
+{"item": 31, "prompt": "A photo of four clocks on the road", "object": "clock", "target": 4, "seed": 2, "t": 0.10841590003110468, "file": "0031_s2.png"}
+{"item": 32, "prompt": "A photo of three sheep on the road", "object": "sheep", "target": 3, "seed": 2, "t": 0.11341519997222349, "file": "0032_s2.png"}
+{"item": 33, "prompt": "A photo of five baseball gloves", "object": "baseball glove", "target": 5, "seed": 2, "t": 0.11540269997203723, "file": "0033_s2.png"}
+{"item": 35, "prompt": "A photo of seven cell phones", "object": "cell phone", "target": 7, "seed": 2, "t": 0.07052089995704591, "file": "0035_s2.png"}
+{"item": 36, "prompt": "A photo of two bears on the grass", "object": "bear", "target": 2, "seed": 2, "t": 0.08337880001636222, "file": "0036_s2.png"}
+{"item": 37, "prompt": "A photo of ten cows", "object": "cow", "target": 10, "seed": 2, "t": 0.0926960000069812, "file": "0037_s2.png"}
+{"item": 38, "prompt": "A photo of four ties", "object": "tie", "target": 4, "seed": 2, "t": 0.1049372999696061, "file": "0038_s2.png"}
+{"item": 39, "prompt": "A photo of seven airplanes", "object": "airplane", "target": 7, "seed": 2, "t": 0.09975950000807643, "file": "0039_s2.png"}
+{"item": 40, "prompt": "A photo of ten clocks", "object": "clock", "target": 10, "seed": 2, "t": 0.0924156999681145, "file": "0040_s2.png"}
+{"item": 41, "prompt": "A photo of four elephants on the road", "object": "elephant", "target": 4, "seed": 2, "t": 0.0982607000041753, "file": "0041_s2.png"}
+{"item": 42, "prompt": "A photo of three apples on the ground", "object": "apple", "target": 3, "seed": 2, "t": 0.08576829999219626, "file": "0042_s2.png"}
+{"item": 43, "prompt": "A photo of three horses", "object": "horse", "target": 3, "seed": 2, "t": 0.09378600004129112, "file": "0043_s2.png"}
+{"item": 44, "prompt": "A photo of five backpacks on the ground", "object": "backpack", "target": 5, "seed": 2, "t": 0.1185591000248678, "file": "0044_s2.png"}
+{"item": 45, "prompt": "A photo of five clocks on the grass", "object": "clock", "target": 5, "seed": 2, "t": 0.12265110004227608, "file": "0045_s2.png"}
+{"item": 46, "prompt": "A photo of seven cars", "object": "car", "target": 7, "seed": 2, "t": 0.10284409997984767, "file": "0046_s2.png"}
+{"item": 47, "prompt": "A photo of five cows", "object": "cow", "target": 5, "seed": 2, "t": 0.10167090001050383, "file": "0047_s2.png"}
+{"item": 48, "prompt": "A photo of four cars on the road", "object": "car", "target": 4, "seed": 2, "t": 0.0923418999882415, "file": "0048_s2.png"}
+{"item": 50, "prompt": "A photo of five horses on the grass", "object": "horse", "target": 5, "seed": 2, "t": 0.09610419999808073, "file": "0050_s2.png"}
+{"item": 51, "prompt": "A photo of four airplanes on the ground", "object": "airplane", "target": 4, "seed": 2, "t": 0.0784544000052847, "file": "0051_s2.png"}
+{"item": 52, "prompt": "A photo of ten dogs", "object": "dog", "target": 10, "seed": 2, "t": 0.10975860001053661, "file": "0052_s2.png"}
+{"item": 53, "prompt": "A photo of four cats", "object": "cat", "target": 4, "seed": 2, "t": 0.09255739999935031, "file": "0053_s2.png"}
+{"item": 54, "prompt": "A photo of four cell phones", "object": "cell phone", "target": 4, "seed": 2, "t": 0.06927370000630617, "file": "0054_s2.png"}
+{"item": 55, "prompt": "A photo of two dogs on the road", "object": "dog", "target": 2, "seed": 2, "t": 0.06672299996716902, "file": "0055_s2.png"}
+{"item": 56, "prompt": "A photo of three cats", "object": "cat", "target": 3, "seed": 2, "t": 0.0934078999562189, "file": "0056_s2.png"}
+{"item": 58, "prompt": "A photo of three donuts on the grass", "object": "donut", "target": 3, "seed": 2, "t": 0.07787510001799092, "file": "0058_s2.png"}
+{"item": 59, "prompt": "A photo of four birds", "object": "bird", "target": 4, "seed": 2, "t": 0.07143960002576932, "file": "0059_s2.png"}
+{"item": 60, "prompt": "A photo of ten ties", "object": "tie", "target": 10, "seed": 2, "t": 0.07031010003993288, "file": "0060_s2.png"}
+{"item": 62, "prompt": "A photo of five bowls", "object": "bowl", "target": 5, "seed": 2, "t": 0.10319689998868853, "file": "0062_s2.png"}
+{"item": 63, "prompt": "A photo of three cups on the ground", "object": "cup", "target": 3, "seed": 2, "t": 0.07069580000825226, "file": "0063_s2.png"}
+{"item": 64, "prompt": "A photo of seven sports balls on the grass", "object": "sports ball", "target": 7, "seed": 2, "t": 0.10620569996535778, "file": "0064_s2.png"}
+{"item": 65, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 2, "t": 0.07364689995301887, "file": "0065_s2.png"}
+{"item": 66, "prompt": "A photo of three cups on the road", "object": "cup", "target": 3, "seed": 2, "t": 0.0828285000170581, "file": "0066_s2.png"}
+{"item": 68, "prompt": "A photo of three airplanes on the grass", "object": "airplane", "target": 3, "seed": 2, "t": 0.0726835000095889, "file": "0068_s2.png"}
+{"item": 69, "prompt": "A photo of five cows on the grass", "object": "cow", "target": 5, "seed": 2, "t": 0.06950520002283156, "file": "0069_s2.png"}
+{"item": 70, "prompt": "A photo of four elephants", "object": "elephant", "target": 4, "seed": 2, "t": 0.06952660001115873, "file": "0070_s2.png"}
+{"item": 71, "prompt": "A photo of two apples on the road", "object": "apple", "target": 2, "seed": 2, "t": 0.07576560002053156, "file": "0071_s2.png"}
+{"item": 72, "prompt": "A photo of ten cups", "object": "cup", "target": 10, "seed": 2, "t": 0.07060590002220124, "file": "0072_s2.png"}
+{"item": 73, "prompt": "A photo of two birds on the grass", "object": "bird", "target": 2, "seed": 2, "t": 0.08798000001115724, "file": "0073_s2.png"}
+{"item": 74, "prompt": "A photo of ten sports balls", "object": "sports ball", "target": 10, "seed": 2, "t": 0.07100789999822155, "file": "0074_s2.png"}
+{"item": 75, "prompt": "A photo of three cell phones", "object": "cell phone", "target": 3, "seed": 2, "t": 0.07910949998768046, "file": "0075_s2.png"}
+{"item": 76, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 2, "t": 0.08168219996150583, "file": "0076_s2.png"}
+{"item": 78, "prompt": "A photo of seven backpacks", "object": "backpack", "target": 7, "seed": 2, "t": 0.08089460001792759, "file": "0078_s2.png"}
+{"item": 80, "prompt": "A photo of four horses", "object": "horse", "target": 4, "seed": 2, "t": 0.09281659999396652, "file": "0080_s2.png"}
+{"item": 81, "prompt": "A photo of seven airplanes on the ground", "object": "airplane", "target": 7, "seed": 2, "t": 0.06947190000209957, "file": "0081_s2.png"}
+{"item": 83, "prompt": "A photo of three horses on the grass", "object": "horse", "target": 3, "seed": 2, "t": 0.09560390003025532, "file": "0083_s2.png"}
+{"item": 84, "prompt": "A photo of four birds on the road", "object": "bird", "target": 4, "seed": 2, "t": 0.07749140000669286, "file": "0084_s2.png"}
+{"item": 85, "prompt": "A photo of three elephants on the road", "object": "elephant", "target": 3, "seed": 2, "t": 0.07654460001504049, "file": "0085_s2.png"}
+{"item": 86, "prompt": "A photo of four cats on the grass", "object": "cat", "target": 4, "seed": 2, "t": 0.06988889997592196, "file": "0086_s2.png"}
+{"item": 87, "prompt": "A photo of four donuts on the grass", "object": "donut", "target": 4, "seed": 2, "t": 0.07624930003657937, "file": "0087_s2.png"}
+{"item": 88, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 2, "t": 0.06956299999728799, "file": "0088_s2.png"}
+{"item": 89, "prompt": "A photo of three cars on the ground", "object": "car", "target": 3, "seed": 2, "t": 0.11422320001292974, "file": "0089_s2.png"}
+{"item": 90, "prompt": "A photo of ten baseball gloves on the grass", "object": "baseball glove", "target": 10, "seed": 2, "t": 0.10623440000927076, "file": "0090_s2.png"}
+{"item": 91, "prompt": "A photo of seven bowls", "object": "bowl", "target": 7, "seed": 2, "t": 0.08216310001444072, "file": "0091_s2.png"}
+{"item": 92, "prompt": "A photo of ten elephants on the ground", "object": "elephant", "target": 10, "seed": 2, "t": 0.07942170003661886, "file": "0092_s2.png"}
+{"item": 93, "prompt": "A photo of four bowls on the ground", "object": "bowl", "target": 4, "seed": 2, "t": 0.10934460000135005, "file": "0093_s2.png"}
+{"item": 95, "prompt": "A photo of five clocks", "object": "clock", "target": 5, "seed": 2, "t": 0.07134829997085035, "file": "0095_s2.png"}
+{"item": 96, "prompt": "A photo of ten cats", "object": "cat", "target": 10, "seed": 2, "t": 0.1155737999943085, "file": "0096_s2.png"}
+{"item": 99, "prompt": "A photo of two backpacks", "object": "backpack", "target": 2, "seed": 2, "t": 0.09616339998319745, "file": "0099_s2.png"}
+{"item": 100, "prompt": "A photo of two cows on the road", "object": "cow", "target": 2, "seed": 2, "t": 0.10737579996930435, "file": "0100_s2.png"}
+{"item": 101, "prompt": "A photo of three bears", "object": "bear", "target": 3, "seed": 2, "t": 0.12221699999645352, "file": "0101_s2.png"}
+{"item": 102, "prompt": "A photo of five bears on the road", "object": "bear", "target": 5, "seed": 2, "t": 0.14798160002101213, "file": "0102_s2.png"}
+{"item": 103, "prompt": "A photo of two apples", "object": "apple", "target": 2, "seed": 2, "t": 0.09664459998020902, "file": "0103_s2.png"}
+{"item": 104, "prompt": "A photo of four bowls", "object": "bowl", "target": 4, "seed": 2, "t": 0.19956069998443127, "file": "0104_s2.png"}
+{"item": 105, "prompt": "A photo of two clocks on the road", "object": "clock", "target": 2, "seed": 2, "t": 0.10075580002740026, "file": "0105_s2.png"}
+{"item": 106, "prompt": "A photo of two elephants", "object": "elephant", "target": 2, "seed": 2, "t": 0.12091290001990274, "file": "0106_s2.png"}
+{"item": 107, "prompt": "A photo of five apples on the road", "object": "apple", "target": 5, "seed": 2, "t": 0.10401670000283048, "file": "0107_s2.png"}
+{"item": 108, "prompt": "A photo of two sheep on the grass", "object": "sheep", "target": 2, "seed": 2, "t": 0.11759139999048784, "file": "0108_s2.png"}
+{"item": 111, "prompt": "A photo of four cars", "object": "car", "target": 4, "seed": 2, "t": 0.09752089995890856, "file": "0111_s2.png"}
+{"item": 112, "prompt": "A photo of five baseball gloves on the ground", "object": "baseball glove", "target": 5, "seed": 2, "t": 0.12311320001026616, "file": "0112_s2.png"}
+{"item": 113, "prompt": "A photo of three baseball gloves on the grass", "object": "baseball glove", "target": 3, "seed": 2, "t": 0.11595680000027642, "file": "0113_s2.png"}
+{"item": 114, "prompt": "A photo of ten cell phones", "object": "cell phone", "target": 10, "seed": 2, "t": 0.10335039999336004, "file": "0114_s2.png"}
+{"item": 115, "prompt": "A photo of four dogs on the road", "object": "dog", "target": 4, "seed": 2, "t": 0.10292919998755679, "file": "0115_s2.png"}
+{"item": 117, "prompt": "A photo of seven horses", "object": "horse", "target": 7, "seed": 2, "t": 0.09625469997990876, "file": "0117_s2.png"}
+{"item": 118, "prompt": "A photo of five birds on the road", "object": "bird", "target": 5, "seed": 2, "t": 0.09996239998145029, "file": "0118_s2.png"}
+{"item": 119, "prompt": "A photo of seven cows on the ground", "object": "cow", "target": 7, "seed": 2, "t": 0.09052430000156164, "file": "0119_s2.png"}
+{"item": 121, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 2, "t": 0.09443320002174005, "file": "0121_s2.png"}
+{"item": 122, "prompt": "A photo of ten sheep on the grass", "object": "sheep", "target": 10, "seed": 2, "t": 0.10995549999643117, "file": "0122_s2.png"}
+{"item": 123, "prompt": "A photo of seven cars on the grass", "object": "car", "target": 7, "seed": 2, "t": 0.0744834000361152, "file": "0123_s2.png"}
+{"item": 124, "prompt": "A photo of five bears", "object": "bear", "target": 5, "seed": 2, "t": 0.07639320002635941, "file": "0124_s2.png"}
+{"item": 127, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 2, "t": 0.08047400001669303, "file": "0127_s2.png"}
+{"item": 129, "prompt": "A photo of ten baseball gloves", "object": "baseball glove", "target": 10, "seed": 2, "t": 0.08657280000625178, "file": "0129_s2.png"}
+{"item": 130, "prompt": "A photo of two dogs", "object": "dog", "target": 2, "seed": 2, "t": 0.09757069998886436, "file": "0130_s2.png"}
+{"item": 131, "prompt": "A photo of five ties", "object": "tie", "target": 5, "seed": 2, "t": 0.1408915999927558, "file": "0131_s2.png"}
+{"item": 132, "prompt": "A photo of seven ties on the grass", "object": "tie", "target": 7, "seed": 2, "t": 0.11115409998456016, "file": "0132_s2.png"}
+{"item": 133, "prompt": "A photo of seven cups", "object": "cup", "target": 7, "seed": 2, "t": 0.07712279999395832, "file": "0133_s2.png"}
+{"item": 134, "prompt": "A photo of two ties", "object": "tie", "target": 2, "seed": 2, "t": 0.11090379999950528, "file": "0134_s2.png"}
+{"item": 135, "prompt": "A photo of two cows", "object": "cow", "target": 2, "seed": 2, "t": 0.07007659994997084, "file": "0135_s2.png"}
+{"item": 136, "prompt": "A photo of two horses on the ground", "object": "horse", "target": 2, "seed": 2, "t": 0.15358879999257624, "file": "0136_s2.png"}
+{"item": 138, "prompt": "A photo of five airplanes", "object": "airplane", "target": 5, "seed": 2, "t": 0.09258050000062212, "file": "0138_s2.png"}
+{"item": 139, "prompt": "A photo of two cars on the road", "object": "car", "target": 2, "seed": 2, "t": 0.09671489999163896, "file": "0139_s2.png"}
+{"item": 143, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 2, "t": 0.09035730001050979, "file": "0143_s2.png"}
+{"item": 144, "prompt": "A photo of four airplanes on the grass", "object": "airplane", "target": 4, "seed": 2, "t": 0.0882094000116922, "file": "0144_s2.png"}
+{"item": 145, "prompt": "A photo of ten apples on the road", "object": "apple", "target": 10, "seed": 2, "t": 0.09939139999914914, "file": "0145_s2.png"}
+{"item": 146, "prompt": "A photo of two horses on the road", "object": "horse", "target": 2, "seed": 2, "t": 0.09144669998204336, "file": "0146_s2.png"}
+{"item": 148, "prompt": "A photo of five apples", "object": "apple", "target": 5, "seed": 2, "t": 0.1001663000206463, "file": "0148_s2.png"}
+{"item": 150, "prompt": "A photo of three birds on the grass", "object": "bird", "target": 3, "seed": 2, "t": 0.08967209997354075, "file": "0150_s2.png"}
+{"item": 151, "prompt": "A photo of seven horses on the road", "object": "horse", "target": 7, "seed": 2, "t": 0.09509439999237657, "file": "0151_s2.png"}
+{"item": 153, "prompt": "A photo of three cars", "object": "car", "target": 3, "seed": 2, "t": 0.09101690002717078, "file": "0153_s2.png"}
+{"item": 154, "prompt": "A photo of two birds", "object": "bird", "target": 2, "seed": 2, "t": 0.0870170000125654, "file": "0154_s2.png"}
+{"item": 155, "prompt": "A photo of four cats on the road", "object": "cat", "target": 4, "seed": 2, "t": 0.08717909996630624, "file": "0155_s2.png"}
+{"item": 156, "prompt": "A photo of seven cats on the road", "object": "cat", "target": 7, "seed": 2, "t": 0.08141059998888522, "file": "0156_s2.png"}
+{"item": 157, "prompt": "A photo of two cars on the grass", "object": "car", "target": 2, "seed": 2, "t": 0.07163820002460852, "file": "0157_s2.png"}
+{"item": 159, "prompt": "A photo of five bowls on the road", "object": "bowl", "target": 5, "seed": 2, "t": 0.09050839999690652, "file": "0159_s2.png"}
+{"item": 160, "prompt": "A photo of four baseball gloves on the grass", "object": "baseball glove", "target": 4, "seed": 2, "t": 0.07685170002514496, "file": "0160_s2.png"}
+{"item": 162, "prompt": "A photo of three backpacks", "object": "backpack", "target": 3, "seed": 2, "t": 0.08775409997906536, "file": "0162_s2.png"}
+{"item": 163, "prompt": "A photo of three airplanes", "object": "airplane", "target": 3, "seed": 2, "t": 0.07075380004243925, "file": "0163_s2.png"}
+{"item": 164, "prompt": "A photo of two sports balls on the road", "object": "sports ball", "target": 2, "seed": 2, "t": 0.10902999999234453, "file": "0164_s2.png"}
+{"item": 165, "prompt": "A photo of two cats", "object": "cat", "target": 2, "seed": 2, "t": 0.10894549998920411, "file": "0165_s2.png"}
+{"item": 167, "prompt": "A photo of three cars on the grass", "object": "car", "target": 3, "seed": 2, "t": 0.06742490001488477, "file": "0167_s2.png"}
+{"item": 168, "prompt": "A photo of seven ties", "object": "tie", "target": 7, "seed": 2, "t": 0.06645110005047172, "file": "0168_s2.png"}
+{"item": 169, "prompt": "A photo of ten backpacks on the road", "object": "backpack", "target": 10, "seed": 2, "t": 0.06799040001351386, "file": "0169_s2.png"}
+{"item": 170, "prompt": "A photo of three bowls", "object": "bowl", "target": 3, "seed": 2, "t": 0.08072160003939644, "file": "0170_s2.png"}
+{"item": 171, "prompt": "A photo of ten cats on the grass", "object": "cat", "target": 10, "seed": 2, "t": 0.11992989998543635, "file": "0171_s2.png"}
+{"item": 173, "prompt": "A photo of four dogs", "object": "dog", "target": 4, "seed": 2, "t": 0.08608860004460439, "file": "0173_s2.png"}
+{"item": 174, "prompt": "A photo of five cell phones on the ground", "object": "cell phone", "target": 5, "seed": 2, "t": 0.11356079997494817, "file": "0174_s2.png"}
+{"item": 175, "prompt": "A photo of five horses on the road", "object": "horse", "target": 5, "seed": 2, "t": 0.12604179995832965, "file": "0175_s2.png"}
+{"item": 176, "prompt": "A photo of ten clocks on the ground", "object": "clock", "target": 10, "seed": 2, "t": 0.11679500003810972, "file": "0176_s2.png"}
+{"item": 177, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 2, "t": 0.11457969999173656, "file": "0177_s2.png"}
+{"item": 178, "prompt": "A photo of five cups", "object": "cup", "target": 5, "seed": 2, "t": 0.0789564999868162, "file": "0178_s2.png"}
+{"item": 179, "prompt": "A photo of two apples on the grass", "object": "apple", "target": 2, "seed": 2, "t": 0.08973299997160211, "file": "0179_s2.png"}
+{"item": 180, "prompt": "A photo of five dogs on the road", "object": "dog", "target": 5, "seed": 2, "t": 0.12113069999031723, "file": "0180_s2.png"}
+{"item": 181, "prompt": "A photo of three cell phones on the grass", "object": "cell phone", "target": 3, "seed": 2, "t": 0.10697120003169402, "file": "0181_s2.png"}
+{"item": 182, "prompt": "A photo of seven dogs on the road", "object": "dog", "target": 7, "seed": 2, "t": 0.07081000000471249, "file": "0182_s2.png"}
+{"item": 185, "prompt": "A photo of three bowls on the road", "object": "bowl", "target": 3, "seed": 2, "t": 0.09963489999063313, "file": "0185_s2.png"}
+{"item": 186, "prompt": "A photo of four bears on the grass", "object": "bear", "target": 4, "seed": 2, "t": 0.09612050000578165, "file": "0186_s2.png"}
+{"item": 187, "prompt": "A photo of two bowls", "object": "bowl", "target": 2, "seed": 2, "t": 0.09927820001030341, "file": "0187_s2.png"}
+{"item": 188, "prompt": "A photo of two bears", "object": "bear", "target": 2, "seed": 2, "t": 0.08926430001156405, "file": "0188_s2.png"}
+{"item": 189, "prompt": "A photo of five ties on the grass", "object": "tie", "target": 5, "seed": 2, "t": 0.10506440000608563, "file": "0189_s2.png"}
+{"item": 191, "prompt": "A photo of four donuts on the ground", "object": "donut", "target": 4, "seed": 2, "t": 0.11999330000253394, "file": "0191_s2.png"}
+{"item": 193, "prompt": "A photo of four dogs on the ground", "object": "dog", "target": 4, "seed": 2, "t": 0.1163994999951683, "file": "0193_s2.png"}
+{"item": 199, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 2, "t": 0.09817680000560358, "file": "0199_s2.png"}
+{"item": 0, "prompt": "A photo of three ties on the ground", "object": "tie", "target": 3, "seed": 3, "t": 0.09410979994572699, "file": "0000_s3.png"}
+{"item": 1, "prompt": "A photo of ten airplanes", "object": "airplane", "target": 10, "seed": 3, "t": 0.10237729997606948, "file": "0001_s3.png"}
+{"item": 2, "prompt": "A photo of seven birds", "object": "bird", "target": 7, "seed": 3, "t": 0.09185470000375062, "file": "0002_s3.png"}
+{"item": 3, "prompt": "A photo of seven sports balls", "object": "sports ball", "target": 7, "seed": 3, "t": 0.08775309997145087, "file": "0003_s3.png"}
+{"item": 4, "prompt": "A photo of seven dogs", "object": "dog", "target": 7, "seed": 3, "t": 0.07595179998315871, "file": "0004_s3.png"}
+{"item": 5, "prompt": "A photo of two sports balls", "object": "sports ball", "target": 2, "seed": 3, "t": 0.09097229997860268, "file": "0005_s3.png"}
+{"item": 6, "prompt": "A photo of four donuts on the road", "object": "donut", "target": 4, "seed": 3, "t": 0.10554950003279373, "file": "0006_s3.png"}
+{"item": 7, "prompt": "A photo of five cows on the ground", "object": "cow", "target": 5, "seed": 3, "t": 0.10387340001761913, "file": "0007_s3.png"}
+{"item": 8, "prompt": "A photo of ten cell phones on the road", "object": "cell phone", "target": 10, "seed": 3, "t": 0.08319350000238046, "file": "0008_s3.png"}
+{"item": 9, "prompt": "A photo of seven baseball gloves", "object": "baseball glove", "target": 7, "seed": 3, "t": 0.07420550001552328, "file": "0009_s3.png"}
+{"item": 10, "prompt": "A photo of seven sheep on the grass", "object": "sheep", "target": 7, "seed": 3, "t": 0.0670912999776192, "file": "0010_s3.png"}
+{"item": 11, "prompt": "A photo of five backpacks", "object": "backpack", "target": 5, "seed": 3, "t": 0.0800784999737516, "file": "0011_s3.png"}
+{"item": 12, "prompt": "A photo of ten sheep", "object": "sheep", "target": 10, "seed": 3, "t": 0.09016730001894757, "file": "0012_s3.png"}
+{"item": 13, "prompt": "A photo of three elephants on the grass", "object": "elephant", "target": 3, "seed": 3, "t": 0.06926270003896207, "file": "0013_s3.png"}
+{"item": 14, "prompt": "A photo of ten baseball gloves on the ground", "object": "baseball glove", "target": 10, "seed": 3, "t": 0.09393139998428524, "file": "0014_s3.png"}
+{"item": 15, "prompt": "A photo of three elephants", "object": "elephant", "target": 3, "seed": 3, "t": 0.07471640000585467, "file": "0015_s3.png"}
+{"item": 16, "prompt": "A photo of two clocks", "object": "clock", "target": 2, "seed": 3, "t": 0.12845949997426942, "file": "0016_s3.png"}
+{"item": 17, "prompt": "A photo of three clocks", "object": "clock", "target": 3, "seed": 3, "t": 0.06741089996648952, "file": "0017_s3.png"}
+{"item": 18, "prompt": "A photo of seven bears on the ground", "object": "bear", "target": 7, "seed": 3, "t": 0.12498110003070906, "file": "0018_s3.png"}
+{"item": 19, "prompt": "A photo of seven sheep", "object": "sheep", "target": 7, "seed": 3, "t": 0.10396199999377131, "file": "0019_s3.png"}
+{"item": 20, "prompt": "A photo of four bears", "object": "bear", "target": 4, "seed": 3, "t": 0.12572949996683747, "file": "0020_s3.png"}
+{"item": 21, "prompt": "A photo of ten birds on the grass", "object": "bird", "target": 10, "seed": 3, "t": 0.06914690003031865, "file": "0021_s3.png"}
+{"item": 22, "prompt": "A photo of four cups on the grass", "object": "cup", "target": 4, "seed": 3, "t": 0.06740780000109226, "file": "0022_s3.png"}
+{"item": 23, "prompt": "A photo of ten elephants", "object": "elephant", "target": 10, "seed": 3, "t": 0.1250552000128664, "file": "0023_s3.png"}
+{"item": 24, "prompt": "A photo of three baseball gloves", "object": "baseball glove", "target": 3, "seed": 3, "t": 0.1282748999656178, "file": "0024_s3.png"}
+{"item": 25, "prompt": "A photo of four backpacks", "object": "backpack", "target": 4, "seed": 3, "t": 0.06990389997372404, "file": "0025_s3.png"}
+{"item": 26, "prompt": "A photo of ten sheep on the road", "object": "sheep", "target": 10, "seed": 3, "t": 0.06865730002755299, "file": "0026_s3.png"}
+{"item": 27, "prompt": "A photo of two sports balls on the grass", "object": "sports ball", "target": 2, "seed": 3, "t": 0.06919650000054389, "file": "0027_s3.png"}
+{"item": 28, "prompt": "A photo of two donuts on the grass", "object": "donut", "target": 2, "seed": 3, "t": 0.08348400000249967, "file": "0028_s3.png"}
+{"item": 30, "prompt": "A photo of two donuts on the road", "object": "donut", "target": 2, "seed": 3, "t": 0.08327159995678812, "file": "0030_s3.png"}
+{"item": 31, "prompt": "A photo of four clocks on the road", "object": "clock", "target": 4, "seed": 3, "t": 0.09926940000150353, "file": "0031_s3.png"}
+{"item": 32, "prompt": "A photo of three sheep on the road", "object": "sheep", "target": 3, "seed": 3, "t": 0.08935779996681958, "file": "0032_s3.png"}
+{"item": 33, "prompt": "A photo of five baseball gloves", "object": "baseball glove", "target": 5, "seed": 3, "t": 0.12044029997196048, "file": "0033_s3.png"}
+{"item": 35, "prompt": "A photo of seven cell phones", "object": "cell phone", "target": 7, "seed": 3, "t": 0.08623799995984882, "file": "0035_s3.png"}
+{"item": 36, "prompt": "A photo of two bears on the grass", "object": "bear", "target": 2, "seed": 3, "t": 0.12338990002172068, "file": "0036_s3.png"}
+{"item": 37, "prompt": "A photo of ten cows", "object": "cow", "target": 10, "seed": 3, "t": 0.15200770000228658, "file": "0037_s3.png"}
+{"item": 38, "prompt": "A photo of four ties", "object": "tie", "target": 4, "seed": 3, "t": 0.0796031000209041, "file": "0038_s3.png"}
+{"item": 39, "prompt": "A photo of seven airplanes", "object": "airplane", "target": 7, "seed": 3, "t": 0.11279250000370666, "file": "0039_s3.png"}
+{"item": 40, "prompt": "A photo of ten clocks", "object": "clock", "target": 10, "seed": 3, "t": 0.06901880004443228, "file": "0040_s3.png"}
+{"item": 41, "prompt": "A photo of four elephants on the road", "object": "elephant", "target": 4, "seed": 3, "t": 0.07059489999664947, "file": "0041_s3.png"}
+{"item": 42, "prompt": "A photo of three apples on the ground", "object": "apple", "target": 3, "seed": 3, "t": 0.06968459999188781, "file": "0042_s3.png"}
+{"item": 43, "prompt": "A photo of three horses", "object": "horse", "target": 3, "seed": 3, "t": 0.07411500002490357, "file": "0043_s3.png"}
+{"item": 44, "prompt": "A photo of five backpacks on the ground", "object": "backpack", "target": 5, "seed": 3, "t": 0.08862080000108108, "file": "0044_s3.png"}
+{"item": 45, "prompt": "A photo of five clocks on the grass", "object": "clock", "target": 5, "seed": 3, "t": 0.08723280002595857, "file": "0045_s3.png"}
+{"item": 46, "prompt": "A photo of seven cars", "object": "car", "target": 7, "seed": 3, "t": 0.0706971000181511, "file": "0046_s3.png"}
+{"item": 47, "prompt": "A photo of five cows", "object": "cow", "target": 5, "seed": 3, "t": 0.12231150001753122, "file": "0047_s3.png"}
+{"item": 48, "prompt": "A photo of four cars on the road", "object": "car", "target": 4, "seed": 3, "t": 0.10001610004110262, "file": "0048_s3.png"}
+{"item": 50, "prompt": "A photo of five horses on the grass", "object": "horse", "target": 5, "seed": 3, "t": 0.11391670000739396, "file": "0050_s3.png"}
+{"item": 51, "prompt": "A photo of four airplanes on the ground", "object": "airplane", "target": 4, "seed": 3, "t": 0.08696669997880235, "file": "0051_s3.png"}
+{"item": 52, "prompt": "A photo of ten dogs", "object": "dog", "target": 10, "seed": 3, "t": 0.07277859997702762, "file": "0052_s3.png"}
+{"item": 53, "prompt": "A photo of four cats", "object": "cat", "target": 4, "seed": 3, "t": 0.12064649997046217, "file": "0053_s3.png"}
+{"item": 54, "prompt": "A photo of four cell phones", "object": "cell phone", "target": 4, "seed": 3, "t": 0.08832420001272112, "file": "0054_s3.png"}
+{"item": 55, "prompt": "A photo of two dogs on the road", "object": "dog", "target": 2, "seed": 3, "t": 0.10740399995120242, "file": "0055_s3.png"}
+{"item": 56, "prompt": "A photo of three cats", "object": "cat", "target": 3, "seed": 3, "t": 0.13097790000028908, "file": "0056_s3.png"}
+{"item": 58, "prompt": "A photo of three donuts on the grass", "object": "donut", "target": 3, "seed": 3, "t": 0.09029509994434193, "file": "0058_s3.png"}
+{"item": 59, "prompt": "A photo of four birds", "object": "bird", "target": 4, "seed": 3, "t": 0.08681219996651635, "file": "0059_s3.png"}
+{"item": 60, "prompt": "A photo of ten ties", "object": "tie", "target": 10, "seed": 3, "t": 0.07941039995057508, "file": "0060_s3.png"}
+{"item": 62, "prompt": "A photo of five bowls", "object": "bowl", "target": 5, "seed": 3, "t": 0.08779419999336824, "file": "0062_s3.png"}
+{"item": 63, "prompt": "A photo of three cups on the ground", "object": "cup", "target": 3, "seed": 3, "t": 0.06981969997286797, "file": "0063_s3.png"}
+{"item": 64, "prompt": "A photo of seven sports balls on the grass", "object": "sports ball", "target": 7, "seed": 3, "t": 0.08804459997918457, "file": "0064_s3.png"}
+{"item": 65, "prompt": "A photo of five cows on the road", "object": "cow", "target": 5, "seed": 3, "t": 0.06981529999757186, "file": "0065_s3.png"}
+{"item": 66, "prompt": "A photo of three cups on the road", "object": "cup", "target": 3, "seed": 3, "t": 0.08490119996713474, "file": "0066_s3.png"}
+{"item": 68, "prompt": "A photo of three airplanes on the grass", "object": "airplane", "target": 3, "seed": 3, "t": 0.06778709997888654, "file": "0068_s3.png"}
+{"item": 69, "prompt": "A photo of five cows on the grass", "object": "cow", "target": 5, "seed": 3, "t": 0.07271899998886511, "file": "0069_s3.png"}
+{"item": 70, "prompt": "A photo of four elephants", "object": "elephant", "target": 4, "seed": 3, "t": 0.06671770004322752, "file": "0070_s3.png"}
+{"item": 71, "prompt": "A photo of two apples on the road", "object": "apple", "target": 2, "seed": 3, "t": 0.08801419998053461, "file": "0071_s3.png"}
+{"item": 72, "prompt": "A photo of ten cups", "object": "cup", "target": 10, "seed": 3, "t": 0.06822600000305101, "file": "0072_s3.png"}
+{"item": 73, "prompt": "A photo of two birds on the grass", "object": "bird", "target": 2, "seed": 3, "t": 0.08957010001176968, "file": "0073_s3.png"}
+{"item": 74, "prompt": "A photo of ten sports balls", "object": "sports ball", "target": 10, "seed": 3, "t": 0.06672999996226281, "file": "0074_s3.png"}
+{"item": 75, "prompt": "A photo of three cell phones", "object": "cell phone", "target": 3, "seed": 3, "t": 0.06852129998151213, "file": "0075_s3.png"}
+{"item": 76, "prompt": "A photo of seven birds on the ground", "object": "bird", "target": 7, "seed": 3, "t": 0.08735699998214841, "file": "0076_s3.png"}
+{"item": 78, "prompt": "A photo of seven backpacks", "object": "backpack", "target": 7, "seed": 3, "t": 0.1012209000182338, "file": "0078_s3.png"}
+{"item": 80, "prompt": "A photo of four horses", "object": "horse", "target": 4, "seed": 3, "t": 0.07620930002303794, "file": "0080_s3.png"}
+{"item": 81, "prompt": "A photo of seven airplanes on the ground", "object": "airplane", "target": 7, "seed": 3, "t": 0.0711324000149034, "file": "0081_s3.png"}
+{"item": 83, "prompt": "A photo of three horses on the grass", "object": "horse", "target": 3, "seed": 3, "t": 0.08350040001096204, "file": "0083_s3.png"}
+{"item": 84, "prompt": "A photo of four birds on the road", "object": "bird", "target": 4, "seed": 3, "t": 0.08032519998960197, "file": "0084_s3.png"}
+{"item": 85, "prompt": "A photo of three elephants on the road", "object": "elephant", "target": 3, "seed": 3, "t": 0.07551900000544265, "file": "0085_s3.png"}
+{"item": 86, "prompt": "A photo of four cats on the grass", "object": "cat", "target": 4, "seed": 3, "t": 0.07071550004184246, "file": "0086_s3.png"}
+{"item": 87, "prompt": "A photo of four donuts on the grass", "object": "donut", "target": 4, "seed": 3, "t": 0.07555430004140362, "file": "0087_s3.png"}
+{"item": 88, "prompt": "A photo of two donuts", "object": "donut", "target": 2, "seed": 3, "t": 0.09336250001797453, "file": "0088_s3.png"}
+{"item": 89, "prompt": "A photo of three cars on the ground", "object": "car", "target": 3, "seed": 3, "t": 0.10307980002835393, "file": "0089_s3.png"}
+{"item": 90, "prompt": "A photo of ten baseball gloves on the grass", "object": "baseball glove", "target": 10, "seed": 3, "t": 0.07123520004097372, "file": "0090_s3.png"}
+{"item": 91, "prompt": "A photo of seven bowls", "object": "bowl", "target": 7, "seed": 3, "t": 0.09256970003480092, "file": "0091_s3.png"}
+{"item": 92, "prompt": "A photo of ten elephants on the ground", "object": "elephant", "target": 10, "seed": 3, "t": 0.10859640000853688, "file": "0092_s3.png"}
+{"item": 93, "prompt": "A photo of four bowls on the ground", "object": "bowl", "target": 4, "seed": 3, "t": 0.0964978999691084, "file": "0093_s3.png"}
+{"item": 95, "prompt": "A photo of five clocks", "object": "clock", "target": 5, "seed": 3, "t": 0.067246199992951, "file": "0095_s3.png"}
+{"item": 96, "prompt": "A photo of ten cats", "object": "cat", "target": 10, "seed": 3, "t": 0.0707342000096105, "file": "0096_s3.png"}
+{"item": 99, "prompt": "A photo of two backpacks", "object": "backpack", "target": 2, "seed": 3, "t": 0.0818474999978207, "file": "0099_s3.png"}
+{"item": 100, "prompt": "A photo of two cows on the road", "object": "cow", "target": 2, "seed": 3, "t": 0.07482679997337982, "file": "0100_s3.png"}
+{"item": 101, "prompt": "A photo of three bears", "object": "bear", "target": 3, "seed": 3, "t": 0.06798059999709949, "file": "0101_s3.png"}
+{"item": 102, "prompt": "A photo of five bears on the road", "object": "bear", "target": 5, "seed": 3, "t": 0.07008530001621693, "file": "0102_s3.png"}
+{"item": 103, "prompt": "A photo of two apples", "object": "apple", "target": 2, "seed": 3, "t": 0.09989870002027601, "file": "0103_s3.png"}
+{"item": 104, "prompt": "A photo of four bowls", "object": "bowl", "target": 4, "seed": 3, "t": 0.0741293000173755, "file": "0104_s3.png"}
+{"item": 105, "prompt": "A photo of two clocks on the road", "object": "clock", "target": 2, "seed": 3, "t": 0.07691080000950024, "file": "0105_s3.png"}
+{"item": 106, "prompt": "A photo of two elephants", "object": "elephant", "target": 2, "seed": 3, "t": 0.08452979999128729, "file": "0106_s3.png"}
+{"item": 107, "prompt": "A photo of five apples on the road", "object": "apple", "target": 5, "seed": 3, "t": 0.08229230000870302, "file": "0107_s3.png"}
+{"item": 108, "prompt": "A photo of two sheep on the grass", "object": "sheep", "target": 2, "seed": 3, "t": 0.08158870000625029, "file": "0108_s3.png"}
+{"item": 111, "prompt": "A photo of four cars", "object": "car", "target": 4, "seed": 3, "t": 0.07430410000961274, "file": "0111_s3.png"}
+{"item": 112, "prompt": "A photo of five baseball gloves on the ground", "object": "baseball glove", "target": 5, "seed": 3, "t": 0.08570179995149374, "file": "0112_s3.png"}
+{"item": 113, "prompt": "A photo of three baseball gloves on the grass", "object": "baseball glove", "target": 3, "seed": 3, "t": 0.07185899995965883, "file": "0113_s3.png"}
+{"item": 114, "prompt": "A photo of ten cell phones", "object": "cell phone", "target": 10, "seed": 3, "t": 0.0851241999771446, "file": "0114_s3.png"}
+{"item": 115, "prompt": "A photo of four dogs on the road", "object": "dog", "target": 4, "seed": 3, "t": 0.08737760002259165, "file": "0115_s3.png"}
+{"item": 117, "prompt": "A photo of seven horses", "object": "horse", "target": 7, "seed": 3, "t": 0.0685502999695018, "file": "0117_s3.png"}
+{"item": 118, "prompt": "A photo of five birds on the road", "object": "bird", "target": 5, "seed": 3, "t": 0.06908779998775572, "file": "0118_s3.png"}
+{"item": 119, "prompt": "A photo of seven cows on the ground", "object": "cow", "target": 7, "seed": 3, "t": 0.07758819998707622, "file": "0119_s3.png"}
+{"item": 121, "prompt": "A photo of ten backpacks on the grass", "object": "backpack", "target": 10, "seed": 3, "t": 0.08497940003871918, "file": "0121_s3.png"}
+{"item": 122, "prompt": "A photo of ten sheep on the grass", "object": "sheep", "target": 10, "seed": 3, "t": 0.12357700004940853, "file": "0122_s3.png"}
+{"item": 123, "prompt": "A photo of seven cars on the grass", "object": "car", "target": 7, "seed": 3, "t": 0.08071169996401295, "file": "0123_s3.png"}
+{"item": 124, "prompt": "A photo of five bears", "object": "bear", "target": 5, "seed": 3, "t": 0.07867960003204644, "file": "0124_s3.png"}
+{"item": 127, "prompt": "A photo of ten donuts", "object": "donut", "target": 10, "seed": 3, "t": 0.08373779995599762, "file": "0127_s3.png"}
+{"item": 129, "prompt": "A photo of ten baseball gloves", "object": "baseball glove", "target": 10, "seed": 3, "t": 0.10565240000141785, "file": "0129_s3.png"}
+{"item": 130, "prompt": "A photo of two dogs", "object": "dog", "target": 2, "seed": 3, "t": 0.13018520001787692, "file": "0130_s3.png"}
+{"item": 131, "prompt": "A photo of five ties", "object": "tie", "target": 5, "seed": 3, "t": 0.11838860000716522, "file": "0131_s3.png"}
+{"item": 132, "prompt": "A photo of seven ties on the grass", "object": "tie", "target": 7, "seed": 3, "t": 0.1028169000055641, "file": "0132_s3.png"}
+{"item": 133, "prompt": "A photo of seven cups", "object": "cup", "target": 7, "seed": 3, "t": 0.12992390000727028, "file": "0133_s3.png"}
+{"item": 134, "prompt": "A photo of two ties", "object": "tie", "target": 2, "seed": 3, "t": 0.13799940003082156, "file": "0134_s3.png"}
+{"item": 135, "prompt": "A photo of two cows", "object": "cow", "target": 2, "seed": 3, "t": 0.10255290003260598, "file": "0135_s3.png"}
+{"item": 136, "prompt": "A photo of two horses on the ground", "object": "horse", "target": 2, "seed": 3, "t": 0.16310219996375963, "file": "0136_s3.png"}
+{"item": 138, "prompt": "A photo of five airplanes", "object": "airplane", "target": 5, "seed": 3, "t": 0.12124240002594888, "file": "0138_s3.png"}
+{"item": 139, "prompt": "A photo of two cars on the road", "object": "car", "target": 2, "seed": 3, "t": 0.1210603000363335, "file": "0139_s3.png"}
+{"item": 143, "prompt": "A photo of four apples", "object": "apple", "target": 4, "seed": 3, "t": 0.09327890002168715, "file": "0143_s3.png"}
+{"item": 144, "prompt": "A photo of four airplanes on the grass", "object": "airplane", "target": 4, "seed": 3, "t": 0.09834430000046268, "file": "0144_s3.png"}
+{"item": 145, "prompt": "A photo of ten apples on the road", "object": "apple", "target": 10, "seed": 3, "t": 0.09200600004987791, "file": "0145_s3.png"}
+{"item": 146, "prompt": "A photo of two horses on the road", "object": "horse", "target": 2, "seed": 3, "t": 0.06891429994720966, "file": "0146_s3.png"}
+{"item": 148, "prompt": "A photo of five apples", "object": "apple", "target": 5, "seed": 3, "t": 0.08079530001850799, "file": "0148_s3.png"}
+{"item": 150, "prompt": "A photo of three birds on the grass", "object": "bird", "target": 3, "seed": 3, "t": 0.06687979999696836, "file": "0150_s3.png"}
+{"item": 151, "prompt": "A photo of seven horses on the road", "object": "horse", "target": 7, "seed": 3, "t": 0.07583829999202862, "file": "0151_s3.png"}
+{"item": 153, "prompt": "A photo of three cars", "object": "car", "target": 3, "seed": 3, "t": 0.09075380000285804, "file": "0153_s3.png"}
+{"item": 154, "prompt": "A photo of two birds", "object": "bird", "target": 2, "seed": 3, "t": 0.12500379997072741, "file": "0154_s3.png"}
+{"item": 155, "prompt": "A photo of four cats on the road", "object": "cat", "target": 4, "seed": 3, "t": 0.07276810001349077, "file": "0155_s3.png"}
+{"item": 156, "prompt": "A photo of seven cats on the road", "object": "cat", "target": 7, "seed": 3, "t": 0.0836241000215523, "file": "0156_s3.png"}
+{"item": 157, "prompt": "A photo of two cars on the grass", "object": "car", "target": 2, "seed": 3, "t": 0.07218390004709363, "file": "0157_s3.png"}
+{"item": 159, "prompt": "A photo of five bowls on the road", "object": "bowl", "target": 5, "seed": 3, "t": 0.06995699997060001, "file": "0159_s3.png"}
+{"item": 160, "prompt": "A photo of four baseball gloves on the grass", "object": "baseball glove", "target": 4, "seed": 3, "t": 0.07688240002607927, "file": "0160_s3.png"}
+{"item": 162, "prompt": "A photo of three backpacks", "object": "backpack", "target": 3, "seed": 3, "t": 0.09335100004682317, "file": "0162_s3.png"}
+{"item": 163, "prompt": "A photo of three airplanes", "object": "airplane", "target": 3, "seed": 3, "t": 0.0765489999903366, "file": "0163_s3.png"}
+{"item": 164, "prompt": "A photo of two sports balls on the road", "object": "sports ball", "target": 2, "seed": 3, "t": 0.08293009997578338, "file": "0164_s3.png"}
+{"item": 165, "prompt": "A photo of two cats", "object": "cat", "target": 2, "seed": 3, "t": 0.08279750001383945, "file": "0165_s3.png"}
+{"item": 167, "prompt": "A photo of three cars on the grass", "object": "car", "target": 3, "seed": 3, "t": 0.07958800002234057, "file": "0167_s3.png"}
+{"item": 168, "prompt": "A photo of seven ties", "object": "tie", "target": 7, "seed": 3, "t": 0.07296139997197315, "file": "0168_s3.png"}
+{"item": 169, "prompt": "A photo of ten backpacks on the road", "object": "backpack", "target": 10, "seed": 3, "t": 0.06781390000833198, "file": "0169_s3.png"}
+{"item": 170, "prompt": "A photo of three bowls", "object": "bowl", "target": 3, "seed": 3, "t": 0.10227230004966259, "file": "0170_s3.png"}
+{"item": 171, "prompt": "A photo of ten cats on the grass", "object": "cat", "target": 10, "seed": 3, "t": 0.1320488000055775, "file": "0171_s3.png"}
+{"item": 173, "prompt": "A photo of four dogs", "object": "dog", "target": 4, "seed": 3, "t": 0.07348299998557195, "file": "0173_s3.png"}
+{"item": 174, "prompt": "A photo of five cell phones on the ground", "object": "cell phone", "target": 5, "seed": 3, "t": 0.10604029998648912, "file": "0174_s3.png"}
+{"item": 175, "prompt": "A photo of five horses on the road", "object": "horse", "target": 5, "seed": 3, "t": 0.0916962000192143, "file": "0175_s3.png"}
+{"item": 176, "prompt": "A photo of ten clocks on the ground", "object": "clock", "target": 10, "seed": 3, "t": 0.08826049999333918, "file": "0176_s3.png"}
+{"item": 177, "prompt": "A photo of five donuts on the road", "object": "donut", "target": 5, "seed": 3, "t": 0.06862630002433434, "file": "0177_s3.png"}
+{"item": 178, "prompt": "A photo of five cups", "object": "cup", "target": 5, "seed": 3, "t": 0.11047239997424185, "file": "0178_s3.png"}
+{"item": 179, "prompt": "A photo of two apples on the grass", "object": "apple", "target": 2, "seed": 3, "t": 0.12188570003490895, "file": "0179_s3.png"}
+{"item": 180, "prompt": "A photo of five dogs on the road", "object": "dog", "target": 5, "seed": 3, "t": 0.08142980001866817, "file": "0180_s3.png"}
+{"item": 181, "prompt": "A photo of three cell phones on the grass", "object": "cell phone", "target": 3, "seed": 3, "t": 0.07157870003720745, "file": "0181_s3.png"}
+{"item": 182, "prompt": "A photo of seven dogs on the road", "object": "dog", "target": 7, "seed": 3, "t": 0.08582709997426718, "file": "0182_s3.png"}
+{"item": 185, "prompt": "A photo of three bowls on the road", "object": "bowl", "target": 3, "seed": 3, "t": 0.07645249995402992, "file": "0185_s3.png"}
+{"item": 186, "prompt": "A photo of four bears on the grass", "object": "bear", "target": 4, "seed": 3, "t": 0.09169219998875633, "file": "0186_s3.png"}
+{"item": 187, "prompt": "A photo of two bowls", "object": "bowl", "target": 2, "seed": 3, "t": 0.07053830003133044, "file": "0187_s3.png"}
+{"item": 188, "prompt": "A photo of two bears", "object": "bear", "target": 2, "seed": 3, "t": 0.07643459999235347, "file": "0188_s3.png"}
+{"item": 189, "prompt": "A photo of five ties on the grass", "object": "tie", "target": 5, "seed": 3, "t": 0.09486950002610683, "file": "0189_s3.png"}
+{"item": 191, "prompt": "A photo of four donuts on the ground", "object": "donut", "target": 4, "seed": 3, "t": 0.13042849994963035, "file": "0191_s3.png"}
+{"item": 193, "prompt": "A photo of four dogs on the ground", "object": "dog", "target": 4, "seed": 3, "t": 0.07544559997040778, "file": "0193_s3.png"}
+{"item": 199, "prompt": "A photo of seven cell phones on the grass", "object": "cell phone", "target": 7, "seed": 3, "t": 0.0928942000027746, "file": "0199_s3.png"}
