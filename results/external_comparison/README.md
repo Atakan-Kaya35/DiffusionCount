@@ -62,9 +62,14 @@ entries give slightly different percentages.
 - `seconds`, `mean_seconds`: per image on an RTX 5060 Laptop GPU (8 GB). `best_of_N` includes counting with OWLv2.
   `timing_ok` is False where the PC slept or other programs slowed the run; those images are left out of
   `mean_seconds`, and `images_timed` says how many remain. Method M and the prompt alone have no time here.
-- D2D and ReNO ran more than twice as slowly on the paper prompts as on CoCoCount, probably because the 8 GB of
-  graphics memory were nearly full. `timing_ok` compares images within one run, so it does not catch this. Take their times from
-  `cococount_80x1`, not from the paper prompts.
+- **Times of D2D and ReNO need care.** `timing_ok` compares images within one run, so it does not catch a whole run
+  being slow.
+  - D2D on `cococount_80x1`: about 2.0-2.4 s per iteration in the first part, about 1.3 s after a change that saves
+    graphics memory (same images). `mean_seconds` (123 s) mixes both. The mean is 63.7 iterations per image, which
+    at 1.3 s gives an estimate of about 83 s; this is not a measured mean.
+  - ReNO on `cococount_80x1`: 1.4-1.9 s per iteration, 83 s per image.
+  - On the paper prompts both were slower per iteration (D2D mostly 1.6-3.3 s, ReNO 3.1-5.0 s), so do not use those times.
+  - D2D stops early when its critic reads the requested count, so its time varies a lot between images.
 
 ## Limits of the data
 
