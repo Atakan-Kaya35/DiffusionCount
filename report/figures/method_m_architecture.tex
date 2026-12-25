@@ -1,0 +1,30 @@
+% Fig. 1: Method M. Solid arrows: every pass. Dashed: training only. Fits one IEEE column.
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3.6pt,width=3.2pt]},
+  box/.style={draw=black!50, rounded corners=1.5pt, fill=white, align=center, inner sep=1.5pt,
+              minimum height=25pt, minimum width=54pt},
+  only/.style={box, densely dashed},
+  frame/.style={rounded corners=3pt, line width=.8pt},
+  flow/.style={->, black!70, line width=.6pt},
+  grad/.style={->, trained, densely dashed, line width=.8pt}]
+\definecolor{trained}{HTML}{1F6FCB}
+% trained sampler
+\draw[frame, draw=trained, fill=trained!7] (-31pt,31pt) rectangle (212pt,-55pt);
+\node[anchor=west, font=\scriptsize\bfseries] at (-28pt,23.5pt) {Sampler: trained, 1.08\,M parameters, sees only the noise and $n$};
+\node[box] (eta)  at (0,0)     {\textbf{Coarse noise}\\ $\eta$, $4{\times}16{\times}16$};
+\node[box] (film) at (60.5pt,0)  {\textbf{FiLM convs}\\ 4 blocks, 128\,ch.};
+\node[box] (mm)   at (121pt,0) {\textbf{Edit and match}\\ $\mathrm{MM}(\eta+\delta_\phi;\eta)$};
+\node[box] (zn)   at (181.5pt,0) {\textbf{Edited noise}\\ $z_n$, \eqref{eq:zn}};
+\node[box] (cnt)  at (0,-37pt) {\textbf{Count} $n$\\ encoding, MLP};
+\draw[flow] (eta) -- (film); \draw[flow] (film) -- (mm); \draw[flow] (mm) -- (zn);
+\draw[flow] (cnt.east) -| node[pos=.27, above, inner sep=1.5pt] {$\gamma,\beta$} (film.south);
+% frozen chain
+\draw[frame, draw=black!45] (-31pt,-64pt) rectangle (212pt,-111pt);
+\node[anchor=west, font=\scriptsize\bfseries] at (-28pt,-71.5pt) {Frozen: no weight changes};
+\node[box]  (sdxl) at (181.5pt,-93pt) {\textbf{SDXL-Turbo}\\ 2 steps, prompt};
+\node[box]  (vae)  at (121pt,-93pt) {\textbf{VAE decoder}\\ $\to$ image};
+\node[only] (owl)  at (60.5pt,-93pt)  {\textbf{OWLv2}\\ boxes, scores};
+\node[only] (loss) at (0,-93pt)     {\textbf{Rank hinge}\\ $\mathcal{L}_{\mathrm{rank}}$, \eqref{eq:rank}};
+\draw[flow] (zn) -- (sdxl); \draw[flow] (sdxl) -- (vae);
+\draw[flow, densely dashed] (vae) -- (owl); \draw[flow, densely dashed] (owl) -- (loss);
+\draw[grad] (loss.south) -- ++(0,-12pt) -- node[pos=.42, below, inner sep=2pt, text=black] {training only: the gradient flows back through the frozen chain} (218.5pt,-117.5pt) |- (212pt,-12pt);
+\end{tikzpicture}

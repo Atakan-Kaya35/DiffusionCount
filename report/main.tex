@@ -1,248 +1,243 @@
-\documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
+\documentclass[journal]{IEEEtran}
 
-\usepackage[T1]{fontenc}
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{multirow}
-\usepackage{xcolor}
-\usepackage{url}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc} \usepackage{cite} \usepackage{amsmath,amssymb,amsfonts} \usepackage{graphicx}
+\usepackage{booktabs} \usepackage{array} \usepackage{xcolor} \usepackage{url} \usepackage{tikz}
+\usetikzlibrary{arrows.meta} \usepackage[hidelinks]{hyperref} \hypersetup{pdftitle={Counting in Noise Space: A
+Count-Conditioned Initial-Noise Sampler for Frozen Few-Step Text-to-Image Diffusion Models}, pdfauthor={Murat
+\c{S}eng\"{u}l, Atakan Kaya, Ali Abbasi Dolatabadi, Ahmet B\"{u}y\"{u}kberber, Ahmet Fatih \"{O}zt\"{u}rk}}
 
 \newcommand{\dphi}{\Delta_\phi}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\mae}{\mathrm{MAE}}
+\newcommand{\tabnotes}[1]{\par\vspace{3pt}\parbox{\linewidth}{\footnotesize #1}}
 
 \begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}%  IEEE style: ``et al.'' for more than six authors
 
 \title{Counting in Noise Space: A Count-Conditioned Initial-Noise Sampler for Frozen Few-Step Text-to-Image Diffusion Models}
 
-\author{
-\IEEEauthorblockN{Murat \c{S}eng\"{u}l, Atakan Kaya, Ali Abbasi Dolatabadi, Ahmet B\"{u}y\"{u}kberber, Ahmet Fatih \"{O}zt\"{u}rk}
-\IEEEauthorblockA{Department of Computer Engineering, Bilkent University, Ankara, Turkey\\
-CS485/585 Deep Generative Models, Term Project Final Report}
-}
+\author{Murat~\c{S}eng\"{u}l, Atakan~Kaya, Ali~Abbasi~Dolatabadi, Ahmet~B\"{u}y\"{u}kberber, and~Ahmet~Fatih~\"{O}zt\"{u}rk%
+\thanks{The authors are with the Department of Computer Engineering, Bilkent University, Ankara, Turkey.}}
+
+\markboth{CS485/585 Deep Generative Models, Final Project Report, December~2026}%
+{\c{S}eng\"{u}l \MakeLowercase{\textit{et al.}}: Counting in Noise Space}
 
 \maketitle
 
 \begin{abstract}
-Text-to-image diffusion models often draw the wrong number of objects: asked for ``ten apples'', they draw
-fifteen to twenty. Existing fixes act on each image at inference time, which often costs tens of seconds per image.
-We instead train a small network \emph{once} and keep the generator frozen. The network edits only the starting
-noise. Our main model, Method~M, is a 1.08\,M-parameter FiLM convolutional sampler. It sees only the noise and the
-requested count $n$, and it changes only the coarse $16{\times}16$ band of SDXL-Turbo's latent noise. It is trained
-through the frozen generator, the VAE decoder and a frozen OWLv2 detector with a target-aware rank-hinge count loss.
-We evaluate with an independent counter, YOLOv9, that is never used in training. On the 161 distinct CoCoCount prompts,
-Method~M cuts the mean count error by 23\% (1.81$\to$1.39, $p{=}8{\times}10^{-5}$) and removes most of the over-count
-bias ($+1.02\to+0.21$), also on the 15 classes never seen in training. Exact accuracy rises only from 34.8\% to 38.2\%,
-which is not significant. CLIP score is almost unchanged and no measurable generation time is added. We also run ReNO,
-our re-implementation of D2D and best-of-$N$ seed selection on the same noises. On 80 prompts, Method~M does not differ
-significantly from the two per-image optimisers, which need over a minute per image on our GPU. Best-of-4 selection with a
-detector, however, is clearly better (55\% exact). In a complementary controlled
-study on synthetic shapes, a sampler distilled toward verified reference noises, combined with a black-silhouette
-stage and a test-time count check, lowers SD-Turbo's error from 3.98 to 0.42 objects (18\%$\to$73\% exact). We also
-report what failed. Count losses read from the generator's own attention are easy to game. The detector gradient
-through the generator is extremely rough, and this roughness, not the sampler's capacity, limits learning.
+Text-to-image diffusion models often draw the wrong number of objects: asked for ten, SDXL-Turbo is exact in 9\% of our
+images and off by 4.6 objects on average. Most existing fixes optimise or steer every image separately, which can cost
+tens of seconds. We instead train a small network once and keep the generator frozen. Our main model, Method~M, is a
+convolutional sampler with 1.08 million parameters that receives the starting noise and the requested count and edits only
+the coarse band of the noise. It is trained through SDXL-Turbo, its image decoder and a frozen OWLv2 detector with a
+rank-hinge loss. On the 161 distinct CoCoCount prompts, counted by YOLOv9, which training never uses, Method~M cuts the
+mean count error by 23\%, from 1.81 to 1.39 objects, at no measurable extra generation time. The error also falls on
+classes used in neither training nor model selection. Exact accuracy rises only from 34.8\% to 38.2\%, which is not
+significant, and keeping the best of up to four seeds with a detector is better (55.0\%). The trained edit is the same for every count: a nearly fixed pattern that favours fewer, larger objects. On synthetic shapes, a sampler
+distilled toward reference noises verified for each count, with a silhouette stage and a test-time count check, lowers the
+error of SD-Turbo from 3.98 to 0.42 objects and raises exact accuracy from 18\% to 73\%. We also report count losses that
+failed and show how rough the detector gradient is.
 \end{abstract}
 
 \begin{IEEEkeywords}
-text-to-image diffusion, object counting, initial noise, noise sampler, SDXL-Turbo, amortised guidance
+Amortised optimisation, few-step diffusion models, initial noise, object counting, text-to-image generation.
 \end{IEEEkeywords}
 
 % =====================================================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Diffusion models~\cite{ho2020ddpm,rombach2022ldm,podell2024sdxl} generate high-quality images from text, yet they
-are poor at numbers. A prompt such as ``seven backpacks'' typically yields a crowd of 10 to 15
-(Fig.~\ref{fig:examples}, top row). Benchmarks for compositional
-generation~\cite{huang2023t2icompbench} and dedicated studies~\cite{paiss2023countclip,zhao2025numerosity} confirm that
-counting does not improve much with scale. Zhao~\textit{et al.}~\cite{zhao2025numerosity} show that the object count
-depends strongly on the \emph{initial noise} rather than on the number in the prompt.
+\IEEEPARstart{D}{iffusion} models~\cite{ho2020ddpm,rombach2022ldm,podell2024sdxl} generate high-quality images from
+text, yet they are poor at numbers. On the CoCoCount prompts~\cite{binyamin2025makeitcount} that ask for seven objects,
+SDXL-Turbo~\cite{sauer2024add} is exact in 16\% of our images, and for ten objects in 9\%. Most of these errors are
+over-counts: the model fills the frame with a crowd (Section~\ref{sec:bench}). Dedicated
+studies~\cite{paiss2023countclip,zhao2025numerosity} and compositional benchmarks~\cite{huang2025t2icompbenchpp}
+document the same weakness. Zhao~\textit{et al.}~\cite{zhao2025numerosity} find that larger models and training sets
+alone do not remove it, and that the object count depends strongly on the \emph{initial noise} rather than on the number
+in the prompt.
 
-The strongest current fixes act at inference time and optimise every image separately. Make It
-Count~\cite{binyamin2025makeitcount} detects instances in self-attention and corrects the layout during denoising.
-D2D~\cite{yoo2025d2d} turns a detector into a differentiable critic and optimises the noise. CountCluster and
-YOLO-Count steer denoising with cross-attention clusters or a differentiable
-counter~\cite{lee2025countcluster,zeng2025yolocount}. These methods are accurate but slow: Make It Count needs about
-36\,s per image on an A100.
+The strongest current fixes act at inference time and treat every image separately. They correct the layout during
+denoising~\cite{binyamin2025makeitcount}, or they optimise the latent, a count token or the initial noise against a
+counting signal~\cite{lee2025countcluster,zeng2025yolocount,yoo2026d2d}. These methods help but are slow: Make It
+Count needs about 36\,s per image on an A100, against 8\,s for SDXL alone.
 
 We ask whether this optimisation can be \emph{amortised}. Can one small network learn, once, how to edit any starting
-noise so that a frozen few-step generator draws exactly $n$ objects? Following our team specification, we write the
-sampler as
+noise so that a frozen few-step generator draws exactly $n$ objects? We write the sampler as
 \begin{equation}
-  z_n = \eps + w\,\dphi(\eps, n), \qquad \eps\sim\mathcal{N}(0,I),
+  z_n = \eps + \dphi(\eps, n), \qquad \eps\sim\mathcal{N}(0,I),
   \label{eq:sampler}
 \end{equation}
-where only $\phi$ is trained. The text encoder, U-Net and VAE stay frozen. Inference then costs one forward pass of a
-tiny network, which is negligible next to the generator.
+where $\eps$ is the starting noise, $z_n$ the noise that the generator receives, and $\dphi$ a learned edit; only its
+weights $\phi$ are trained. The text encoders, the U-Net and the variational autoencoder (VAE) stay frozen. Inference then
+adds one pass of a tiny network, which is negligible next to the generator.
 
 Our proposal planned to fine-tune a small diffusion model with an auxiliary count loss. We moved to the frozen-generator
-formulation of~\eqref{eq:sampler} for two reasons. It lets us work on a strong pretrained model (SDXL-Turbo) and real
-benchmarks, and it fits our compute (one 8--16\,GB GPU per member). The research questions of the proposal remain: does
-explicit count supervision improve exact counts? Does it generalise to unseen categories? Does image quality stay close
-to the baseline?
+formulation~\eqref{eq:sampler} because it lets us use a strong pretrained model and real benchmarks, and because it fits
+our compute (one 16\,GB and one 8\,GB GPU). Three research questions of the proposal carry over. \emph{RQ1:}~does
+explicit count supervision improve exact counts? \emph{RQ2:}~does it generalise to category--count combinations never
+seen in training? \emph{RQ3:}~does image quality stay close to the baseline? The fourth, whether the gain is larger with
+small training sets, no longer applies, because our training uses no images. Section~\ref{sec:discussion} answers
+RQ1--RQ3.
 
-\textbf{Contributions.}
+Our contributions are as follows.
 \begin{enumerate}
-\item \textbf{A low-band noise sampler (Method~M).} It edits only the coarse band of the noise, which provably keeps the
-fine band untouched and Gaussian. Moment matching keeps the edit a rearrangement of the noise, not a change in
-brightness or colour.
-\item \textbf{A target-aware detector loss.} A balanced rank hinge on OWLv2 instance logits, with duplicate and
-group-box removal, so that ``exactly $n$'' becomes a differentiable training signal.
-\item \textbf{An optimisation recipe for a rough signal.} Per-image unit gradients, returning seed pools, and RMSprop
-without momentum. Gradient diagnostics explain why each of these is needed.
-\item \textbf{An evaluation with an independent counter and external baselines.} With YOLOv9 and paired tests, Method~M
-gives a 23\% lower count error on CoCoCount at almost no extra inference cost. We compare it on shared starting noises
-with ReNO, a re-implemented D2D and best-of-$N$ selection, and report where it loses.
-\item \textbf{A controlled synthetic study and a record of negative results.} It shows that distillation toward
-verified reference noises, plus a test-time count check, can reach 73\% exact counts. It also documents the
-directions that did not work.
+\item \emph{A low-band noise sampler (Method~M, a new architecture; Section~\ref{sec:lowband}).} It edits only the coarse
+band of the noise, and moment matching fixes the mean and variance of every noise channel. It lowers the count error of an existing generator without changing its weights.
+\item \emph{A rank-based detector loss (a new loss; Section~\ref{sec:critic}).} A balanced rank hinge on OWLv2 instance
+logits turns ``exactly $n$'' into a differentiable training signal.
+\item \emph{A training recipe for a rough signal (Section~\ref{sec:recipe}),} with diagnostics that show how rough the
+detector gradient is (Section~\ref{sec:grad}).
+\item \emph{An evaluation with an independent counter and external baselines (Sections~\ref{sec:bench}
+and~\ref{sec:external}).} We compare Method~M with ReNO, a re-implemented D2D and best-of-$N$ selection on shared starting noises, report where it loses, and show what its edit learned.
+\item \emph{A controlled synthetic study and a record of negative results (Sections~\ref{sec:synthetic}
+and~\ref{sec:dev}).} Distillation toward verified reference noises, plus a test-time count check, reaches 73\% exact
+counts on simple shapes.
 \end{enumerate}
 
 % =====================================================================================================
 \section{Related Work}
 \label{sec:related}
 
-\textbf{Counting failures in text-to-image models.}
-CLIP-based text encoders weakly encode numbers; Paiss \textit{et al.}~\cite{paiss2023countclip} fine-tune CLIP with a
-counting loss and show the benefit for generation. T2I-CompBench~\cite{huang2023t2icompbench} includes a numeracy
-track on which all evaluated models perform poorly. Zhao \textit{et al.}~\cite{zhao2025numerosity} find that scaling
-data and model size does not solve numerosity. They show that the initial noise largely sets the count, and they
-inject count-aware layouts into the noise prior. This observation motivates acting on the noise, as we do.
+\subsubsection*{Counting Failures in Text-to-Image Models} CLIP-based text encoders weakly encode numbers; Paiss \textit{et
+al.}~\cite{paiss2023countclip} fine-tune CLIP with a counting loss and show the benefit for generation.
+T2I-CompBench++~\cite{huang2025t2icompbenchpp} adds a numeracy track to a compositional benchmark. Zhao \textit{et
+al.}~\cite{zhao2025numerosity} trace the failure to the initial noise and inject count-aware layouts into it.
 
-\textbf{Inference-time count guidance.}
-Counting Guidance~\cite{kang2025countingguidance} adds the gradient of a differentiable counting network during
-sampling, in the spirit of classifier guidance~\cite{dhariwal2021guided}. Attention-based methods such as
-Attend-and-Excite~\cite{chefer2023attend} strengthen neglected tokens but do not control the count. Make It
-Count (CountGen)~\cite{binyamin2025makeitcount} finds object instances by clustering SDXL self-attention, predicts a
-corrected layout and guides denoising toward it. It reports 50\% exact accuracy on its CoCoCount benchmark with a
-YOLOv9 counter. CountCluster~\cite{lee2025countcluster} clusters the early cross-attention map of the object token
-into $n$ groups. Zafar \textit{et al.}~\cite{zafar2024countoptim} optimise a counting token with a detector-scaled
-density signal. YOLO-Count~\cite{zeng2025yolocount} trains a differentiable open-vocabulary counter for guidance.
-D2D~\cite{yoo2025d2d} converts non-differentiable detectors into differentiable critics through custom activations
-on the detector logits and optimises the noise prior per prompt. Our OWLv2 critic adapts this idea.
-ATHENA~\cite{sepehri2026athena} estimates the count from intermediate features during sampling and corrects the noise
-early in denoising. All of these methods do extra work on every image. Our sampler is trained once and adds no
-per-image optimisation. The simplest per-image method is \emph{best-of-$N$}: draw several seeds and keep the one whose
-detected count is closest. D2D reports it as a baseline, and we measure it too.
+\subsubsection*{Inference-Time Count Control} Some methods steer the sampling process. Counting
+Guidance~\cite{kang2025countingguidance} adds the gradient of a differentiable counting network, in the spirit of
+classifier guidance~\cite{dhariwal2021guided}. Attention-based methods such as Attend-and-Excite~\cite{chefer2023attend}
+strengthen neglected tokens but do not control the count. Make It Count (CountGen)~\cite{binyamin2025makeitcount} finds
+object instances by clustering SDXL self-attention, predicts a corrected layout and guides denoising toward it.
+CountCluster~\cite{lee2025countcluster} pushes the early cross-attention map of the object token into $n$ clusters.
+ATHENA~\cite{sepehri2026athena} runs a detector on a decoded intermediate image and steers the noise prediction early in
+denoising.
 
-\textbf{Optimising and learning the initial noise.}
-InitNO~\cite{guo2024initno} optimises the initial noise per prompt against attention-based scores.
-ReNO~\cite{eyring2024reno} optimises the noise of one-step models against reward models, with a norm regulariser
-that keeps the noise in distribution. Our sampler form and its norm-type constraints follow ReNO and D2D. Two recent
-works amortise noise optimisation, as we do. Golden Noise~\cite{zhou2025goldennoise} trains a noise prompt network
-on pairs of good and bad noises. Noise Hypernetworks~\cite{eyring2025hypernoise} learn a LoRA-based noise modulator
-for a distilled generator under an L2 penalty on the edit. Neither targets counting. Our sampler is
-\emph{count-conditioned}: the edit must depend on the requested $n$, and it is trained with a detector count signal.
+Other methods optimise an input of the generator. YOLO-Count~\cite{zeng2025yolocount} trains a differentiable
+open-vocabulary counter and optimises a count token through it. Zafar \textit{et al.}~\cite{zafar2026countoptim}
+optimise such a token with a detector-scaled loss and show that it can be reused for new prompts. D2D~\cite{yoo2026d2d}
+converts non-differentiable detectors into differentiable critics through custom activations on the detector logits and
+optimises the noise prior per prompt. Our OWLv2 critic adapts this idea. Apart from reusable tokens, all these methods
+do extra work on every image, whereas our sampler is trained once and adds no per-image optimisation. The simplest
+per-image method is \emph{best-of-$N$}: draw several seeds and keep the one whose detected count is closest. D2D reports
+it as a baseline, and so do we.
 
-\textbf{Few-step generators and detectors.}
-SD-Turbo and SDXL-Turbo~\cite{sauer2024add} are distilled with adversarial diffusion distillation and produce an
-image in 1--4 steps. This makes back-propagation through the whole sampling chain affordable. OWLv2~\cite{minderer2023owlv2}
-is an open-vocabulary detector; YOLOv9~\cite{wang2024yolov9} is a closed-set COCO detector. We train with the first
-and evaluate with the second, as in the CoCoCount protocol of~\cite{binyamin2025makeitcount}.
+\subsubsection*{Topology-Aware Generation} On a clean binary image, the object count is the number of connected components, the
+Betti number $\beta_0$. TopoDiffusionNet~\cite{gupta2025topodiffusionnet} trains a diffusion model with a
+persistent-homology loss so that it draws masks with a requested number of components or holes, and a second model turns
+the mask into an image. Our synthetic pipeline has the same order, a counted silhouette first and its appearance second,
+but keeps the generator frozen. We also test a persistence loss of this kind (Section~\ref{sec:synthetic}).
+
+\subsubsection*{Optimising and Learning the Initial Noise} InitNO~\cite{guo2024initno} optimises the initial noise per prompt
+against attention-based scores. ReNO~\cite{eyring2024reno} optimises the noise of one-step models against reward models,
+with a norm regulariser that keeps the noise in distribution. Our sampler form and its norm-type constraints follow ReNO
+and D2D. Two recent works amortise noise optimisation, as we do. Golden Noise~\cite{zhou2025goldennoise} trains a noise
+prompt network on pairs of random and improved noises. Noise Hypernetworks~\cite{eyring2025hypernoise} learn a low-rank
+noise modulator for a distilled generator under an L2 penalty on the edit. Neither targets counting. Our sampler also
+receives the requested $n$ and is trained with a detector count signal.
+
+\subsubsection*{Few-Step Generators and Detectors} SD-Turbo and SDXL-Turbo~\cite{sauer2024add} are distilled with adversarial diffusion distillation and produce an image in
+1--4 steps, which makes back-propagation through the whole sampling chain affordable. We train with
+OWLv2~\cite{minderer2023owlv2}, an open-vocabulary detector, and evaluate with YOLOv9~\cite{wang2024yolov9}, a
+closed-set COCO detector.
 
 % =====================================================================================================
 \section{Method}
 \label{sec:method}
 
 \subsection{Setting}
-$G$ is SDXL-Turbo~\cite{sauer2024add} at $512{\times}512$, with a $4{\times}64{\times}64$ latent, run for two
-denoising steps ($t{=}999, 499$) in bf16. The prompt always carries the true count (``five apples''). The sampler
-receives the same $n$. It never sees the prompt text, so the object category reaches $G$ only through the prompt.
-Fig.~\ref{fig:arch} shows the training chain.
+$G$ is SDXL-Turbo~\cite{sauer2024add} at $512{\times}512$, with a $4{\times}64{\times}64$ latent. It runs two
+deterministic denoising steps ($t{=}999, 499$) in half precision (bf16), without classifier-free guidance. The prompt
+always carries the true count (``five apples''), and the sampler receives the same $n$. The sampler never sees the
+prompt text, so the object category reaches $G$ only through the prompt (Fig.~\ref{fig:arch}). The detector and the loss
+are used only in training. Method~M is therefore not a guidance method: it needs no gradient or detector at inference.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/method_m_architecture.png}
-  \caption{Method~M. Only the sampler (blue box) is trained. The count loss is back-propagated through OWLv2, the VAE
-  decoder and two SDXL-Turbo steps into the sampler (dashed path).}
+  \input{figures/method_m_architecture}%  the comment sign avoids an empty line above the caption
+  \caption{Method~M. Only the sampler (blue frame) is trained. Dashed parts are used only in training: the count loss is
+  back-propagated through OWLv2, the VAE decoder and two SDXL-Turbo steps into the sampler.}
   \label{fig:arch}
 \end{figure}
 
-\subsection{Low-band noise sampler}
-Early experiments showed that editing the fine detail of the noise fools the detector (Sec.~\ref{sec:dev}). We
-therefore split the noise into a coarse band and a fine residual. With block size $k{=}4$,
+\subsection{Low-Band Noise Sampler}
+\label{sec:lowband}
+Early experiments showed that editing the fine detail of the noise fools the detector (Section~\ref{sec:dev}). We therefore split the noise (block size $k{=}4$) into a coarse band and a fine residual:
 \begin{equation}
-  \eta = k\cdot\mathrm{AvgPool}_k(\eps)\in\mathbb{R}^{4\times16\times16},\qquad
+  \eta = k\cdot\mathrm{AvgPool}_k(\eps)\in\mathbb{R}^{4\times16\times16},\quad
   r = \eps - \tfrac{1}{k}\mathrm{Up}_k(\eta).
   \label{eq:split}
 \end{equation}
-For $\eps\sim\mathcal{N}(0,I)$, $\eta$ is again exactly $\mathcal{N}(0,I)$ and $r$ is independent of $\eta$. A
-FiLM~\cite{perez2018film} convolutional network $\delta_\phi$ edits the coarse band only:
+For $\eps\sim\mathcal{N}(0,I)$, $\eta$ is again exactly $\mathcal{N}(0,I)$ and $r$ is independent of $\eta$. A convolutional network $\delta_\phi$ with feature-wise linear modulation (FiLM)~\cite{perez2018film} edits the coarse band only:
 \begin{align}
-  \eta' &= \mathrm{MM}\!\left(\eta + \delta_\phi(\eta,n);\ \eta\right), \label{eq:edit}\\
-  z_n &= \eps + \tfrac{1}{k}\mathrm{Up}_k(\eta' - \eta). \label{eq:zn}
+  \eta' &= \mathrm{MM}(\eta + \delta_\phi(\eta,n); \eta), \label{eq:edit}\\
+  z_n &= \eps + \tfrac{1}{k}\mathrm{Up}_k(\eta' - \eta), \label{eq:zn}
 \end{align}
+which is~\eqref{eq:sampler} with $\dphi = \mathrm{Up}_k(\eta'-\eta)/k$.
 $\mathrm{MM}(x; \eta)$ is per-channel moment matching: every channel of $x$ gets the spatial mean and standard
-deviation of the same channel of $\eta$. The edit therefore rearranges the noise instead of brightening or tinting
-the image. The fine residual $r$ is never read or changed.
+deviation of the same channel of $\eta$. The edit can therefore move noise energy between places but cannot shift
+a whole channel, which would tint or brighten the image. The fine residual $r$ is never read or changed.
 
-$\delta_\phi$ has an input convolution to 128 channels and four residual blocks
-$h\leftarrow h + \mathrm{Conv}_d\big(\mathrm{SiLU}(\mathrm{GN}(h)(1{+}\gamma) + \beta)\big)$ with dilations
-$d\in\{1,2,4,1\}$. Its output convolution is zero-initialised, so $z_n{=}\eps$ at the start of training and the
-sampler starts from the frozen baseline. The count enters as $[\mathrm{SinEnc}(\log n), \log n, n/10]$, passed
-through a 4-layer MLP (hidden size 256), whose output gives $(\gamma,\beta)$ for every block. The model has
-1,078,660 parameters.
+The network $\delta_\phi$ has an input convolution to 128 channels and four residual blocks with dilations
+$d{=}1,2,4,1$. Each block adds $\mathrm{Conv}_d(\mathrm{SiLU}(\mathrm{GN}(h)(1{+}\gamma) + \beta))$ to its input $h$,
+where GN is group normalisation. The output convolution of the network is zero-initialised, so $z_n{=}\eps$ at the start
+of training and the sampler starts from the frozen baseline. The count enters as $[\mathrm{SinEnc}(\log n), \log n,
+n/10]$, where SinEnc is a sinusoidal encoding. A four-layer perceptron (MLP, width 256) and one linear layer per block
+map it to $(\gamma,\beta)$. In total there are 1\,078\,660 parameters.
 
-\subsection{Count critic and losses}
+\subsection{Count Critic and Losses}
+\label{sec:critic}
 The clean estimate $\hat x_0$ of the last step is decoded by the VAE \emph{with gradient}, resized to 960\,px and
 passed to a frozen OWLv2~\cite{minderer2023owlv2} with the query ``a photo of a(n) \{object\}''. Instance selection is
-done without gradient on the boxes. We keep candidates with score $\ge0.05$ and area $\ge0.5\%$ of the image. We
-drop \emph{group boxes}, which contain two or more strong boxes, and we run greedy NMS with IoU 0.5 and
-intersection-over-smaller 0.8 to remove nested duplicates. Let $u_{(1)}\ge u_{(2)}\ge\dots$ be the sorted logits of
+done without gradient on the boxes. We keep candidates with area ${\ge}0.5\%$ of the image and score ${\ge}0.05$, or any score if fewer than $n$ remain, so
+that missing objects can be raised. We drop \emph{group boxes}, which contain two or more boxes with score ${\ge}0.2$, and
+we remove duplicates by greedy non-maximum suppression (NMS): overlap above 0.5 of the union, or above 0.8 of the smaller
+box. Let $u_{(1)}\ge u_{(2)}\ge\dots$ be the sorted logits of
 the kept boxes minus the logit of the detection threshold $\tau{=}0.2$. ``Exactly $n$'' means $u_{(n)}>0>u_{(n+1)}$.
-The \textbf{balanced rank hinge} with margin $m{=}0.5$ is
+The \emph{balanced rank hinge} with margin $m{=}0.5$ is
 \begin{equation}
   \mathcal{L}_{\mathrm{rank}} =
-  \underset{r\le n,\ u_{(r)}<m}{\mathrm{mean}} \big(m-u_{(r)}\big) +
-  \underset{r>n,\ u_{(r)}>-m}{\mathrm{mean}} \big(m+u_{(r)}\big).
+  \underset{\substack{r\le n\\ u_{(r)}<m}}{\mathrm{mean}} \big(m-u_{(r)}\big) +
+  \underset{\substack{r>n\\ u_{(r)}>-m}}{\mathrm{mean}} \big(m+u_{(r)}\big).
   \label{eq:rank}
 \end{equation}
-Missing and extra objects get pushes of equal size. Unlike D2D's ``push all down'' term, the loss is aware of the
-target: it raises the $n$ strongest boxes and lowers the rest.
+Missing and extra objects get pushes of equal size. D2D pushes all boxes in one direction, down if the count is too high and up if it is too low. Our loss raises the $n$ strongest boxes and lowers the rest in the same step.
 
-Each noise is rendered with two different counts. A \textbf{pair loss} asks the soft counts
-$\hat k = \sum_r \sigma(u_{(r)}/0.25)$ to keep their order,
-$\mathcal{L}_{\mathrm{pair}} = \mathrm{ReLU}\big(\tfrac{1}{2}\log\tfrac{n_b}{n_a} - \log\tfrac{\hat k_b+0.5}{\hat k_a+0.5}\big)$
-for $n_a<n_b$. Two noise-only terms keep $z_n$ a plausible Gaussian sample. A \textbf{whiteness} loss penalises lag-1
+Each noise is rendered with two different counts. A \emph{pair loss} asks the soft counts
+$\hat k = \sum_r \sigma(u_{(r)}/0.25)$ to keep their order with a margin,
+$\mathcal{L}_{\mathrm{pair}} = \mathrm{ReLU}\big(\tfrac{1}{2}\log(n_b/n_a) - \log\big((\hat k_b{+}0.5)/(\hat k_a{+}0.5)\big)\big)$
+for the smaller count $n_a$ and the larger count $n_b$. Two noise-only terms keep $z_n$ a plausible Gaussian sample. A \emph{whiteness loss} penalises lag-1
 and lag-2 neighbour correlations and cross-channel correlations of $\eta'$ that exceed 3 standard deviations of
-their distribution under white noise. A \textbf{band anchor} keeps the edit small:
-$\mathcal{L}_{\mathrm{anc}} = \mathrm{ReLU}(\|\eta'-\eta\|/\sqrt{D_{\mathrm{low}}} - 0.5)^2$. The objective is
+their distribution under white noise. A \emph{band anchor} keeps the edit small: $\mathcal{L}_{\mathrm{anc}} = \mathrm{ReLU}(\|\eta'-\eta\|/\sqrt{D} - 0.5)^2$, where $D{=}1024$ is the size of the coarse band. The objective is
 \begin{equation}
   \mathcal{L} = \mathcal{L}_{\mathrm{rank}} + 0.5\,\mathcal{L}_{\mathrm{pair}}
   + 0.1\,\mathcal{L}_{\mathrm{white}} + 10\,\mathcal{L}_{\mathrm{anc}}.
+  \label{eq:total}
 \end{equation}
 
-\subsection{Optimisation for a rough gradient}
-Sec.~\ref{sec:grad} shows that the count gradient is deterministic but changes direction after tiny moves of the
-noise. Three choices follow from this. (i) \textbf{Per-image unit gradients}: the gradient of the count loss with
-respect to each $z_n$ is normalised to unit length, so every image has an equal say. The noise-only terms get a
-separate gradient budget, clipped to half the count step. (ii) \textbf{Returning noises}: noises are drawn from a pool
-that grows from 64 to 512 seeds (16 more every 250 updates). Each noise is seen several times, so its weak signal can
-add up. With fresh noise at every step, the model did not learn. (iii) \textbf{RMSprop without
-momentum}~\cite{tieleman2012rmsprop}, learning rate $2{\times}10^{-4}$, constant, no weight averaging, and 16 images
-per update. Momentum and averaging cancel near-random successive pushes (Table~\ref{tab:dev}).
+\subsection{Optimisation for a Rough Gradient}
+\label{sec:recipe}
+Section~\ref{sec:grad} shows that the count gradient is deterministic but changes direction after tiny moves of the
+noise. Our recipe has three parts. (i) \emph{Per-image unit gradients:} the gradient of the count loss with respect to
+each $z_n$ is normalised to unit length, so every image has an equal say. The gradient of the noise-only terms is added
+separately, clipped to norm 0.5 (count gradient: 1.0). (ii) \emph{Returning noises:} noises are drawn from a pool that
+starts with 64 seeds and grows by 16 every 250 updates, to 128 at the reported checkpoint. Each noise returns many
+times, so its weak signal can add up. An earlier run with fresh noise at every step did not learn, but it also used more
+classes. (iii) \emph{RMSprop without momentum}~\cite{tieleman2012rmsprop}: learning rate $2{\times}10^{-4}$, constant
+after 50 warm-up updates, weight decay 0.01, no weight averaging, and 16 images per update. Momentum hurt in small tests
+(Section~\ref{sec:dev}).
 
-\subsection{Complementary pipeline on synthetic shapes}
+\subsection{Complementary Pipeline on Synthetic Shapes}
 \label{sec:silmethod}
-A second line of work used the original specification's sampler~\eqref{eq:sampler} on SD-Turbo (one step) with
-prompts ``a flat lay photo of $n$ \{colour\} \{shape\} on a white background''. This sampler has 3.2\,M parameters
-and is also conditioned on the pooled prompt embedding $\bar c$. Instead of back-propagating a count loss, it is
-trained by \emph{distillation}. For each shape, a pool of 256 noises is rendered under every count. Up to six
-reference noises per count are kept, namely those that both an OWLv2 counter and a colour connected-component counter
-read as $n$. $\dphi$ is regressed (MSE) toward $\mathrm{slerp}(\eps, \text{reference}, 0.85)$, where the reference
-has the most similar $8{\times}8$ coarse layout. The chosen reference index enters as a learned route embedding,
-which keeps different seeds on different layouts. Layout and appearance are then separated in three stages:
+A second line of work used~\eqref{eq:sampler} on SD-Turbo (one step) with prompts ``a flat lay photo of $n$ \{colour\} \{shape\} on a white background''. This sampler is a FiLM U-Net with
+3.2\,M parameters. It is also conditioned on the pooled prompt embedding $\bar c$, and its output is rescaled to the norm
+of $\eps$. It is trained by \emph{distillation}, with no generator in the loop.
+For each shape, a pool of 256 noises is rendered under every count. Up to six reference noises per count are kept: those
+that an OWLv2 counter and a colour connected-component counter read closest to $n$ (summed error at most 2). The output $z_n$ is regressed with a mean squared error toward a point 85\% of the way from $\eps$ to one reference on a spherical interpolation (slerp). We take the reference whose $8{\times}8$ pooled layout is closest to that of $\eps$. The chosen reference index enters as a learned route embedding,
+which keeps different seeds on different layouts. The pipeline then has three stages:
 \begin{enumerate}
-\item \textbf{Silhouettes.} The sampler is trained only on ``black \{shape\}'', so one sampler serves every colour.
-\item \textbf{Count check.} Up to six candidate silhouettes (one per reference route) are rendered. Connected dark
-regions are counted, which is nearly exact on black-on-white images, and the first candidate with exactly $n$ is
-kept.
-\item \textbf{Colour-in.} Silhouette pixels are filled with the target colour, keeping their shading, and one
+\item \emph{Silhouettes.} The sampler is trained only on ``black \{shape\}'', so one sampler serves every colour.
+\item \emph{Count check.} Up to six candidate silhouettes (one per reference route) are rendered. Connected dark
+regions are counted, which is reliable on black-on-white images, and the first candidate with exactly $n$ is kept, else the closest.
+\item \emph{Colour-in.} Silhouette pixels are filled with the target colour, keeping their shading, and one
 SDEdit~\cite{meng2022sdedit} step at $t{=}150$ under the colour prompt restores texture.
 \end{enumerate}
 
@@ -250,174 +245,168 @@ SDEdit~\cite{meng2022sdedit} step at $t{=}150$ under the colour prompt restores 
 \section{Experimental Setup}
 \label{sec:setup}
 
-\textbf{Training data (Method~M).} No images are needed: training uses only prompts and noises. There are 8 classes
+\subsubsection*{Training Data (Method~M)} Training needs no images, only prompts and noises: 8 classes
 (apple, banana, orange, dog, cat, car, bicycle, bird) with counts 1--10 in words (``\{count\} \{object\}''). High
-counts are sampled up to twice as often (weights 1 for $n\le4$ rising to 2 for $n\ge8$). Cup and sheep are held out
-for checkpoint selection.
+counts are sampled up to twice as often (weights 1 for $n{\le}4$ rising to 2 for $n{\ge}8$).
 
-\textbf{Benchmarks.} \emph{CoCoCount}~\cite{binyamin2025makeitcount} has 200 prompts over 20 COCO classes with
-counts $\{2,3,4,5,7,10\}$, e.g.\ ``A photo of five ties on the grass''. Of these, 39 are exact repeats, and with a
-shared seed a repeat gives the identical image. We therefore count each of the \textbf{161 distinct prompts} once (644
-images). Five of its classes (apple, car, cat, dog, bird) are among our training classes. The other 15 (118 prompts,
-472 images) form an \emph{unseen-class} split.
-\emph{D2D-style} sets are our reconstructions of the three D2D benchmarks~\cite{yoo2025d2d}, built from the paper's
-description because the official files are not public. Each has 400 prompts of the form ``a realistic photo of a
-scene with \dots'': Small (one object, $n{=}1$--10), Multi (two objects, 1--9 each; the sampler receives the total)
-and Large ($n{=}11$--20, outside the training range).
+\subsubsection*{Checkpoint Selection} We scored nine checkpoints \emph{before} any benchmark run by their mean OWLv2 error on separate seeds 200--207 for two
+training classes (apple, dog) and two held-out ones (cup, sheep), 320 images per checkpoint, and took the best: step
+1208, with error 2.34 against 3.40 for the prompt alone. The run was planned for 7000 updates and ended at 2180; later
+checkpoints scored between 2.43 and 3.26.
 
-\textbf{Protocol and metrics.} Every prompt is generated with seeds 0--3, using the same starting noise for the
-prompt-alone baseline ($z{=}\eps$) and for Method~M. The main counter is \textbf{YOLOv9}~\cite{wang2024yolov9}
-(\texttt{yolov9e}, confidence 0.25), which is independent of training. It counts boxes of the target COCO class,
-following the CoCoCount protocol. As a second, \emph{non-independent} counter we report OWLv2 with standard
-detection settings (threshold 0.3, NMS 0.5). We report exact accuracy (an image is correct only if every requested
-object has the right count; mean $\pm$ std over the 4 seeds), mean absolute error (MAE), bias (counted minus
-requested), and CLIP score~\cite{radford2021clip,hessel2021clipscore} (ViT-B/32) for image--text agreement. The
-significance tests are paired. For exact accuracy we use a two-sided sign test on images fixed vs.\ broken by the
-sampler. For the error we use a Wilcoxon signed-rank test on the per-image $|$error$|$. Both treat images as
-independent although the seeds of one prompt are related, so we also give 95\% bootstrap intervals over prompts. We do
-not correct for multiple comparisons.
+\subsubsection*{Benchmarks} CoCoCount~\cite{binyamin2025makeitcount} has 200 prompts over 20 COCO classes with counts
+$\{2,3,4,5,7,10\}$, e.g.\ ``A photo of five ties on the grass''. Of these, 39 are exact repeats, and with a shared seed
+a repeat gives the identical image. We therefore count each of the 161 distinct prompts once (644 images), as
+ATHENA~\cite{sepehri2026athena} does. Five of its classes (apple, car, cat, dog, bird) are among our training classes.
+The other 15 form an \emph{unseen-class} split. Cup and sheep are among these 15 but served for checkpoint selection, so
+we also report the 13 \emph{untouched} classes, which we used for neither purpose. \emph{D2D-style} sets are our
+reconstructions of the three D2D benchmarks~\cite{yoo2026d2d}, built from the paper's description because the official
+files are not public. Each has 400 prompts like ``a realistic photo of a scene with \dots'': Small (one object,
+$n{=}1$--10), Multi (two objects, 1--9 each; the sampler receives the total) and Large ($n{=}11$--20, outside the
+training range).
 
-\textbf{External baselines.} All use SDXL-Turbo at 512\,px and the same starting noise per seed.
+\subsubsection*{Protocol and Metrics} Every prompt is generated with seeds 0--3, using the same starting noise for the
+prompt-alone baseline ($z{=}\eps$) and for Method~M. The main counter is YOLOv9~\cite{wang2024yolov9}
+(\texttt{yolov9e}, confidence 0.25), which is used in neither training nor selection. It counts boxes of the target COCO
+class, following the CoCoCount protocol. As a second, \emph{non-independent} counter we report OWLv2 with standard
+detection settings (threshold 0.3, NMS 0.5). We measure count accuracy by exact accuracy (an image is correct only if
+every requested object has the right count), mean absolute error (MAE) and bias (counted minus requested; positive means
+over-counting). CLIP score~\cite{radford2021clip,hessel2021clipscore} (ViT-B/32) measures image--text agreement, not
+image quality.
+
+The significance tests are paired. For exact accuracy we use a two-sided sign test on images fixed vs.\ broken by the
+sampler. For the error we use a Wilcoxon signed-rank test on the per-image $|$error$|$. Both treat images as independent
+although the four seeds of a prompt are related. We therefore add 95\% bootstrap intervals over prompts and a sign-flip
+test that flips the four seeds of a prompt together. This test confirms every significant result of
+Table~\ref{tab:main}, and the two error reductions on the full benchmarks also survive a Holm correction over their
+eight YOLOv9 tests. Subsets chosen after seeing the results are marked as post hoc.
+
+\subsubsection*{External Baselines} All use SDXL-Turbo at 512\,px and the same starting noise per seed.
 \emph{ReNO}~\cite{eyring2024reno} runs with its official settings (one step, 50 iterations) but without its CLIP reward.
-\emph{D2D}~\cite{yoo2025d2d} has no public code, so we re-implemented it from the paper (one step, up to 200 iterations,
-OWLv2 critic). The optimiser, gradient clipping and two regulariser constants are not published, and we chose them on
-separate prompts. \emph{Best-of-$N$} (two steps) draws up to $N$ seeds, stops when OWLv2 reads the requested count and
-otherwise keeps the closest image. YOLOv9 scores every method and is never seen by any of them. Because of their cost,
-ReNO and D2D ran on 80 distinct CoCoCount prompts (fixed random order, seed 0).
+\emph{D2D}~\cite{yoo2026d2d} has a public repository without code, so we re-implemented it from the paper (one step, up
+to 200 iterations, OWLv2 critic). The optimiser type and the clipping threshold are not published, so we chose them on
+separate prompts. We used the simpler regulariser of the paper's ablation (53.9\% exact there, against 55.6\% with the
+full one). \emph{Best-of-$N$} (two steps) draws up to $N$ seeds, stops when OWLv2 reads the requested count and
+otherwise keeps the closest image. YOLOv9 scores every method. Because of their cost, ReNO and D2D ran on 80 distinct
+CoCoCount prompts (seed 0).
 
-\textbf{Checkpoint selection.} The training run lasted 2180 updates. We selected the checkpoint at step 1208
-\emph{before} any benchmark run, using the mean OWLv2 error on separate selection seeds 200--207 for apple, dog,
-cup and sheep (320 images; error 3.40 for the prompt alone, 2.34 for step 1208).
-
-\textbf{Implementation.} All code is in PyTorch~\cite{paszke2019pytorch} with \texttt{diffusers} and
-\texttt{transformers}. We use gradient checkpointing in the VAE and OWLv2. Method~M was trained on one RTX 5070 Ti
-(16\,GB). An update takes about 18\,s, so 1208 updates take about 6\,h. The synthetic study and the external
-baselines ran on one RTX 5060 (8\,GB). The test suite (CPU, tiny random models) checks the losses, gradient flow through the frozen U-Net and
-equivalence with the \texttt{diffusers} SD-Turbo pipeline.
+\subsubsection*{Implementation} The PyTorch~\cite{paszke2019pytorch} code uses \texttt{diffusers} and \texttt{transformers}, with gradient checkpointing in the U-Net, the VAE and OWLv2. Method~M was trained on one RTX 5070 Ti
+(16\,GB). An update takes about 18\,s, so 1208 updates take about 6\,h. The synthetic study and the external baselines
+ran on one RTX 5060 Laptop GPU (8\,GB). A CPU test suite checks the losses, the gradient flow through the frozen U-Net
+and equivalence with the \texttt{diffusers} SD-Turbo pipeline.
 
 % =====================================================================================================
 \section{Results}
 \label{sec:results}
 
-\subsection{Main benchmark results}
-Table~\ref{tab:main} gives the results with the independent YOLOv9 counter, and Table~\ref{tab:sig} gives the paired
-tests. On \textbf{CoCoCount}, Method~M lowers the mean error by 23\% (1.81$\to$1.39,
-$p{=}8.1{\times}10^{-5}$). The over-count bias almost disappears ($+1.02\to+0.21$), and the share of images within
-$\pm1$ rises from 65.5\% to 68.9\%. Exact accuracy rises from 34.8\% to 38.2\% (121 images fixed vs.\ 99 broken), but this
-gain is \emph{not} significant ($p{=}0.16$). The non-independent OWLv2 counter agrees (33.4\%$\to$37.7\%, $p{=}0.057$).
-On the \textbf{15 unseen classes} the error falls by a similar amount (1.94$\to$1.46, $p{=}1.7{\times}10^{-4}$; exact
-32.0\%$\to$36.7\%, $p{=}0.10$), so the sampler learned a class-agnostic edit rather than one tied to its 8 training
-classes.
-
-On \textbf{D2D-style Small} the error also falls (2.58$\to$2.23, $p{=}2.1{\times}10^{-4}$), but exact accuracy does
-not rise (28.1\%$\to$25.9\%, $p{=}0.08$). Sec.~\ref{sec:discussion} explains why. \textbf{Multi} (two objects) and
-\textbf{Large} ($n{=}11$--20) are outside the sampler's design and training range, and neither shows an effect.
-CLIP score changes by at most 0.3 on every benchmark, so image--text agreement is preserved.
-
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Benchmark results with the independent YOLOv9 counter (4 seeds per prompt; same starting noise in both
-rows). CoCoCount: 161 distinct prompts, except CLIP, which is over all 200 entries. Bold: MAE where the paired
-difference is significant ($p<0.05$, Table~\ref{tab:sig}).}
+\caption{Prompt Alone Versus Method~M on All Benchmarks}
 \label{tab:main}
-\setlength{\tabcolsep}{2.6pt}
-\small
-\begin{tabular}{llccccc}
-\toprule
-Benchmark & Row & Exact\,\% & MAE & Bias & MAE$_{n\ge7}$ & CLIP \\
-\midrule
-\multirow{2}{*}{CoCoCount} & prompt & 34.8{\scriptsize$\pm$1.9} & 1.81 & $+1.02$ & 3.74 & 32.64 \\
- & Method M & 38.2{\scriptsize$\pm$4.1} & \textbf{1.39} & $+0.21$ & 2.60 & 32.40 \\
-\midrule
-\multirow{2}{*}{D2D-Small} & prompt & 28.1{\scriptsize$\pm$4.5} & 2.58 & $+1.45$ & 4.36 & 31.47 \\
- & Method M & 25.9{\scriptsize$\pm$2.1} & \textbf{2.23} & $+0.59$ & 3.65 & 31.26 \\
-\midrule
-\multirow{2}{*}{D2D-Multi} & prompt & 3.1{\scriptsize$\pm$0.9} & 2.79 & $-0.16$ & 4.14 & 36.08 \\
- & Method M & 2.7{\scriptsize$\pm$0.4} & 2.75 & $-0.64$ & 4.20 & 35.81 \\
-\midrule
-\multirow{2}{*}{D2D-Large} & prompt & 4.1{\scriptsize$\pm$0.8} & 6.82 & $-0.86$ & -- & 32.28 \\
- & Method M & 3.7{\scriptsize$\pm$1.0} & 6.76 & $-2.96$ & -- & 32.00 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\caption{Paired significance. ``Fixed/broken'': images that Method~M makes exact / no longer exact. $p$ (exact):
-two-sided sign test; $p$ (error): Wilcoxon signed-rank on per-image $|$error$|$; $\Delta$MAE: 95\% bootstrap interval
-over prompts.}
-\label{tab:sig}
-\setlength{\tabcolsep}{1.9pt}
+\setlength{\tabcolsep}{3.7pt}
 \footnotesize
-\begin{tabular}{llcccc}
+\begin{tabular}{@{}lrcclrcclrcc@{}}
 \toprule
-Benchmark & Counter & Fixed/broken & $p$ (exact) & $p$ (error) & $\Delta$MAE \\
+ & & \multicolumn{4}{c}{Exact accuracy (\%)} & \multicolumn{4}{c}{MAE (objects)} & \multicolumn{2}{c}{Bias (objects)}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-12}
+Set & Images & Prompt & Ours & $\Delta$ [95\% interval] & $p$ & Prompt & Ours & $\Delta$ [95\% interval] & $p$ & Prompt & Ours\\
 \midrule
-CoCoCount & YOLOv9 & 121 / 99 & 0.16 & $8.1{\times}10^{-5}$ & $[-0.68,-0.17]$ \\
-CoCoCount & OWLv2$^\dagger$ & 115 / 87 & 0.057 & $2.0{\times}10^{-3}$ & $[-0.61,-0.03]$ \\
-D2D-Small & YOLOv9 & 171 / 206 & 0.080 & $2.1{\times}10^{-4}$ & $[-0.53,-0.17]$ \\
-D2D-Small & OWLv2$^\dagger$ & 143 / 206 & 0.001 & $5.5{\times}10^{-3}$ & $[-0.53,-0.10]$ \\
-D2D-Multi & YOLOv9 & 33 / 39 & 0.56 & 0.71 & $[-0.13,+0.06]$ \\
-D2D-Large & YOLOv9 & 55 / 61 & 0.64 & 0.47 & $[-0.35,+0.25]$ \\
+\multicolumn{12}{@{}l}{\emph{YOLOv9: independent of training and selection}}\\
+CoCoCount, all 161 prompts & 644 & 34.8 & 38.2 & $+3.4$ $[-1.6,+8.4]$ & 0.16 & 1.81 & 1.39 & $\mathbf{-0.42}$ $[-0.68,-0.18]$ & $<$0.001 & $+1.02$ & $+0.21$\\
+\quad 15 classes not in training & 472 & 32.0 & 36.7 & $+4.7$ $[-0.8,+10.2]$ & 0.10 & 1.94 & 1.46 & $\mathbf{-0.49}$ $[-0.82,-0.19]$ & $<$0.001 & $+1.03$ & $+0.12$\\
+\quad 13 untouched classes & 420 & 31.7 & 36.2 & $+4.5$ $[-1.4,+10.5]$ & 0.13 & 1.97 & 1.46 & $\mathbf{-0.51}$ $[-0.87,-0.18]$ & $<$0.001 & $+1.09$ & $+0.17$\\
+\quad 5 training classes & 172 & 42.4 & 42.4 & $\phantom{+}0.0$ $[-10.5,+9.9]$ & 1.0 & 1.43 & 1.21 & $-0.22$ $[-0.59,+0.12]$ & 0.20 & $+1.00$ & $+0.47$\\
+\quad $n{\le}4$ (post hoc) & 340 & 52.6 & 51.2 & $-1.5$ $[-8.8,+5.9]$ & 0.73 & 0.73 & 0.77 & $+0.04$ $[-0.09,+0.18]$ & 0.69 & $+0.41$ & $+0.28$\\
+\quad $n{\ge}5$ (post hoc) & 304 & 14.8 & 23.7 & $\mathbf{+8.9}$ $[+2.6,+14.8]$ & 0.006 & 3.02 & 2.09 & $\mathbf{-0.93}$ $[-1.43,-0.46]$ & $<$0.001 & $+1.69$ & $+0.14$\\
+D2D-style Small & 1600 & 28.1 & 25.9 & $-2.2$ $[-4.8,+0.4]$ & 0.08 & 2.58 & 2.23 & $\mathbf{-0.35}$ $[-0.54,-0.17]$ & $<$0.001 & $+1.45$ & $+0.59$\\
+D2D-style Multi & 1600 & 3.1 & 2.7 & $-0.4$ $[-1.6,+0.8]$ & 0.56 & 2.79 & 2.75 & $-0.04$ $[-0.13,+0.05]$ & 0.71 & $-0.16$ & $-0.64$\\
+D2D-style Large & 1600 & 4.1 & 3.7 & $-0.4$ $[-1.7,+0.9]$ & 0.64 & 6.82 & 6.76 & $-0.06$ $[-0.36,+0.24]$ & 0.47 & $-0.86$ & $-2.96$\\
+\midrule
+\multicolumn{12}{@{}l}{\emph{OWLv2: same weights as the training critic, so not independent}}\\
+CoCoCount, all 161 prompts & 644 & 33.4 & 37.7 & $+4.3$ $[0.0,+8.7]$ & 0.057 & 2.23 & 1.91 & $\mathbf{-0.32}$ $[-0.61,-0.04]$ & 0.002 & $+1.77$ & $+1.23$\\
+D2D-style Small & 1600 & 26.4 & 22.5 & $\mathbf{-3.9}$ $[-6.3,-1.6]$ & 0.001 & 3.65 & 3.34 & $\mathbf{-0.31}$ $[-0.53,-0.10]$ & 0.006 & $+2.73$ & $+2.16$\\
 \bottomrule
-\multicolumn{6}{l}{\footnotesize $^\dagger$Same weights as the training critic, so not independent.}
 \end{tabular}
-\end{table}
+\tabnotes{Same prompts and starting noises, four seeds; for Multi, the error is per object. $\Delta$: Method~M (ours) minus prompt alone, with a 95\% bootstrap
+interval over prompts. $p$: sign test for exact accuracy, Wilcoxon signed-rank test for the mean absolute error (MAE).
+Bold: $p{<}0.05$ and the interval excludes zero.}
+\end{table*}
 
-\textbf{Error by count.} Fig.~\ref{fig:percount} shows that the gain is concentrated at high counts, where the prompt
-alone overshoots most. On CoCoCount the error at $n{=}5$ falls from 1.63 to 1.09, at $n{=}7$ from 2.87 to 1.70, and at $n{=}10$ from 4.61
-to 3.51. At $n{=}2$ and $n{=}4$ it is almost unchanged, and at $n{=}3$ it is slightly higher (0.67$\to$0.85).
+\subsection{Main Benchmark Results}
+\label{sec:bench}
+Table~\ref{tab:main} gives all paired comparisons. On CoCoCount, Method~M lowers the mean error by 23\% (1.81$\to$1.39,
+$p{<}0.001$). The mean bias falls from $+1.02$ to $+0.21$: extra objects fall from 1.41 to 0.80 per image, but missing
+ones rise from 0.39 to 0.59. Exact accuracy rises from 34.8\% to 38.2\% (121 images fixed vs.\ 99 broken), but this gain
+is \emph{not} significant ($p{=}0.16$). The non-independent OWLv2 counter agrees on the direction. On the 15 classes not
+in training the error falls by a similar amount (1.94$\to$1.46), also without the two selection classes (1.97$\to$1.46).
+On the five training classes the drop is smaller and not significant (1.43$\to$1.21). The gain thus does not depend on
+training on a class, as one would expect from a sampler that never sees it.
+
+On D2D-style Small the error also falls (2.58$\to$2.23), but exact accuracy does not rise: it drops from 28.1\%
+to 25.9\% ($p{=}0.08$), and by the OWLv2 counter the drop is significant. Section~\ref{sec:discussion} explains why.
+Multi (two objects) and Large ($n{=}11$--20) are outside the sampler's design and training range. The
+edit still removes objects there, but neither error nor accuracy changes significantly. CLIP score falls slightly on
+every benchmark (32.64$\to$32.40 on all 200 CoCoCount entries; 31.47$\to$31.26, 36.08$\to$35.81 and 32.28$\to$32.00 on
+Small, Multi and Large), so image--text agreement barely changes.
+
+\subsubsection*{Error by Count} Fig.~\ref{fig:percount} shows that the gain is concentrated at high counts, where the prompt
+alone overshoots most. On CoCoCount the error at $n{=}5$ falls from 1.63 to 1.09, at $n{=}7$ from 2.87 to 1.70, and at
+$n{=}10$ from 4.61 to 3.51. Split after the fact, the prompts with $n{\ge}5$ improve in both error and exact accuracy
+(14.8\%$\to$23.7\%, 58 images fixed vs.\ 31 broken), while those with $n{\le}4$ do not change.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/per_count_error.pdf}
-  \caption{Mean $|$error$|$ per requested count (YOLOv9). Method~M helps most at high counts, where the prompt alone
-  overshoots.}
+  \caption{Mean $|$error$|$ per requested count (YOLOv9), with 95\% bootstrap intervals over prompts. Method~M helps most
+  at high counts, where the prompt alone overshoots.}
   \label{fig:percount}
 \end{figure}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/cococount_examples.png}
-  \caption{CoCoCount prompts, same seed. Top: prompt alone; bottom: Method~M; counts by YOLOv9, which was never used
-  in training. The prompt alone tiles the frame with a crowd. Method~M draws fewer, larger objects in a composed
-  scene. These are picked examples: Method~M is exact and the prompt is off by 3 or more in 30 of the 644 CoCoCount
-  images.}
+  \includegraphics{figures/cococount_examples.pdf}
+  \caption{CoCoCount prompts (``A photo of \dots''), same seed in each column; counts by YOLOv9, which was never used
+  in training. Picked examples: Method~M is exact and the prompt is off by 3 or more in 30 of the 644 CoCoCount
+  images; the reverse holds in 16.}
   \label{fig:examples}
 \end{figure*}
 
-\textbf{Qualitative results.} Fig.~\ref{fig:examples} shows the typical change. The prompt alone fills the frame
-with a tiled crowd (19 donuts for ``ten''). Method~M yields fewer, larger objects in a natural composition, with the
-style and setting kept. A blind human count of 64 shuffled images from the development phase (prompt vs.\ sampler,
-$n\in\{3,7,9,10\}$) agreed with OWLv2 on 56 of 64 images (mean $|$difference$|$ 0.22). By human count, the
-sampler's error fell from 3.97 to 1.78 on those images, so the gains are not detector artefacts.
+\subsubsection*{Qualitative Results} Fig.~\ref{fig:examples} shows the typical change. The prompt alone fills the frame with a
+tiled crowd (19 donuts for ``ten''). Method~M yields fewer, larger objects in a compact composition. Settings named in
+the prompt are kept (the grass), but four of the six backgrounds turn plain white. Moment matching does not prevent
+this, and no count metric shows it. During development, one of us blindly counted 64 shuffled images of apples from the
+prompt alone and from an earlier sampler. The count agreed with OWLv2 on 56 of them, and by human count that sampler's
+error fell from 3.97 to 1.78. This supports OWLv2 as a critic for coarse-band edits; it is not a human evaluation of the
+final model.
 
-\subsection{Comparison with other count-correction methods}
+\subsubsection*{The Trained Edit Ignores the Count} We computed the sampler's edit for 256 noises and counts from 1 to 20. It is identical for every count, and 92\% of its energy is one fixed pattern: three of four noise channels are lowered in the centre and raised at the border, the fourth the other way round. This fits the compact scenes of Fig.~\ref{fig:examples}. The weights that carry the count shrank to about $10^{-4}$. The likely
+cause is the weight decay: where the loss gives almost no gradient, RMSprop scales this term up to full steps. Method~M
+is thus nearly a fixed noise offset; only the prompt carries the count.
+
+\subsection{Comparison With Other Count-Correction Methods}
 \label{sec:external}
-Table~\ref{tab:ext} compares Method~M with the external baselines on the same generator, prompts and noises.
-Fig.~\ref{fig:compare} shows examples.
+Table~\ref{tab:ext} and Fig.~\ref{fig:compare} compare methods on the same generator, prompts and noises.
 
-\textbf{Per-image optimisers.} On the 80 shared prompts, Method~M reaches 40.0\% exact and MAE 1.44. ReNO reaches 40.0\%
+\subsubsection*{Per-Image Optimisers} On 80 shared prompts, Method~M reaches 40.0\% exact and MAE 1.44. ReNO reaches 40.0\%
 and 1.21, and our D2D 47.5\% and 1.48. No difference between Method~M and either optimiser is significant (exact:
 $p{=}1.0$ and $0.34$; error: $p{=}0.48$ and $0.77$). With 80 images only large differences would show, so this is not
-evidence that the methods are equal. The cost does differ: both optimisers need more than a minute per image on our GPU,
-while Method~M needs one extra pass of a 1\,M-parameter network.
+evidence that the methods are equal. Against its own base model, each of the three lowers the error (ReNO 2.05$\to$1.21,
+D2D 2.05$\to$1.48, Method~M 2.06$\to$1.44; all $p{<}0.04$), but only D2D also raises exact accuracy significantly
+($p{=}0.02$; ReNO $p{=}0.24$, Method~M $p{=}0.54$). The cost also differs: both optimisers need over a minute per image
+on our laptop GPU, while Method~M adds one small network pass to a sub-second render.
 
-\textbf{Best-of-$N$.} This simple baseline is the strongest one we measured. Over all 644 images, best-of-2 already
+\subsubsection*{Best-of-$N$} This simple baseline is the strongest one we measured. Over all 644 images, best-of-2 already
 beats Method~M in exact accuracy (45.0\% vs.\ 38.2\%, $p{=}0.003$) with similar error ($p{=}0.19$). Best-of-4 is better
-in both (55.0\%, MAE 1.01, both $p{<}10^{-9}$), and best-of-16 reaches 64.3\%. Because it stops early, it renders
-only 1.7, 2.5 and 5.2 images on average for $N{=}2$, 4 and 16. It does need a detector at inference, and counting must be
-possible for the object. Method~M is therefore attractive only when a single generation without a detector is
-required. The two ideas can be combined, since Method~M could supply the candidates. We have not measured this.
+in both (55.0\%, MAE 1.01, both $p{<}10^{-9}$), and best-of-16 reaches 64.3\%. Because it stops early, it renders only
+1.7, 2.5 and 5.2 images on average for $N{=}2$, 4 and 16. It needs a detector at inference that can count the object.
+Method~M is therefore attractive only when a single generation without a detector is needed.
 
 \begin{table}[t]
 \centering
-\caption{Methods run by us on CoCoCount (SDXL-Turbo, 512\,px, YOLOv9 counter, shared starting noise). Left: 161 distinct
-prompts $\times$ 4 seeds. Right: the 80-prompt subset, seed 0. Time per image on an RTX 5060 Laptop GPU, including OWLv2
-counting for best-of-$N$.}
+\caption{Methods Run by Us on CoCoCount}
 \label{tab:ext}
-\setlength{\tabcolsep}{2.3pt}
-\small
+\setlength{\tabcolsep}{2.4pt}
+\footnotesize
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{2}{c}{161$\times$4} & \multicolumn{2}{c}{80$\times$1} & \\
@@ -425,114 +414,136 @@ counting for best-of-$N$.}
 Method & Exact\,\% & MAE & Exact\,\% & MAE & Time (s) \\
 \midrule
 Prompt alone, 1 step & 32.6 & 1.78 & 32.5 & 2.05 & -- \\
-Prompt alone, 2 steps & 34.8 & 1.81 & 35.0 & 2.06 & --$^a$ \\
-Method M (ours) & 38.2 & 1.39 & 40.0 & 1.44 & --$^a$ \\
+Prompt alone, 2 steps & 34.8 & 1.81 & 35.0 & 2.06 & $<$0.6$^a$ \\
+Method M (ours), 2 steps & 38.2 & 1.39 & 40.0 & 1.44 & $<$0.6$^a$ \\
 \midrule
-ReNO (no CLIP reward) & -- & -- & 40.0 & 1.21 & 83 \\
-D2D (re-implemented) & -- & -- & 47.5 & 1.48 & 83--123$^b$ \\
+ReNO (no CLIP reward), 1 step & -- & -- & 40.0 & 1.21 & 83 \\
+D2D (re-implemented), 1 step & -- & -- & 47.5 & 1.48 & 83--123$^b$ \\
 \midrule
 Best-of-2 & 45.0 & 1.35 & 43.8 & 1.64 & 1.0 \\
 Best-of-4 & 55.0 & 1.01 & 55.0 & 1.11 & 1.5 \\
+Best-of-8 & 61.0 & 0.85 & 60.0 & 1.05 & 2.2 \\
 Best-of-16 & \textbf{64.3} & \textbf{0.81} & \textbf{65.0} & \textbf{0.98} & 3.1 \\
 \bottomrule
-\multicolumn{6}{l}{\footnotesize $^a$0.11\,s on an RTX 5070 Ti; not timed on this GPU.}\\
-\multicolumn{6}{l}{\footnotesize $^b$Measured mean 123\,s; about 83\,s estimated after a speed-up.}
 \end{tabular}
+\tabnotes{SDXL-Turbo at 512\,px, YOLOv9 counts, shared starting noises. Left: 161 prompts $\times$ 4 seeds. Right: 80 prompts,
+seed 0. Time per image on an RTX 5060 Laptop GPU, with OWLv2 counting for best-of-$N$. $^a$Bound: a render plus one OWLv2 count takes 0.59\,s here, and these rows need no count. On an RTX 5070 Ti both take
+0.11\,s. $^b$Measured mean 123\,s; about 83\,s estimated after a speed-up.}
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/method_comparison.jpg}
-  \caption{The four prompts of Fig.~6 in Make It Count~\cite{binyamin2025makeitcount}. Left block: images published in that
-  paper, selected by its authors (CC BY 4.0; cropped and resized). Right block: our runs with seed 0, not selected.
-  Method~M thins the crowd of birds but is exact by YOLOv9 only for the cows (6, 8, 13 and 5 objects from top to bottom), where
-  OWLv2 reads 8.}
+  \includegraphics{figures/method_comparison.pdf}
+  \caption{The four prompts of Fig.~5 in Make It Count~\cite{binyamin2025makeitcount}. Left block: that method and the baselines shown there, images from its arXiv version (2406.10210, CC BY 4.0; cropped and resized), selected by its authors (*: on Make It Count's layout). Right block: our runs with seed 0, not selected, with their YOLOv9 counts (bold: exact). Method~M thins the crowd of birds and is exact only for the cows, where OWLv2 reads 8 (YOLOv9 read 6 in the benchmark run). Counters also fail in crowds: YOLOv9 reads 7 backpacks where many more are visible.}
   \label{fig:compare}
 \end{figure*}
 
-\textbf{Published numbers.} Table~\ref{tab:mic} lists results from other papers. Counters, base models, resolutions and
-GPUs differ, so only the gain over each paper's own base model is informative. Make It Count gains 22 points on SDXL and
-D2D gains 28 on SDXL-Turbo, against about 3 for Method~M. D2D's published accuracy is higher than that of our
-re-implementation, which may therefore understate it. D2D's own best-of-$N$ row is also close to D2D itself, in line with
-our finding.
+\subsubsection*{Published Numbers} Table~\ref{tab:mic} lists results from other papers. Counters, base models, resolutions and
+GPUs differ, so only the gain over each paper's own base model is informative. Method~M gains about 3 points where the
+per-image methods gain 15 to 28. D2D's published gain is larger than that of our re-implementation (15 points over its
+one-step base on the 80 prompts), which may therefore understate it.
 
 \begin{table}[t]
 \centering
-\caption{Published CoCoCount results. Counter: Y = YOLOv9, C = CountGD. The time is the one stated in the source.}
+\caption{Published CoCoCount Results Next to Ours}
 \label{tab:mic}
-\setlength{\tabcolsep}{2.3pt}
-\small
-\begin{tabular}{llccc}
+\setlength{\tabcolsep}{1.9pt}
+\footnotesize
+\begin{tabular}{@{}llcccc@{}}
 \toprule
-Method & Base model & Counter & Exact\,\% & Time (s) \\
+Method & Base model & Ctr. & Exact\,\% & Gain & Time (s) \\
 \midrule
-Prompt alone~\cite{binyamin2025makeitcount} & SDXL & Y & 28 & 8 \\
-Make It Count~\cite{binyamin2025makeitcount} & SDXL & Y & 50 & 36 \\
-ATHENA-Adaptive~\cite{sepehri2026athena} & SDXL & --$^a$ & 54.0 & 19.4 \\
+Make It Count~\cite{binyamin2025makeitcount} & SDXL & Y & 28$\,\to\,$50 & 22 & 8$\,\to\,$36 \\
+ATHENA-Adaptive~\cite{sepehri2026athena} & SDXL & --$^a$ & 31.7$\,\to\,$54.0 & 22 & 9.4$\,\to\,$19.4 \\
+ReNO, from~\cite{yoo2026d2d} & SDXL-Turbo & C & 27.4$\,\to\,$41.9 & 15 & -- \\
+D2D (YOLO-Count)~\cite{yoo2026d2d} & SDXL-Turbo & C & 27.4$\,\to\,$44.4 & 17 & -- \\
+D2D (OWLv2)~\cite{yoo2026d2d} & SDXL-Turbo & C & 27.4$\,\to\,$55.6 & 28 & 0.16$\,\to\,$19.4 \\
 \midrule
-Prompt alone~\cite{yoo2025d2d} & SDXL-Turbo & C & 27.4 & 0.16 \\
-ReNO~\cite{yoo2025d2d} & SDXL-Turbo & C & 41.9 & -- \\
-YOLO-Count~\cite{yoo2025d2d} & SDXL-Turbo & C & 44.4 & -- \\
-D2D (OWLv2)~\cite{yoo2025d2d} & SDXL-Turbo & C & 55.6 & 19.4 \\
-Best-of-45, seed 0~\cite{yoo2025d2d} & SDXL-Turbo & C & 54.0 & 22 \\
+Method M (ours) & SDXL-Turbo & Y & 34.8$\,\to\,$38.2 & 3 & both ${<}0.6$ \\
+Best-of-4 (run by us) & SDXL-Turbo & Y & 34.8$\,\to\,$55.0 & 20 & $<$0.6$\,\to\,$1.5 \\
 \bottomrule
-\multicolumn{5}{l}{\footnotesize $^a$See~\cite{sepehri2026athena}; hyperparameters were tuned on CoCoCount.}
 \end{tabular}
+\tabnotes{Exact accuracy and time per image: base model $\to$ method, as stated in the source. Ctr.: counter, Y for YOLOv9 and C
+for CountGD~\cite{amini2024countgd}. Our times are those of Table~\ref{tab:ext}. $^a$Not stated for the final images; hyperparameters were tuned on CoCoCount.}
 \end{table}
 
-\subsection{Controlled study on synthetic shapes}
+\subsection{Controlled Study on Synthetic Shapes}
 \label{sec:synthetic}
-Table~\ref{tab:syn} summarises the pipeline of Sec.~\ref{sec:silmethod}. The setting has 12 colour$\times$shape cells
-(6 colours $\times$ cross/triangle), a held-out seed bank (8 seeds $\times$ counts 1--10 per cell, never used for
-training or tuning) and OWLv2 as the primary counter. Comparisons are paired over (cell, seed, count) with 95\%
-bootstrap intervals. The prompt alone overdraws by 3.5 objects on average. A per-cell distilled sampler roughly
-halves the error, but it must be fitted per cell and a shared sampler does not transfer to unseen cells. Separating
-layout from colour removes this limit. One silhouette sampler serves all colours and both shapes, and with the count
-check it reaches \textbf{MAE 0.42 and 73\% exact} over all 12 cells (gain +3.56 objects, 95\% CI [+3.33, +3.80]).
-Seven of the 12 cells were never used to train the sampler or choose its references. CLIP similarity is unchanged
-(30.7 vs.\ $\sim$30.5).
+Table~\ref{tab:syn} summarises the pipeline of Section~\ref{sec:silmethod}. The setting has 12 colour$\times$shape cells
+(6 colours $\times$ cross/triangle), a held-out seed bank (8 seeds $\times$ counts 1--10 per cell) and OWLv2 (threshold
+0.1) as the primary counter. Comparisons are paired over (cell, seed, count); gains are drops in absolute error, with
+95\% bootstrap intervals. The bank served neither training nor reference choice, but the pipeline variants were compared
+on it, so the best row may be slightly optimistic. The prompt alone overdraws by 3.4 objects on average and is worse
+than always drawing five (3.98 vs.\ 2.50).
 
-Two ablations show that both parts are needed. Plain rejection sampling with the same counter and the same budget
-of six tries, but no $\dphi$, reaches only MAE 1.02 on the five-cell subset, against 0.48 with $\dphi$ (gain
-+0.54 [+0.38, +0.70]). One $\dphi$ sample (0.80) is already better than six prompt-only tries. Running the same check
-directly on coloured images is worse by 0.32 [0.13, 0.52], because shading and touching shapes split or merge colour
-blobs. On black silhouettes the counter is reliable enough to act as a verifier. Fig.~\ref{fig:sil} shows examples.
+A distilled sampler per cell cuts the error by about two thirds, but it must be fitted per cell: a shared one gave no
+significant gain on unseen colour$\times$shape cells ($+0.25$ $[-0.16,+0.65]$). Separating layout from colour removes
+this limit for colours. One silhouette sampler serves all colours and both shapes, and with the count check it reaches
+an MAE of 0.42 and 73\% exact over all 12 cells (gain $+3.56$ objects $[+3.33,+3.80]$) at about the same CLIP score
+(30.7 vs.\ about 30.5). Training uses only black silhouettes, so new colours need no training: on five coloured cells
+not used to develop this pipeline, the per-shape version cut the error from 4.22 to 0.57 (gain $+3.65$ $[+3.26,+4.03]$).
+Fig.~\ref{fig:sil} shows examples.
+
+Ablations show that the sampler, the check and the silhouettes each help. Without $\dphi$, the same counter and the same
+budget of six tries reach only MAE 1.02 on the five-cell subset, against 0.48 with $\dphi$ (gain $+0.54$
+$[+0.38,+0.70]$). Without the check, one $\dphi$ sample reaches 0.80, already better than six prompt-only tries. The same
+check on coloured images (three cells, per-cell samplers) is worse by 0.32 $[0.13,0.52]$, because shading and touching
+shapes split or merge colour blobs.
 
 \begin{table}[t]
 \centering
-\caption{Synthetic shapes, SD-Turbo, OWLv2 counter on held-out seeds. Upper block: the 5-cell subset where every
-arm was run (400 pairs). Lower block: all 12 cells (960 pairs).}
+\caption{Synthetic Shapes: Count Error on Held-Out Seeds}
 \label{tab:syn}
-\setlength{\tabcolsep}{4pt}
-\small
+\setlength{\tabcolsep}{3pt}
+\footnotesize
 \begin{tabular}{lcc}
 \toprule
 Arm & MAE & Exact\,\% \\
 \midrule
 Prompt alone (5 cells) & 3.62 & 20 \\
-Prompt + rejection sampling, $\le$6 tries & 1.02 & 45 \\
-Per-cell $\dphi$ (distilled, routed) & 1.16 & 44 \\
+Silhouettes, no $\dphi$, 1 try $\to$ colour-in & 2.54 & 28 \\
+Silhouettes, no $\dphi$, count check ($\le$6 tries) $\to$ colour-in & 1.02 & 45 \\
+Per-cell $\dphi$ on coloured shapes (distilled, routed) & 1.16 & 44 \\
 Silhouette $\dphi$ $\to$ colour-in & 0.80 & 54 \\
 Silhouette $\dphi$ + count check $\to$ colour-in & \textbf{0.48} & \textbf{69} \\
 \midrule
 Prompt alone (12 cells) & 3.98 & 18 \\
 Per-shape silhouette $\dphi$ + check, pool 128 & 0.56 & 65 \\
 One joint $\dphi$ + check, pool 128 & 0.56 & 67 \\
-\textbf{One joint $\dphi$ + check, pool 256} & \textbf{0.42} & \textbf{73} \\
+One joint $\dphi$ + check, pool 256 & \textbf{0.42} & \textbf{73} \\
 \bottomrule
 \end{tabular}
+\tabnotes{SD-Turbo with OWLv2 counts. Upper block: the 5 cells where every arm was run (400 pairs). Lower block: all 12 cells
+(960 pairs). Row 2 was repainted at $t{=}300$, the other silhouette rows at $t{=}150$.}
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.82\textwidth]{figures/silhouette_joint256_grid.png}
-  \caption{Synthetic study: each pair of rows is one seed at $n{=}1\ldots10$ (left to right), prompt alone (upper)
-  vs.\ the joint silhouette sampler with count check and colour-in (lower). The prompt alone overshoots at almost every
-  count; the pipeline tracks the requested number across colours and both shapes.}
+  \includegraphics{figures/silhouette_grid.pdf}
+  \caption{Synthetic study: two of the 12 coloured cells, one seed each. The prompt alone
+  overshoots at almost every count. The pipeline (joint silhouette sampler, count check, colour-in) tracks the requested
+  number, but some triangles come out as other polygons and the yellow darkens.}
   \label{fig:sil}
 \end{figure*}
 
-\subsection{Development study: what made Method~M work}
+\subsubsection*{Count Without a Number in the Prompt} In a stricter test the prompt names no number and is identical for every
+target, so any dependence on $n$ must come from the noise. One distilled sampler per cell was tested on targets 10--28
+(ten cells, 800 held-out images). Its error is 3.07 objects, against 7.41 for the untouched noise, 5.00 for a constant
+guess and 10.19 for untouched noise with the number in the prompt, which overdraws by 7.7 objects (gain over that prompt
+$+7.12$ $[+6.56,+7.69]$). The noise alone can therefore carry the count. The price is diversity across seeds, which
+falls to 45\%.
+
+\subsubsection*{Count Losses That Failed} The first methods of this line read the count from self-attention
+spectra (A), a density counter (B), cross-attention peaks (C) or the Euler characteristic (D). A was too weak in a
+pre-check, and the others destroyed the images (B: all empty; C: 0.19 objects per image). A persistence loss in the
+spirit of~\cite{gupta2025topodiffusionnet} drives the $n$ longest $\beta_0$ bars of a soft silhouette mask to 1 and the
+others to 0. It measures the count well (within 0.25 of the component counter), but 600 fine-tuning steps with it raised
+the OWLv2 error on black crosses from 0.72 to 1.16 or more. Seven policy-gradient runs on a detector reward failed as
+well. One reason may be that gradient descent finds directions that the generator does not denoise away. Learned
+additive edits with a root mean square of 0.08 already emptied 17\% of the images and \emph{random} ones of 0.30 only
+3\%, while slerp moves of 1.1, which keep the norm of the noise, change the count without such damage.
+
+\subsection{Development Study: How We Arrived at Method~M}
 \label{sec:dev}
 We arrived at Method~M through about 40 logged runs. Table~\ref{tab:dev} condenses the decisive ones. Most use an
 \emph{overfit test}: 8 fixed seeds $\times$ ``one apple''\dots``ten apples'' (80 cases), plus the same prompts on 8
@@ -540,108 +551,126 @@ unseen seeds, counted by OWLv2.
 
 \begin{table}[t]
 \centering
-\caption{Development findings (OWLv2 counts; overfit test unless noted). ``Unseen'' = 8 seeds not used in training.}
+\caption{Development Findings}
 \label{tab:dev}
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{5pt}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{5.55cm}@{}}
 \toprule
 Experiment & Outcome \\
 \midrule
-Make It Count's attention count as loss & gamed: fragments and stems counted as objects \\
-Noun-only prompt (``apples'') & wall of 19--27 objects; sampler ignores $n$ \\
-Count in prompt, per-seed coarse edit & 40\%$\to$71\% exact (48 cases): band can set the count \\
-Fresh noise every step & no learning in 835 updates \\
-Fixed 8 seeds (conv, AdamW) & 20$\to$33/80; unseen 14$\to$25/80, MAE 2.94$\to$1.46 \\
-Edit 32$\times$32 / 64$\times$64 bands & OWLv2 ``solves'' 13/14, but hits are fake by eye \\
-Patch / hybrid / MoE transformers (up to 8\,M) & $\le$31/80; ignore $n$ or no better than conv \\
-Per-seed optimisation ceiling & 55/80 (sampler best: 23--33/80) \\
-EMA + cosine LR decay & steadier but high-$n$ fix lost (unseen MAE 2.58) \\
-AdamW vs.\ RMSprop, 16 img/update & unseen MAE 2.73 vs.\ 1.72 (no momentum helps) \\
-EOT: 8 random views per gradient & two estimates agree only at cos 0.14 \\
+Make It Count's attention count as loss & gamed: fragments and stems counted as objects \\ \addlinespace[1.6pt]
+Noun-only prompt (``apples'') & wall of 19--27 objects; sampler ignores $n$ \\ \addlinespace[1.6pt]
+Count in prompt, per-seed coarse edit & 40\%$\to$71\% exact (48 cases): band can set the count \\ \addlinespace[1.6pt]
+Fresh noise every step, 20 classes & no learning in 835 updates \\ \addlinespace[1.6pt]
+Fixed 8 seeds (conv, AdamW) & 20$\to$33/80; unseen 14$\to$25/80, MAE 2.94$\to$1.46 \\ \addlinespace[1.6pt]
+Per-seed edit of one band, 14 hard cases & $16{\times}16$: 6 solved, genuine by eye; $32{\times}32$: 4, some faked;
+$64{\times}64$: 13, mostly fakes \\ \addlinespace[1.6pt]
+Transformer and hybrid samplers (up to 8\,M) & $\le$31/80; ignore $n$ or no better than conv \\ \addlinespace[1.6pt]
+
+Weight averaging and learning-rate decay & steadier, high $n$ never learned (unseen MAE 2.58, 2.14); same for the raw weights \\ \addlinespace[1.6pt]
+Momentum, 16 images per update & unseen MAE 2.73 with (AdamW); 1.72, 2.08 (RMSprop) and 2.03 (AdamW, $\beta_1{=}0$) without \\ \addlinespace[1.6pt]
+Gradient averaged over 8 random views & two estimates agree only at cos 0.14 \\
 \bottomrule
 \end{tabular}
+\tabnotes{OWLv2 counts, overfit test unless noted. Averaging and momentum rows: means over a run's checkpoints; fixed-seed row: one checkpoint.}
 \end{table}
 
-Four lessons stand out. (1) \textbf{The attention signal is not grounded.} A differentiable version of Make It
-Count's instance count was fooled at once. The original specification's attention-based Methods A (spectral count on
-self-attention) and C (cross-attention peaks), and a density-counter method B, also failed or collapsed the image in
-the synthetic setting. A learned perturbation of normalised size 0.08 already emptied 17\% of the images, whereas a
-\emph{random} perturbation of size 0.30 left them intact. Gradient descent finds the thin subspace that the
-generator does not denoise away. (2) \textbf{Only the coarse band gives genuine edits.} Finer bands act as a
+Four lessons stand out. (1) \emph{The attention signal is not grounded.} A differentiable version of Make It Count's
+instance count was fooled at once. (2) \emph{Only the coarse band gave genuine edits.} Finer bands acted as a
 detector-fooling channel, with texture tricks such as jack-o'-lantern apples or grids of tiny dog pictures. (3)
-\textbf{Simple convolutions win.} Ten transformer variants either took shortcuts (one edit for every $n$) or matched
-the 1.1\,M conv at 8\,M parameters, and their gaps were within run-to-run noise ($\pm7/80$ exact). (4) \textbf{The
-optimiser must not average.} Removing momentum matters most: AdamW with $\beta_1{=}0$ matches RMSprop.
+\emph{Simple convolutions were enough.} Nine transformer or hybrid variants (up to 8\,M parameters) did no better than
+the 1.1\,M conv. Most took shortcuts (one edit for every $n$, as the final model does too); the best were within
+run-to-run noise ($\pm7/80$ exact). (4) \emph{Momentum seems to hurt.} At 16 images per update, all three runs without
+it did better.
 
-\subsection{Why learning plateaus: gradient roughness}
+\subsection{Why Learning Plateaus: Gradient Roughness}
 \label{sec:grad}
-Per-seed optimisation solves 55 of 80 overfit cases, while the best sampler reaches 23--33. Allowing a free,
-unconstrained band raises the ceiling only to 57, so the constraints are not the bottleneck; amortisation is. We
-measured the count gradient at the sampler's output. It is deterministic (repeat cosine 1.00), but after a move of
-$\sigma{=}0.02$ in the coarse noise, about 10\% of a typical edit, its direction is unrelated to the original (mean
-cosine $-0.03$ and $-0.07$ for $n{=}3$ and $n{=}9$). Per-case gradients on the sampler weights are nearly orthogonal
-(mean cosine $\approx0$ for every group pair), so there is no shared ``fewer objects'' direction to learn. Every
-stage contributes. SDXL-Turbo amplifies a 10\% noise change into a 16\% image change that moves objects, and OWLv2's
-pixel gradient is tied to the exact object positions (cosine $+0.03$ between the base and the jittered image). This
-holds for every signal we tried, including the raw sum of detector scores, so no smoother count loss can fix it.
-Averaging the loss over random views of the image (expectation over
-transformation~\cite{athalye2018eot}) does not smooth it either: we estimate that about 200 views per gradient would
-be needed. This explains the recipe of Sec.~\ref{sec:method}: unit gradients, returning seeds and an optimiser that
-does not average successive near-random pushes.
+Optimising the coarse band directly for each seed and prompt, without a network, solves 55 of 80 overfit cases; the best
+samplers reach 23--33. Without moment matching and the anchor it solves 57, so the gap comes from amortisation, not from
+the constraints. We measured the count gradient at the sampler's output on 16 cases, of which 9 had a non-zero loss, so
+the values below are rough. The gradient is deterministic (repeat cosine 1.00). After a coarse move with a root mean
+square of 0.02, about 10\% of a typical edit, its direction is unrelated to the original (mean cosine $-0.03$ and
+$-0.07$ for $n{=}3$ and $n{=}9$). Per-case gradients on the sampler weights are nearly orthogonal (mean cosine
+${\approx}0$, also within low and within high counts), so these cases show no shared ``fewer objects'' direction,
+although training settled on one fixed pattern.
+
+Generator and detector both contribute. The same small move changes the SDXL-Turbo latent by 12\% and the image by 16\%,
+enough to shift objects, and OWLv2's pixel gradient is tied to the exact object positions (cosine $+0.03$ between the
+images before and after the move). All four OWLv2 signals we tried are equally rough, including the raw sum of detector
+scores, so the problem is not specific to our loss. Averaging over random views of the image (expectation over
+transformation~\cite{athalye2018eot}) does not smooth it either: by our estimate, this would take about 200 views per
+gradient.
+
+The gradient is still useful locally. Followed step by step, one noise at a time, it solves 6 of 7 cases that need an
+edit, against 1 of 7 for a gradient-free evolution strategy. What it lacks is transfer from one noise to another. We
+read this as a main obstacle to amortised training.
 
 % =====================================================================================================
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-\textbf{What the sampler learned.} The sampler's main move is ``fewer, larger objects''. This fixes over-counting,
+\subsubsection*{Answers to the Research Questions} RQ1 (exact counts): \emph{only in part.} The count loss lowers the
+error and the bias, but the trained edit ignores $n$, and the gain in exact accuracy is not significant over all prompts;
+it appears only at $n{\ge}5$ (post hoc). RQ2 (unseen combinations): \emph{for new classes, not for new counts.} The error
+falls as much on classes that played no part in training or selection, but not at $n{=}11$--20. In the synthetic study,
+transfer to new colours came only after colour was removed from the stage that sets the count. RQ3 (image quality):
+\emph{not settled.} Image--text agreement barely changes, but CLIP score does not measure quality, and in our examples
+backgrounds get plainer.
+
+\subsubsection*{What the Sampler Learned} The fixed pattern favours ``fewer, larger objects''. This fixes over-counting,
 which dominates CoCoCount: under YOLOv9 the over-count share falls from 45.7\% to 36.5\%, while the under-count share
-rises from 19.6\% to 25.3\%. The sampler sees only the noise and $n$, so it cannot tell which seeds will undershoot.
-With D2D's scene prompts, 30--40\% of images already undercount at $n\ge5$, and the same correction pushes them
-further (at $n{=}6$ the undercount share grows from 29\% to 42\%). The error still falls, but exact accuracy does not
-rise. A natural next step is to give the sampler the prompt-alone count $k_0$ (one extra pass). Best-of-2 selection, which
-costs about the same, is the bar that such a sampler must beat.
+rises from 19.6\% to 25.3\%. A control agrees: where the prompt alone over-counts, Method~M's error is 1.70, about the
+same as on the prompt's other seeds (1.65), while the prompt alone has 2.66 there. Method~M thus acts like a draw from a
+distribution shifted toward fewer objects, not like a correction of the image at hand, so the error falls but exact
+accuracy hardly moves.
 
-\textbf{Amortised vs.\ verified.} The two lines of work and the best-of-$N$ result point the same way: checking a finished
-image is worth more than a blind edit of the noise. In the synthetic study the learned sampler still helps under
-such a check, since it beats plain rejection sampling at the same budget (MAE 0.48 vs.\ 1.02). Whether Method~M does the
-same for best-of-$N$ on real objects is the most direct open experiment. Raw detector gradients are a weak training
-signal for an amortised sampler. Distillation toward \emph{verified} noises, plus a cheap test-time check, gave much
-larger gains in the controlled setting. Per-seed optimisation already solves 55 of 80 real-object cases, so regressing
-the sampler onto those solved noises would replace the rough gradient with a smooth target. This is the most
-promising way to transfer the synthetic result to real objects.
+With D2D's scene prompts more images already under-count (26--42\% at $n{\ge}5$), and for them the shift does harm:
+their error is 2.62, against 2.03 for the prompt alone on other seeds. The first thing to try is a run without weight
+decay on the count weights. Best-of-2 selection is the bar to beat.
 
-\textbf{Limitations.}
-(i) We trained one model and report one checkpoint. Training runs varied by about $\pm7/80$ exact hits in the overfit
-tests. (ii) YOLOv9 is our only fully independent counter; OWLv2 shares the critic's weights. A blind human count of
-about 100 CoCoCount images, or a third counter such as CountGD, would strengthen the claims. (iii) Five CoCoCount
-classes overlap with training classes; the unseen-class split separates them. (iv) The D2D-style sets are
-reconstructions, so their numbers are not comparable with the D2D paper. (v) The sampler takes a single count and was
-trained for $n\le10$, so multi-object prompts and large counts are out of scope. (vi) We report CLIP score but not FID. (vii) ReNO and
-D2D ran on 80 images with one step and one seed, and D2D is not the authors' code.
-(viii) The synthetic pipeline works for two shapes only (stars and diamonds do not render as clean silhouettes). It
-costs up to six one-step renders per image and reduces diversity by about 20\% (CLIP-embedding dissimilarity 0.075
-vs.\ 0.093). Its references are chosen partly with OWLv2, the same detector used for its evaluation.
+\subsubsection*{Amortised Versus Verified} On real objects, checking a finished image is worth more than our blind edit of
+the noise: best-of-2 already has the higher exact accuracy. On synthetic shapes one edited noise beats six checked
+prompt-only tries (MAE 0.80 vs.\ 1.02), and edit and check together work best. Distillation toward \emph{verified}
+noises gave much larger gains than raw detector gradients, though on a simpler task. Per-seed optimisation already
+solves 55 of 80 apple cases, so regressing the sampler onto those solved noises would replace the rough gradient with a
+smooth target. Whether Method~M gives better candidates for best-of-$N$ is still open.
+
+\subsubsection*{Limitations} (i) We trained one model and report one checkpoint, although the error swung between checkpoints
+and overfit runs varied by about $\pm7/80$ exact hits. The loss terms and the unit gradients were not ablated one by
+one. (ii) YOLOv9 is our only independent counter, and it misses objects in crowds; a blind human count or a third
+counter such as CountGD would strengthen the claims. (iii) For Method~M we report neither an image-quality nor a
+diversity metric. The Fr\'{e}chet inception distance (FID) planned in the proposal needs a matching set of real images
+and far more samples than our 644--1600 per arm, and we did not run its optional T2I-CompBench test. (iv) The D2D-style
+sets are reconstructions, so their numbers are not comparable with the D2D paper. ReNO and D2D ran on 80 images with one
+step and one seed, and D2D is not the authors' code. (v) The sampler takes a single count and was trained for
+$n{\le}10$, so multi-object prompts and large counts are out of scope. (vi) The synthetic pipeline works for two shapes
+only (stars and diamonds do not render as clean silhouettes), and shape fidelity was not scored. It costs up to six
+one-step renders and one repaint step per image and reduces diversity by about 20\% (CLIP-embedding dissimilarity 0.075
+vs.\ 0.093). Its references are chosen partly with OWLv2, the detector that also scores it, and all colours of a seed
+share one silhouette, so its intervals are too narrow.
 
 % =====================================================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-We studied whether accurate object counts can be obtained from a frozen few-step text-to-image model by learning
-only how to edit its starting noise. Method~M, a 1.08\,M-parameter count-conditioned sampler on the coarse noise band
-of SDXL-Turbo trained with an OWLv2 rank-hinge loss, lowers the CoCoCount count error by 23\% with an independent
-counter. It nearly removes the over-count bias, transfers to unseen classes, nearly keeps the CLIP score and adds no
-measurable generation time. The gain in exact accuracy is small and not significant, and selecting among a few seeds with a
-detector is more accurate when a detector and extra renders are affordable. In a controlled synthetic setting, distillation toward verified reference noises with a silhouette stage and a
-count check reaches 73\% exact counts, up from 18\%. Our diagnostics show that the main obstacle is the roughness of
-the detector gradient through the generator, not the capacity of the sampler. Training on verified per-seed solutions
-and using the sampler to propose candidates for best-of-$N$ selection are the clearest next steps.
+Can a frozen few-step text-to-image model be made to count by learning only how to edit its starting noise? In part.
+Method~M, a small sampler on the coarse noise band of SDXL-Turbo, lowers the CoCoCount count error by 23\% with an
+independent counter, also on unseen classes, at almost the same CLIP score and no measurable extra time. Its gain in exact
+accuracy is not significant, its edit does not depend on the requested count, and selecting among a few seeds is more
+accurate when a detector and extra renders are affordable. On synthetic shapes, distillation toward verified reference
+noises with a silhouette stage and a count check reaches 73\% exact counts, up from 18\%. The clearest next steps are a run
+that keeps the count input alive, training on verified per-seed solutions, and combining the sampler with best-of-$N$.
 
 \section*{Code Availability}
-{\raggedright The PyTorch implementation, configurations, experiment logs and raw per-image benchmark records are in the project
-repository (\url{https://github.com/Atakan-Kaya35/DiffusionCount}). Method~M and its trained checkpoint
-(\path{runs/m_long_rmsprop_sdxl/sampler_step001208.pt}) are on branch \texttt{method-m-owl-sampler}. The synthetic
-pipeline and the external comparison (\path{results/external_comparison}) are on \texttt{main}.\par}
+{\rightskip=0pt plus 4em\relax The code, configurations, logs and raw benchmark records are at
+\url{https://github.com/Atakan-Kaya35/DiffusionCount} (its result pages count all 200 CoCoCount entries). Branch
+\texttt{method-m-owl-sampler} holds the checkpoint (\path{runs/m_long_rmsprop_sdxl}) and Method~M in
+\path{countsampler/novel}: \path{lowband.py} for~\eqref{eq:split}--\eqref{eq:zn}, \path{losses/owl_count.py} for the
+critic and~\eqref{eq:rank}, and \path{methods/method_m.py} for~\eqref{eq:total}. In branch \texttt{main}, the synthetic
+pipeline is in \path{scripts/spec_multi.py} (reference pools), \path{scripts/joint_sil.py} and
+\path{scripts/twostage_eval.py}, and the external comparison is in \path{results/external_comparison}.\par}
 
+\IEEEtriggeratref{17}%  balances the two columns of the last page
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
